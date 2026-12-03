@@ -42,6 +42,7 @@ Short rule: signatures from `typings/`, behavior from Obsidian, round-trip diffs
 - `OLPTranslators/TreeDumper.py` — structured YAML downloader used as the matching baseline format
 - `community/OLPTranslators/Simple_Python_Translator_ul.py` — minimal text-tree uploader reference
 - `community/OLPTranslators/PRIMA/PRIMA_XML_ul.py` — reference uploader with technology-aware reference motion patterns
+- `OLPTranslators/DAIHEN/Daihen_FD19_ul.py` — DAIHEN uploader; read `skills/downloader/references/daihen.md` first
 - `typings/cenpyupload/uploadStarter.py` — actual upload lifecycle entrypoint
 - `typings/cenpyupload/stubs/ULPythonUploadOperator.pyi` — object creation surface and operator methods
 - Obsidian vault `10_API_Reference/Upload/` — upload API reference

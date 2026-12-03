@@ -26,7 +26,7 @@ Agent for creating and modifying OLP downloaders (robot program generators).
 ### Downloader Skills
 
 - `skills/downloader/SKILL.md` — Downloader customization skill
-- `skills/downloader/references/<vendor>.md` — read the matching reference when one exists; Kawasaki work requires `skills/downloader/references/kawasaki.md`, Arnold work requires `skills/downloader/references/arnold.md` plus the matching `.github/instructions/Arnold*.instructions.md`
+- `skills/downloader/references/<vendor>.md` — read the matching reference when one exists; Kawasaki work requires `skills/downloader/references/kawasaki.md`, Arnold work requires `skills/downloader/references/arnold.md` plus the matching `.github/instructions/Arnold*.instructions.md`, DAIHEN work requires `skills/downloader/references/daihen.md` (plasma cutting additionally `.github/instructions/Daihen_PlasmaCutting.instructions.md`)
 
 ### Downloader Workflow
 
@@ -61,6 +61,7 @@ Agent for Technology UI customization — attributes, tabs, events, workmethods.
 ### Technology Skills
 
 - `skills/technology/SKILL.md` — Technology customization skill
+- DAIHEN plasma cutting technology: `skills/downloader/references/daihen.md` and `.github/instructions/Daihen_PlasmaCutting.instructions.md`
 
 ### Technology Workflow
 
@@ -92,6 +93,7 @@ Agent for creating and modifying OLP uploaders (robot program importers).
 
 - `skills/uploader/SKILL.md` — Uploader customization skill
 - Arnold uploader work: `skills/downloader/references/arnold.md` and `.github/instructions/Arnold5X_ul.instructions.md`
+- DAIHEN uploader work: `skills/downloader/references/daihen.md`
 
 ### Uploader Workflow
 

@@ -37,7 +37,7 @@ Short rule: **signatures from `typings/`; behavior from Obsidian; real runtime/t
 - **Primary context:** vault folder `10_API_Reference/Download/` (Download Callback Lifecycle, DULPython* classes)
 - **Core objects:** vault folder `10_API_Reference/OlpCore/` (OlpCorePython* classes, Attributes, Enumerations)
 - Use when working on: vendor-specific download scripts
-- Read `skills/downloader/references/<vendor>.md` when present; Kawasaki work requires `skills/downloader/references/kawasaki.md`, Arnold work requires `skills/downloader/references/arnold.md` and the matching `.github/instructions/Arnold*.instructions.md`.
+- Read `skills/downloader/references/<vendor>.md` when present; Kawasaki work requires `skills/downloader/references/kawasaki.md`, Arnold work requires `skills/downloader/references/arnold.md` and the matching `.github/instructions/Arnold*.instructions.md`, DAIHEN work requires `skills/downloader/references/daihen.md` (plasma cutting additionally `.github/instructions/Daihen_PlasmaCutting.instructions.md`).
 - **DO NOT MODIFY:** downloadStarter.py, downloader.py (E2 installation files)
 
 ### Uploader Work (`OLPTranslators\*\*.py`)
@@ -45,12 +45,14 @@ Short rule: **signatures from `typings/`; behavior from Obsidian; real runtime/t
 - **Core objects:** vault folder `10_API_Reference/OlpCore/`
 - Use when working on: vendor-specific upload scripts
 - Arnold uploader work requires `skills/downloader/references/arnold.md` and `.github/instructions/Arnold5X_ul.instructions.md`.
+- DAIHEN uploader work requires `skills/downloader/references/daihen.md`.
 - **DO NOT MODIFY:** uploadStarter.py, uploader.py (E2 installation files)
 
 ### Technology Work (`Technologies\*\...\Scripts\*.py`)
 - **Primary context:** vault folder `10_API_Reference/Technology/` (Technology Callback Lifecycle, Workmethod Callback Lifecycle)
 - **Core objects:** vault folder `10_API_Reference/OlpCore/`
 - Use when working on: callback scripts (PostTechInitAttributes, PostWmSyncPgAttributes, etc.), event scripts, workmethod scripts
+- DAIHEN plasma cutting technology work requires `skills/downloader/references/daihen.md` and `.github/instructions/Daihen_PlasmaCutting.instructions.md` in addition to the technology skill.
 
 ### Report Generation
 - **Primary context:** vault note `10_API_Reference/Reporting/ReportUtility`

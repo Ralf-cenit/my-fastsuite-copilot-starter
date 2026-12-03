@@ -111,7 +111,7 @@
           </Container>
         </Containers>
       </TechTab>
-      <TechTab Name="TechnologyBaseTechTab" Order="5" Visibility="true" Icon="ArcWelding">
+      <TechTab Name="TechnologyBaseTechTab" Order="5" Visibility="true" Icon="PlasmaCutting">
         <Containers>
           <Container Name="ProcessOnOff" Order="1" Visibility="true" Icon="">
             <Groups>
@@ -127,6 +127,7 @@
               <Group Name="Recipes" Order="1">
                 <Attributes>
                   <Attribute Name="ArcWeldingActiveWorkMethod" Order="1" Visibility="false" Icon="WeldMethod" />
+                  <Attribute Name="EnumCalibrationMethods" Order="8" Value="1" Visibility="false" Icon=""/>
                 </Attributes>
               </Group>
               <Group Name="NewRecipes" Order="2">
@@ -330,6 +331,7 @@
                   <Attribute Name="OTC_POWER_SOURCE_NUMBER" Order="1" Visibility="true" Icon="Controller" />
                   <Attribute Name="OTC_WELD_PRGNR_DEF" Order="2" Value="1" Visibility="true" Icon="ProgramNumber" />
                   <Attribute Name="OTC_WELD_OFF_PRGNR_DEF" Order="3" Value="1" Visibility="true" Icon="ProgramNumber" />
+                  <Attribute Name="OTC_ST_ST_ON" Order="4" Value="false" Visibility="true" Icon="Controller" />
                 </Attributes>
               </Group>
               <Group Name="Hide unused C++" Order="6">
@@ -383,8 +385,60 @@
               </Group>
             </Groups>
           </Container>
+          <Container Name="STStartTracking" Order="12" Visibility="true" Icon="Process">
+            <Groups>
+              <Group Name="STStartTrackingAttribs" Order="1">
+                <Attributes>
+                  <Attribute Name="OTC_ST_CONDITION_FILE_NO_DEF" Order="1" Value="0" Visibility="false" Icon="ProgramNumber" />
+                  <Attribute Name="OTC_ST_SAMPLE_DATA_NO_DEF" Order="2" Value="1" Visibility="false" Icon="COM_TableRecord" />
+                  <Attribute Name="OTC_ST_TRACKING_SENSITIVITY_HORIZONTAL_DEF" Order="3" Value="100" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_TRACKING_SENSITIVITY_VERT_DEF" Order="4" Value="1.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_OFFSET_HORIZONTAL_DEF" Order="5" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_OFFSET_DEF" Order="6" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_TRACKING_COORDINATES_DEF" Order="7" Value="Torch" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_TRACK_DEVIATION_RANGE_DEF" Order="8" Value="0.01" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_CENTER_INVALID_SECTION_DEF" Order="9" Value="0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_TRACKING_KIND_DEF" Order="10" Value="Test" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_WIRE_FEED_STABLE_SURVEILLANCE_VALUE_DEF" Order="11" Value="0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_ARC_STANDARD_VOLTAGE_DEF" Order="12" Value="123.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_BASE_VOLTAGE_DEF" Order="13" Value="0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_TRACKING_INTEGRATION_TIME_HORIZONTAL_DEF" Order="14" Value="0.0" Visibility="false" Icon="ArcweldWeaveDwellLeft" />
+                  <Attribute Name="OTC_ST_TRACKING_INTEG_TIME_DEF" Order="15" Value="0.0" Visibility="false" Icon="ArcweldWeaveDwellLeft" />
+                  <Attribute Name="OTC_ST_EFFECT_VOLTAGE_LOW_DEF" Order="16" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_EFFECT_VOLTAGE_HEIGHT_DEF" Order="17" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_CURRENT_RESPONSE_DEF" Order="18" Value="0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_TRACKING_ON_OFF_DEF" Order="19" Value="true" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_ST_COMMAND_VERSION_DEF" Order="20" Value="4" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_EFFECTIVE_VOLTAGE_RANGE_TRK_SECT_MODE_DEF" Order="21" Value="Disabled" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_TRK_SECT_LOWER_LIMIT_DEF" Order="22" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_TRK_SECT_UPPER_LIMIT_DEF" Order="23" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_EFFECTIVE_VOLTAGE_RANGE_ADJ_SECT_MODE_DEF" Order="24" Value="Disabled" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_ADJ_SECT_LOWER_LIMIT_DEF" Order="25" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_ADJ_SECT_UPPER_LIMIT_DEF" Order="26" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_TRACKING_DIRECTION_PLANE_DEF" Order="27" Value="Torch" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ST_USER_COORDINATE_NUMBER_DEF" Order="28" Value="1" Visibility="false" Icon="" />
+                </Attributes>
+              </Group>
+            </Groups>
+          </Container>
+          <Container Name="ETEndTracking" Order="13" Visibility="true" Icon="Process">
+            <Groups>
+              <Group Name="ETEndTrackingAttribs" Order="1">
+                <Attributes>
+                  <Attribute Name="OTC_ET_CONDITION_FILE_NO_DEF" Order="1" Value="0" Visibility="false" Icon="ProgramNumber" />
+                  <Attribute Name="OTC_ET_STORE_NO_DEF" Order="2" Value="999" Visibility="false" Icon="COM_TableRecord" />
+                  <Attribute Name="OTC_ET_ENDPOINT_DETECTION_DEF" Order="3" Value="false" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ET_ENDPOINT_OFFSET_DEF" Order="4" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ET_ENDPOINT_DETECTION_RANGE_DEF" Order="5" Value="0.0" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ET_STORE_COORDINATES_DEF" Order="6" Value="Machine" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ET_BASEMENT_OF_STORE_DEF" Order="7" Value="Tracking Only" Visibility="false" Icon="" />
+                  <Attribute Name="OTC_ET_KEEP_COMPENSATION_DEF" Order="8" Value="true" Visibility="false" Icon="" />
+                </Attributes>
+              </Group>
+            </Groups>
+          </Container>
           <!-- This Containers are only for ActiveProgram Dashboard. This are used for old Programs.-->
-          <Container Name="ApproachRule" Order="12" Visibility="true" Icon="ToolpathApproach">
+          <Container Name="ApproachRule" Order="14" Visibility="true" Icon="ToolpathApproach">
             <Groups>
               <Group Name="EventRule" Order="1">
                 <Rule Name="ApproachRule" Visibility="true" Icon="ToolpathApproach">
@@ -410,7 +464,7 @@
               </Group>
             </Groups>
           </Container>
-          <Container Name="RetractRule" Order="13" Visibility="true" Icon="ToolpathRetract">
+          <Container Name="RetractRule" Order="15" Visibility="true" Icon="ToolpathRetract">
             <Groups>
               <Group Name="EventRule" Order="1">
                 <Rule Name="RetractRule" Visibility="true" Icon="ToolpathRetract">
@@ -1068,7 +1122,7 @@
         </Containers>
       </TechTab>
       <!-- ************************ArcSpotWorkMethod************************ -->
-      <TechTab Name="ArcSpotWorkMethod" Order="11" Visibility="true" Icon="OLP_ArcWeld_Spot">
+      <TechTab Name="ArcSpotWorkMethod" Order="11" Visibility="false" Icon="OLP_ArcWeld_Spot">
         <Containers>
           <Container Name="ArcSpotParameters" Order="1" Visibility="true" Icon="TorchMotion">
             <Groups>

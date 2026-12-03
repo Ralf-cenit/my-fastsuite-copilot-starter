@@ -75,7 +75,7 @@ For focused work, name the appropriate role in your request: **E2Downloader**, *
 ```
 ├── .github/
 │   ├── copilot-instructions.md        # Shared global policy; native Copilot instructions
-│   └── instructions/                  # Per-translator rules (applyTo), e.g. Arnold*.instructions.md
+│   └── instructions/                  # Per-translator rules (applyTo), e.g. Arnold*.instructions.md, Daihen_PlasmaCutting.instructions.md
 ├── .vscode/                           # VS Code settings, launch config
 ├── AGENTS.md                          # Codex entry point and shared E2 agent modes
 ├── skills/
@@ -95,8 +95,10 @@ For focused work, name the appropriate role in your request: **E2Downloader**, *
 ├── examples/technology/               # Curated R2026.1 teaching overlays
 ├── OLPTranslators/                    # YOUR vendor-specific downloaders/uploaders
 │   ├── Arnold/                        # Arnold2D/2DS/5X downloaders, Arnold5X uploader, tests/
+│   ├── DAIHEN/                        # DAIHEN FD19 downloaders (Arc Welding, PlasmaCutting) and uploader
 │   └── .instructions.md              # Auto-applied coding rules
 ├── Technologies/                      # YOUR technology plugins
+│   ├── ArcWeldingTechnology/DAIHEN/   # FD/PLASMACUTTING (project variant), Standard (original)
 │   └── .instructions.md              # Auto-applied coding rules
 └── community/                         # Git submodule — reference code (read-only)
     ├── OLPTranslators/

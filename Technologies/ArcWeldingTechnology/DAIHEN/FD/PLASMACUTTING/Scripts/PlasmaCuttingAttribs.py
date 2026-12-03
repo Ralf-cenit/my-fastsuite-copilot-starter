@@ -36,9 +36,53 @@ PLASMA_ATTRIBS = [
    ("OTC_AS_ARC_END_ADVANCE_TIME", "time", 0.0, 0.0, 100.0, 0.01, None),
 ]
 
-def CreatePlasmaAttributes(attribCreator, suffix="", recompute=False, visible=True):
-   """Creates all ASPLX/AEPLX attributes; the NLS key is always the name without suffix."""
-   for name, kind, default, vmin, vmax, step, literals in PLASMA_ATTRIBS:
+OTC_ST_ST_ON = "OTC_ST_ST_ON"
+
+# ST/ET tracking cycle; same layout as above, "number" = unitless double, optional 8th item = read-only
+TRACKING_ATTRIBS = [
+   # ST - Start Tracking
+   ("OTC_ST_CONDITION_FILE_NO", "int", 0, 0, 999, 0, None),
+   ("OTC_ST_SAMPLE_DATA_NO", "int", 1, 1, 999, 0, None),
+   ("OTC_ST_TRACKING_SENSITIVITY_HORIZONTAL", "int", 100, 0, 999, 0, None),
+   ("OTC_ST_TRACKING_SENSITIVITY_VERT", "number", 1.0, 0.0, 9.99, 0.01, None),
+   ("OTC_ST_OFFSET_HORIZONTAL", "length", 0.0, -0.009999, 0.009999, 0.001, None),
+   ("OTC_ST_OFFSET", "length", 0.0, -0.1, 0.1, 0.0001, None),
+   ("OTC_ST_TRACKING_COORDINATES", "enum", 1, 0, 0, 0, ["Work", "Torch"]),
+   ("OTC_ST_TRACK_DEVIATION_RANGE", "length", 0.01, 0.0, 0.1, 0.0001, None),
+   ("OTC_ST_CENTER_INVALID_SECTION", "int", 0, 0, 99, 0, None),
+   ("OTC_ST_TRACKING_KIND", "enum", 0, 0, 0, 0, ["Test", "V-type", "Left horizon fillet", "Right horizon fillet", "Left lap fillet", "Right lap fillet"]),
+   ("OTC_ST_WIRE_FEED_STABLE_SURVEILLANCE_VALUE", "int", 0, 0, 999, 0, None),
+   ("OTC_ST_ARC_STANDARD_VOLTAGE", "number", 123.0, 0.0, 999.9, 0.1, None, True),
+   ("OTC_ST_BASE_VOLTAGE", "int", 0, 0, 999, 0, None),
+   ("OTC_ST_TRACKING_INTEGRATION_TIME_HORIZONTAL", "number", 0.0, 0.0, 99.9, 0.1, None),
+   ("OTC_ST_TRACKING_INTEG_TIME", "time", 0.0, 0.0, 99.9, 0.1, None),
+   ("OTC_ST_EFFECT_VOLTAGE_LOW", "number", 0.0, 0.0, 99.9, 0.1, None),
+   ("OTC_ST_EFFECT_VOLTAGE_HEIGHT", "number", 0.0, 0.0, 99.9, 0.1, None),
+   ("OTC_ST_CURRENT_RESPONSE", "int", 0, 0, 999, 0, None),
+   ("OTC_ST_TRACKING_ON_OFF", "bool", True, 0, 0, 0, None),
+   ("OTC_ST_ST_COMMAND_VERSION", "int", 4, 0, 99, 0, None, True),
+   ("OTC_ST_EFFECTIVE_VOLTAGE_RANGE_TRK_SECT_MODE", "enum", 0, 0, 0, 0, ["Disabled", "Value", "Ratio"]),
+   ("OTC_ST_TRK_SECT_LOWER_LIMIT", "number", 0.0, 0.0, 999.9, 0.1, None, True),
+   ("OTC_ST_TRK_SECT_UPPER_LIMIT", "number", 0.0, 0.0, 999.9, 0.1, None, True),
+   ("OTC_ST_EFFECTIVE_VOLTAGE_RANGE_ADJ_SECT_MODE", "enum", 0, 0, 0, 0, ["Disabled", "Value", "Ratio"]),
+   ("OTC_ST_ADJ_SECT_LOWER_LIMIT", "number", 0.0, 0.0, 999.9, 0.1, None, True),
+   ("OTC_ST_ADJ_SECT_UPPER_LIMIT", "number", 0.0, 0.0, 999.9, 0.1, None, True),
+   ("OTC_ST_TRACKING_DIRECTION_PLANE", "enum", 0, 0, 0, 0, ["Torch", "Robot XY", "Robot YZ", "Robot ZX", "User XY"], True),
+   ("OTC_ST_USER_COORDINATE_NUMBER", "int", 1, 0, 99, 0, None),
+   # ET - End Tracking
+   ("OTC_ET_CONDITION_FILE_NO", "int", 0, 0, 999, 0, None),
+   ("OTC_ET_STORE_NO", "int", 999, 1, 999, 0, None),
+   ("OTC_ET_ENDPOINT_DETECTION", "bool", False, 0, 0, 0, None),
+   ("OTC_ET_ENDPOINT_OFFSET", "length", 0.0, -0.0099, 0.01, 0.0001, None),
+   ("OTC_ET_ENDPOINT_DETECTION_RANGE", "length", 0.0, 0.0, 0.0999, 0.0001, None),
+   ("OTC_ET_STORE_COORDINATES", "enum", 0, 0, 0, 0, ["Machine", "Tool"]),
+   ("OTC_ET_BASEMENT_OF_STORE", "enum", 0, 0, 0, 0, ["Tracking Only", "Teaching Point"]),
+   ("OTC_ET_KEEP_COMPENSATION", "bool", True, 0, 0, 0, None),
+]
+
+def CreatePlasmaAttributes(attribCreator, suffix="", recompute=False, visible=True, attribs=PLASMA_ATTRIBS):
+   """Creates all attributes of a table; the NLS key is always the name without suffix."""
+   for name, kind, default, vmin, vmax, step, literals, *extra in attribs:
       full = name + suffix
       if kind == "int":
          attrib = attribCreator.AddInteger(full, default, vmin, vmax, PLASMA_OLP_FLAGS, name)
@@ -47,14 +91,16 @@ def CreatePlasmaAttributes(attribCreator, suffix="", recompute=False, visible=Tr
       elif kind == "enum":
          attrib = attribCreator.AddEnum(full, literals, literals[default], PLASMA_OLP_FLAGS, name)
       else:
-         unit = ATTRIB_LENGTH if kind == "length" else ATTRIB_TIME
+         unit = {"length": ATTRIB_LENGTH, "time": ATTRIB_TIME}.get(kind, ATTRIB_STANDARD)
          attrib = attribCreator.AddDouble(full, default, vmin, vmax, step, PLASMA_OLP_FLAGS, unit, name)
       if recompute:
          attrib.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+      if extra and extra[0]:
+         attrib.SetReadOnly(True)
       attrib.SetVisibility(visible)
 
-def SetPlasmaVisibility(attribGetter, suffix, visible):
-   for name, *_ in PLASMA_ATTRIBS:
+def SetPlasmaVisibility(attribGetter, suffix, visible, attribs=PLASMA_ATTRIBS):
+   for name, *_ in attribs:
       attribGetter.GetAttributeByName(name + suffix).SetVisibility(visible)
 
 def CopyPlasmaDefaults(attribGetter, attribSetter):

@@ -263,6 +263,21 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
    SF4_P6_DEVPOS_3 = "SF4_P6_DEVPOS_3"
    SF4_P7_RATIO_3 = "SF4_P7_RATIO_3"
    SF4_P8_DEVPOS_COMB = "SF4_P8_DEVPOS_COMB"
+   # ASPLX/AEPLX argument counts and enumerations (Plasma_Parameter_Map of the DAIHEN OTC plasma manual)
+   ASPLX_ARG_COUNT = 37
+   AEPLX_ARG_COUNT = 17
+   # observed: manually changed current/flows/heights are stored negative (override flag, unverified hypothesis)
+   PLASMA_MANUAL_NEGATIVE = True
+   PLASMA_PIERCE_TYPES = {"Stationary": 0, "Edge": -1}
+   PLASMA_MATERIALS = {"Mild Steel": 0, "Aluminium": 1, "Stainless": 2}
+   PLASMA_CUT_TYPES = {"Cutting": 0, "Underwater": 1, "Marking": 2}
+   # ST/ET tracking cycle: operation attributes are the technology _DEF attributes
+   OTC_ST_ST_ON = "OTC_ST_ST_ON"
+   TRACKING_DEF_SUFFIX = "_DEF"
+   ST_ARG_COUNT = 43
+   ET_ARG_COUNT = 10
+   # raw ST[14] = arc standard voltage - reference voltage; 123 V is the reference of the base job
+   ST_REFERENCE_VOLTAGE = 123.0
 
 #################### BASE FUNCTIONS ####################
 
@@ -273,6 +288,8 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
 
       # Initialize the data classes and assign it to an instance variable
       self.ArcOnInfo = ArcOnInfo()
+      self.stArgs = []
+      self.etArgs = []
       self.ArcOnDPAX = ArcOnDPAX()
       self.ArcOffDPAX = ArcOffDPAX()
       self.ArcOnDA = ArcOnDA()
@@ -564,6 +581,7 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       self.otcArcOn = operation.GetString(self.OTC_ARC_ON_CODE, True)
       self.otcArcOff = operation.GetString(self.OTC_ARC_OFF_CODE, True)
       self.WeldingSpeed = operation.GetDouble(self.OTC_WELD_SPEED, True)
+      self.ReadTrackingParameters(operation)
       
       # Calibration methods
       self.SeamCalibrationMethod = operation.GetLiteral(self.AW_SEAM_CALIBRATION_METHOD,True)
@@ -1036,21 +1054,142 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       self.AddLineToSource(cancelLine)
       self.OutputEnableTouchOffsetForWelding(operator, int(touchId))
 
-   def OutputWBPLOn(self, operator: DULPythonDownloadOperator):
-      """
-      """
-      # add arc on instruction
-      arcOnString = "%s %s,%s,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" % \
-                           (self.otcArcOn,self.otcPowerSourceNumber,self.ArcOnInfo.OTC_WELD_PRGNR)
-      return arcOnString
+   def formatPlasma(self, value, manual=False):
+      """Raw NC number without trailing zeros; manual values are written negative."""
+      number = float(value)
+      if manual and self.PLASMA_MANUAL_NEGATIVE:
+         number = -abs(number)
+      text = f"{number:.3f}".rstrip('0').rstrip('.')
+      return "0" if text in ("", "-0") else text
 
-   def OutputWBPLOff(self, operator: DULPythonDownloadOperator):
-      """
-      """
-      # add arc off instruction
-      arcOffString = "%s %s,%s,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" % \
-                           (self.otcArcOff,self.otcPowerSourceNumber,self.ArcOnInfo.OTC_WELD_OFF_PRGNR)
-      return arcOffString
+   def OutputASPLX(self, operator: DULPythonDownloadOperator):
+      """Arc start command: file number mode (OTC_WELD_PRGNR > 0) or mapped parameters (OTC_WELD_PRGNR = 0)."""
+      logger = operator.GetLogOperator()
+      info = self.ArcOnInfo
+      args = ["0"] * self.ASPLX_ARG_COUNT
+      args[0] = self.otcPowerSourceNumber
+      args[1] = str(int(info.OTC_WELD_PRGNR))
+      args[2] = "2"
+      if int(info.OTC_WELD_PRGNR) == 0:
+         # cutting speed: operation speed [m/s] -> [mm/min]
+         speed = self.WeldingSpeed * 60000
+         if math.isnan(speed):
+            logger.LogWarn('ASPLX cutting speed is not a number, set to 0')
+            speed = 0
+         # list index = ASPLX position - 1
+         args[6] = self.formatPlasma(info.OTC_AS_PROCESSID)                        # [7] ProcessID
+         args[7] = self.formatPlasma(speed)                                        # [8] Cutting speed
+         args[8] = self.formatPlasma(info.OTC_AS_THICKNESS)                        # [9] Thickness
+         args[10] = self.formatPlasma(info.OTC_AS_PLASMA_FLOW, True)               # [11] Plasma flow
+         args[11] = self.formatPlasma(info.OTC_AS_SHIELD_FLOW, True)               # [12] Shield flow
+         args[15] = self.formatPlasma(info.OTC_AS_PIERCE_FLOW, True)               # [16] Pierce flow
+         args[16] = self.formatPlasma(float(info.OTC_AS_PIERCE_DELAY) * 10)        # [17] Pierce delay, seconds x 10
+         args[17] = "1" if info.OTC_AS_CREATE_START_MOVE else "0"                   # [18] Create start move
+         args[18] = str(self.PLASMA_PIERCE_TYPES.get(info.OTC_AS_PIERCE_TYPE, 0))  # [19] Pierce type
+         args[19] = self.formatPlasma(info.OTC_AS_CUTTING_HEIGHT, True)            # [20] Cutting height
+         args[20] = self.formatPlasma(info.OTC_AS_IGNITION_HEIGHT, True)           # [21] Ignition height
+         args[21] = self.formatPlasma(info.OTC_AS_PIERCE_HEIGHT, True)             # [22] Pierce height
+         args[22] = self.formatPlasma(info.OTC_AS_PIERCING_SPEED)                  # [23] Piercing speed
+         args[23] = self.formatPlasma(info.OTC_AS_DELAY_IGNITION)                  # [24] Delay ignition
+         args[24] = self.formatPlasma(info.OTC_AS_DELAY_MOVING)                    # [25] Delay moving
+         args[25] = str(self.PLASMA_MATERIALS.get(info.OTC_AS_MATERIAL, 0))        # [26] Material
+         args[26] = str(self.PLASMA_CUT_TYPES.get(info.OTC_AS_CUT_TYPE, 0))        # [27] Cut type
+         args[27] = "0" if info.OTC_AS_TORCH_PROTECTION else "1"                    # [28] Torch protection, Enabled = 0
+         args[28] = "0" if info.OTC_AS_RMPDWN_ERR_PROTECT else "1"                 # [29] Rmpdwn Err Protect, Enabled = 0
+         args[29] = self.formatPlasma(info.OTC_AS_PROCESSID_SETTING_WAIT)          # [30] ProcessID setting wait
+      return self.otcArcOn + " " + ",".join(args)
+
+   def OutputAEPLX(self, operator: DULPythonDownloadOperator):
+      """Arc end command: file number mode (OTC_WELD_OFF_PRGNR > 0) or mapped parameters (OTC_WELD_OFF_PRGNR = 0)."""
+      info = self.ArcOnInfo
+      args = ["0"] * self.AEPLX_ARG_COUNT
+      args[0] = self.otcPowerSourceNumber
+      args[1] = str(int(info.OTC_WELD_OFF_PRGNR))
+      args[2] = "1"
+      if int(info.OTC_WELD_OFF_PRGNR) == 0:
+         args[13] = self.formatPlasma(info.OTC_AS_ARC_END_ADVANCE_TIME)            # [14] Arc end advance time
+      return self.otcArcOff + " " + ",".join(args)
+
+   def ReadTrackingParameters(self, operation: DULPythonOperation):
+      """Builds the ST/ET argument lists of the operation; both stay empty when OTC_ST_ST_ON is false."""
+      self.stArgs = []
+      self.etArgs = []
+      if not operation.GetBool(self.OTC_ST_ST_ON, True):
+         return
+
+      def whole(name):
+         return str(operation.GetInteger(name + self.TRACKING_DEF_SUFFIX, True))
+
+      def number(name, factor=1.0):
+         return self.formatPlasma(operation.GetDouble(name + self.TRACKING_DEF_SUFFIX, True) * factor)
+
+      def index(name):
+         return operation.GetLiteralAttribute(name + self.TRACKING_DEF_SUFFIX, True).GetIndex()
+
+      def flag(name):
+         return operation.GetBool(name + self.TRACKING_DEF_SUFFIX, True)
+
+      def voltageRange(modeName, firstName, secondName):
+         # mode 0 = Disabled, 1 = Value (volts x 10), 2 = Ratio (percent)
+         mode = index(modeName)
+         if mode == 0:
+            return ["0", "0", "0"]
+         factor = 10.0 if mode == 1 else 1.0
+         return [str(mode), number(firstName, factor), number(secondName, factor)]
+
+      # list index = ST position - 1; lengths are converted from m to mm
+      st = ["0"] * self.ST_ARG_COUNT
+      st[0] = str(self.sf1P00SensorNumber)                                                  # [1] Sensor
+      st[1] = str(self.sf1P01MechanismNumber)                                               # [2] Mechanism number
+      st[2] = whole("OTC_ST_CONDITION_FILE_NO")                                             # [3] Cond. file No.
+      st[3] = whole("OTC_ST_SAMPLE_DATA_NO")                                                # [4] Sample data No.
+      st[4] = whole("OTC_ST_TRACKING_SENSITIVITY_HORIZONTAL")                               # [5] Tracking sensitivity Hori.
+      st[5] = number("OTC_ST_TRACKING_SENSITIVITY_VERT", 100)                               # [6] Tracking sensitivity Vert. x 100
+      st[6] = number("OTC_ST_OFFSET_HORIZONTAL", 1000)                                      # [7] Offset horizontal
+      st[7] = number("OTC_ST_OFFSET", 1000)                                                 # [8] Offset vertical
+      st[8] = str(index("OTC_ST_TRACKING_COORDINATES"))                                     # [9] Work = 0, Torch = 1
+      st[9] = number("OTC_ST_TRACK_DEVIATION_RANGE", 1000)                                  # [10] Tracking deviation range
+      st[10] = whole("OTC_ST_CENTER_INVALID_SECTION")                                       # [11] Center invalid section
+      st[11] = str(index("OTC_ST_TRACKING_KIND"))                                           # [12] Tracking kind
+      st[12] = whole("OTC_ST_WIRE_FEED_STABLE_SURVEILLANCE_VALUE")                         # [13] Wire feed stable surveillance
+      st[13] = self.formatPlasma(operation.GetDouble("OTC_ST_ARC_STANDARD_VOLTAGE" + self.TRACKING_DEF_SUFFIX, True) - self.ST_REFERENCE_VOLTAGE)  # [14] Arc standard voltage
+      st[14] = whole("OTC_ST_BASE_VOLTAGE")                                                 # [15] Base voltage
+      st[15] = number("OTC_ST_TRACKING_INTEGRATION_TIME_HORIZONTAL")                        # [16] Tracking integ. time Hori.
+      st[16] = number("OTC_ST_TRACKING_INTEG_TIME")                                         # [17] Tracking integ. time Vert.
+      st[17] = number("OTC_ST_EFFECT_VOLTAGE_LOW")                                          # [18] Effect voltage low
+      st[18] = number("OTC_ST_EFFECT_VOLTAGE_HEIGHT")                                       # [19] Effect voltage height
+      st[19] = whole("OTC_ST_CURRENT_RESPONSE")                                             # [20] Current response
+      st[20] = "0" if flag("OTC_ST_TRACKING_ON_OFF") else "1"                               # [21] Tracking ON = 0, OFF = 1
+      st[21] = whole("OTC_ST_ST_COMMAND_VERSION")                                           # [22] ST command version
+      st[22:25] = voltageRange("OTC_ST_EFFECTIVE_VOLTAGE_RANGE_TRK_SECT_MODE", "OTC_ST_TRK_SECT_LOWER_LIMIT", "OTC_ST_TRK_SECT_UPPER_LIMIT")   # [23]-[25]
+      st[25:28] = voltageRange("OTC_ST_EFFECTIVE_VOLTAGE_RANGE_ADJ_SECT_MODE", "OTC_ST_ADJ_SECT_LOWER_LIMIT", "OTC_ST_ADJ_SECT_UPPER_LIMIT")   # [26]-[28]
+      st[31] = str(index("OTC_ST_TRACKING_DIRECTION_PLANE"))                               # [32] Tracking direction plane
+      st[32] = whole("OTC_ST_USER_COORDINATE_NUMBER")                                       # [33] User coordinate number
+
+      et = ["0"] * self.ET_ARG_COUNT
+      et[0] = str(self.sf1P01MechanismNumber)                                               # [1] Mechanism number
+      et[1] = str(self.sf1P00SensorNumber)                                                  # [2] Sensor
+      et[2] = whole("OTC_ET_CONDITION_FILE_NO")                                             # [3] Cond. file No.
+      et[3] = whole("OTC_ET_STORE_NO")                                                      # [4] Store No.
+      et[4] = "1" if flag("OTC_ET_ENDPOINT_DETECTION") else "0"                             # [5] Endpoint detection
+      et[5] = number("OTC_ET_ENDPOINT_OFFSET", 1000)                                        # [6] Endpoint offset
+      et[6] = number("OTC_ET_ENDPOINT_DETECTION_RANGE", 1000)                               # [7] Endpoint detection range
+      et[7] = str(index("OTC_ET_STORE_COORDINATES") + 1)                                    # [8] Machine = 1, Tool = 2
+      et[8] = str(index("OTC_ET_BASEMENT_OF_STORE"))                                        # [9] Tracking only = 0, Teaching point = 1
+      et[9] = "1" if flag("OTC_ET_KEEP_COMPENSATION") else "0"                              # [10] Keep compensation
+
+      self.stArgs = st
+      self.etArgs = et
+
+   def OutputST(self, operator: DULPythonDownloadOperator):
+      """Start tracking command, only when OTC_ST_ST_ON is true."""
+      if self.stArgs:
+         self.AddLineToSource("ST " + ",".join(self.stArgs))
+
+   def OutputET(self, operator: DULPythonDownloadOperator):
+      """End tracking command, only when OTC_ST_ST_ON is true."""
+      if self.etArgs:
+         self.AddLineToSource("ET " + ",".join(self.etArgs))
 
    def OutputArcOnEvent(self, operator: DULPythonDownloadOperator, motion: DULPythonMotion, event: DULPythonEvent):
       """Daihen arc on command
@@ -1070,19 +1209,14 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
          logger.LogError("Downloader Error: Can't access attribute: " + self.OTC_ARCON_JSON)
          logger.LogError("Downloader Error: Matching Daihen Arc Weld Technology plugin missing?")
       
-      # ********************** DEBURRING **********************
-      if self.OTCDeburringMethod == True:
-         # ASSIG 1,0,2,0,999,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-         self.AddLineToSource("%s %s,0,2,0,%s,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" % (self.otcArcOn, self.otcPowerSourceNumber, format(self.OTCDeburringSpeed*1000, ".1f")))
-         return
-         # ============= no further on Deburring ==============
       
       # Convert JSON string back to JSON and fill class attributes
       data = json.loads(arcOnStr)
       for key, value in data.items():
          setattr(self.ArcOnInfo, key, value)
 
-      self.AddLineToSource(self.OutputWBPLOn(operator))
+      self.AddLineToSource(self.OutputASPLX(operator))
+      self.OutputST(operator)
                   
       # Output offset at End of weld
       if self.SeamFindingEndId != 0:
@@ -1094,10 +1228,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
 
          self.SeamFindingEndId = 0
 
-      # Start seam tracking
-      # if self.SeamCalibrationMethod == self.AW_SEAMTRACKING:
-      if self.LaserTrackerOnOff:
-         self.AddLineToSource("ZT %d,%d,1,%d,0,0,0,0,0,0,%d,%d,%d" % (self.GroupRobot,self.LaserSensorId,self.LaserZtGFF, self.LaserZtPosRegister,self.LaserZtPosture,self.LaserZtLSR))
 
    def OutputArcOffEvent(self, operator: DULPythonDownloadOperator, motion: DULPythonMotion, event: DULPythonEvent):
       """Set the current speed from speed event
@@ -1107,22 +1237,8 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
          motion: current motion object
          event: event object
       """
-
-      # ********************** DEBURRING **********************
-      if self.OTCDeburringMethod == True:
-         # ASSIG 1,0,2,0,999,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-         #self.AddLineToSource("AESIG 1,0,2,0,%d,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" % (self.OTCDeburringSpeed))
-         #self.AddLineToSource("%s %s,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" % (self.otcArcOff, self.otcPowerSourceNumber))
-         self.AddLineToSource("%s %s,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" % (self.otcArcOff, self.otcPowerSourceNumber))
-         return
-         # ============= no further on Deburring ==============
-      
-      # Stop seam tracking
-      # if self.SeamCalibrationMethod == self.AW_SEAMTRACKING:
-      if self.LaserTrackerOnOff:
-         self.AddLineToSource("ZE %d,1,1,%d,1,%d,0,%d,-1,0" % (self.GroupRobot,self.LaserZeStoreNumber,self.LaserZeStoreCoordinate, self.LaserZeOverDevRange))
-
-      self.AddLineToSource(self.OutputWBPLOff(operator))
+      self.OutputET(operator)
+      self.AddLineToSource(self.OutputAEPLX(operator))
 
    def OutputSeamTrackingEvent(self, operator: DULPythonDownloadOperator, motion: DULPythonMotion, event: DULPythonEvent):
       """Turn Seam tracker on if it's not on already

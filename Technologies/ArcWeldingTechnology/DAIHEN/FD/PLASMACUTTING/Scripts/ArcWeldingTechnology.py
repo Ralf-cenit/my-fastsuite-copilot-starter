@@ -222,6 +222,11 @@ def PostTechInitAttributes(Operator: CENPyOlpTech_AttribInitOperator):
    # ASPLX/AEPLX parameters, visible only for OTC_WELD_PRGNR_DEF = 0
    CreatePlasmaAttributes(attribCreator, DEF_SUFFIX, recompute=True, visible=False)
 
+   # ST/ET tracking cycle parameters, visible only for OTC_ST_ST_ON = true
+   stOn = attribCreator.AddBool(OTC_ST_ST_ON, False, PLASMA_OLP_FLAGS, OTC_ST_ST_ON)
+   stOn.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+   CreatePlasmaAttributes(attribCreator, DEF_SUFFIX, recompute=True, visible=False, attribs=TRACKING_ATTRIBS)
+
    attWM1 = attribCreator.AddEnum(OTC_CELL_UNIT, OTC_CELL_UNIT_LIST, OTC_CELL_UNIT_LIST[0], GLOBAL_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, OTC_CELL_UNIT)
    attWM1.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
    attWM1.SetReadOnly(False)
@@ -602,7 +607,7 @@ def PostTechOnAttribChanged(Operator: CENPyOlpTech_AttribChangedOperator):
          laserZnSearchRange.SetVisibility(useLaserZnOn)
 
          # Hide/ShowLaser Seam Find - ZJ
-         laserZjGFF.SetVisibility(+6)
+         laserZjGFF.SetVisibility(useLaserZjOn)
          laserZjGAP.SetVisibility(useLaserZjOn)
          laserZjStoreNumber.SetVisibility(useLaserZjOn)
          laserZjBasePositionY.SetVisibility(useLaserZjOn)
@@ -684,6 +689,9 @@ def PostTechOnAttribChanged(Operator: CENPyOlpTech_AttribChangedOperator):
          attribSetter.SetDouble("Speed", 0.03)
       SetPlasmaVisibility(attribGetter, DEF_SUFFIX, OtcWeldPrgnrDef == 0)
 
+   if (attribName == OTC_ST_ST_ON):
+      SetPlasmaVisibility(attribGetter, DEF_SUFFIX, attribGetter.GetBool(OTC_ST_ST_ON), TRACKING_ATTRIBS)
+
    if (attribName == OTC_CELL_UNIT):
       # Read the DAIHEN Weld Power Source data
       path = str(os.path.dirname(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))) + '\\TechTabs\\')
@@ -751,29 +759,13 @@ def PostTechOnAttribChanged(Operator: CENPyOlpTech_AttribChangedOperator):
 # Customizing End
 
 # -------------------------------------------------------------------------------------------
-# Technology post on frame change
-# def PostTechOnFrameChanged(Operator):
-#    # get logger
-#    logging = Operator.GetLoggerOperator()
-#    # debug logging
-#    logging.LogDebug(FILE_NAME + DEBUG_POST_ON_FRAME_CHANGE_START)
-   
-#    # attribGetter = Operator.GetAttribGetter()
-#    # attribSetter = Operator.GetAttribSetter()
-
-#    # YOUR CODE
-
-#    # debug logging
-#    logging.LogDebug(FILE_NAME + DEBUG_INIT_ATTRIBS_END)
-
 
 # -------------------------------------------------------------------------------------------
 # Technology get technology Python version
 def GetPythonTechnologyVersion():
    # Released version numbers should be increased by 100 to leave enough versions for
    # customizations and make upgrades of customizations to a newer release easier.
-   # 100 = R2024.2.2
-   return 111
+   return 0
 
 # -------------------------------------------------------------------------------------------
 # Technology post update technology
@@ -785,320 +777,15 @@ def PostTechUpdate(Operator : CENPyOlpTech_UpdateOperator):
    lastVersion = Operator.GetLastSavedPythonTechnologyVersion()
    currentVersion = GetPythonTechnologyVersion()
    logging.LogInfo('Last script version: ' + str(lastVersion) + '. Current script version: ' + str(currentVersion))
-   program = Operator.GetOlpProgram()
-   attribGetter = Operator.GetAttribGetter(program)
-   attribSetter = Operator.GetAttribSetter(program)
-   attribCreator = Operator.GetAttribCreator(program)
+   # program = Operator.GetOlpProgram()
+   # attribGetter = Operator.GetAttribGetter(program)
+   # attribSetter = Operator.GetAttribSetter(program)
+   # attribCreator = Operator.GetAttribCreator(program)
    
-   if (lastVersion < 100):
-      # attribGetter = Operator.GetAttribGetter(program)
-      # RemoveAttribute(Operator,program,'ArcWeldingGlobalPortTouch')
-
-      # arcOnCode = attribGetter.GetAttributeByName(OTC_ARC_ON_CODE)
-      # arcOnCode.SetVisibility(True)
-      # arcOffCode = attribGetter.GetAttributeByName(OTC_ARC_OFF_CODE)
-      # arcOffCode.SetVisibility(True)
-
-      #logging.LogInfo('...........................GetAttributeByName(Speed)')
-      speed = attribGetter.GetAttributeDoubleByName('Speed')
-      if speed.IsValid():
-         #logging.LogInfo('.................................SetOlpPropertySpeed')
-         speed.SetOlpProperty(GLOBAL_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE)
-      #logging.LogInfo('...........................')
-      
-      #logging.LogInfo('...........................GetAttributeDoubleByName(FlybyWelding)' )
-      flybyWelding = attribGetter.GetAttributeDoubleByName("FlybyWelding")
-      if flybyWelding.IsValid():
-         #logging.LogInfo('.................................SetOlpProperty FlybyWelding')
-         flybyWelding.SetOlpProperty(GLOBAL_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE)
-      #logging.LogInfo('...........................')
-      
-      #logging.LogInfo('...........................GetAttributeDoubleByName(FlybyRetract)')
-      #flybyRetract = attribGetter.GetAttributeDoubleByName("FlybyRetract")
-      #if flybyRetract.IsValid():
-      #   logging.LogInfo('.................................SetOlpProperty FlybyRetract')
-      #   flybyRetract.SetOlpProperty(GLOBAL_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE)
-      #logging.LogInfo('...........................')
-      
-      childs = program.GetChildComponents()
-      for child in childs:
-          # loop through Program-Components...
-          typOpGr = child.GetType()
-          #logging.LogInfo(",,,,,,,, PROGRAM - CHILD.GetType = " + str(typOpGr))
-          # ...getting OpGroups
-          if typOpGr == 2:
-              # ----------- set attribute on OpGroup ---------------------------------------------------------
-              childAttribGetter = Operator.GetAttribGetter(child)
-              # set Attribute AW_SEAM_CALIBRATION_METHOD
-              try:
-                 calibMethod = childAttribGetter.GetAttributeEnumByName(AW_SEAM_CALIBRATION_METHOD)
-                 if calibMethod.IsValid():
-                   logging.LogInfo('Update on Group AW_SEAM_CALIBRATION_METHOD : SetOlpProperty : OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE')
-                   calibMethod.SetOlpProperty(OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE)
-              except:
-                 logging.LogError("-----------CANNOT set Attribute ''AW_SEAM_CALIBRATION_METHOD'' ")
-              # ----------- set attribute on OpGroup ---------------------------------------------------------
-              
-              # Get OpGroup Componenets
-              opchilds = child.GetChildComponents()
-              for opchild in opchilds:
-                 # loop through OpGroup-Components...
-                 typOp = opchild.GetType()
-                 #logging.LogInfo(",,,,,,,,..... OPGROUP - CHILD.GetType = " + str(typOp))
-                 # ...getting Operations
-                 if typOp == 3:
-                     # ----------- set attribute on Operation ---------------------------------------------------------
-                     childAttribGetter = Operator.GetAttribGetter(opchild)
-                     # set Attribute AW_SEAM_CALIBRATION_METHOD
-                     try:
-                       calibMethod = childAttribGetter.GetAttributeEnumByName(AW_SEAM_CALIBRATION_METHOD)
-                       if calibMethod.IsValid():
-                          logging.LogInfo('Update on Operation AW_SEAM_CALIBRATION_METHOD : SetOlpProperty : OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE')
-                          calibMethod.SetOlpProperty(OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE)
-                     except:
-                        logging.LogError("-----------CANNOT set Attribute ''AW_SEAM_CALIBRATION_METHOD'' ")
-                     # ----------- set attribute on Operation ---------------------------------------------------------
-      
-      attribCreator.AddInteger(OTC_POWER_SOURCE_NUMBER, 1, 1, 2, GLOBAL_ATTRIBUTE | USER_ATTRIBUTE | PROCESS_ATTRIBUTE, OTC_POWER_SOURCE_NUMBER)
-      attribCreator.AddInteger(AW_GLOBAL_TOUCH_COUNTER, 501, 1, MAX_INTEGER, GLOBAL_ATTRIBUTE | USER_ATTRIBUTE, AW_GLOBAL_TOUCH_COUNTER)
-      # attribCreator.AddDouble('FlybyWelding', 50, 0, 100, 10, USER_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_PERCENT, 'FlybyWelding')
-      attribCreator.AddInteger(OTC_SMOOTHNESS, 0, 0, 3, USER_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | GLOBAL_ATTRIBUTE, OTC_SMOOTHNESS)
-
-      # Read the DAIHEN Weld Power Source data
-      path = str(os.path.dirname(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))) + '\\TechTabs\\')
-      filename = 'CellDefaults.csv'
-
-      # check it by PlugIn Manager
-      csvPath = Operator.GetTechTabFolder("CellDefaults.csv")
-      
-      if os.path.exists(csvPath):
-         cellDefaultsFile = csvPath
-      else:
-         cellDefaultsFile = path + filename
-
-      try:
-         # creating empty lists
-         OTC_CELL_UNIT_LIST=[]
-         OTC_ARC_ON_LIST=[]
-         OTC_ARC_OFF_LIST=[]
-         OTC_UNIT_NAME_LIST=[]
-         OTC_UNIT_MECHS_LIST=[]
-         
-         # read content from the file
-
-         with open(cellDefaultsFile, 'r') as csvfile:
-            csv_reader = csv.reader(csvfile, delimiter = ';', quotechar = '"', quoting=csv.QUOTE_NONE, lineterminator = '\r\n')
-            # ignore the first line
-            next(csv_reader)
-            # reading line by line until the end of the file
-            # the content is added to the end of the list, until everyting in read
-            for row in csv_reader:
-               OTC_CELL_UNIT_LIST.append(row[0])
-               OTC_ARC_ON_LIST.append(row[1])
-               OTC_ARC_OFF_LIST.append(row[2])
-               OTC_UNIT_NAME_LIST.append(row[3])
-               OTC_UNIT_MECHS_LIST.append(row[8])
-
-      except:
-         print('Error Reading CSV File')
-
-      # Create DAIHEN WELD Power SOurce ENUM attribute
-      att1 = attribCreator.AddInteger(OTC_WELD_PRGNR_DEF, 1, 0, 999, GLOBAL_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, OTC_WELD_PRGNR)
-      att1.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
-      att2 = attribCreator.AddInteger(OTC_WELD_OFF_PRGNR_DEF, 1, 0, 999, GLOBAL_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, OTC_WELD_OFF_PRGNR)
-      att2.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
-
-      attWM1 = attribCreator.AddEnum(OTC_CELL_UNIT, OTC_CELL_UNIT_LIST, OTC_CELL_UNIT_LIST[0], GLOBAL_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, OTC_CELL_UNIT)
-      attWM1.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
-      attWM1.SetReadOnly(False)
-      attWM1.SetVisibility(True)
-
-      attWM2 = attribCreator.AddString(OTC_ARC_ON_CODE, OTC_ARC_ON_LIST[0], GLOBAL_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, OTC_ARC_ON_CODE)
-      attWM2.SetReComputeEnterState(ENTERSTATE_NORECOMPUTE)
-      attWM2.SetReadOnly(True)
-      attWM2.SetVisibility(True)
-
-      attWM3 = attribCreator.AddString(OTC_ARC_OFF_CODE, OTC_ARC_OFF_LIST[0], GLOBAL_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, OTC_ARC_OFF_CODE)
-      attWM3.SetReComputeEnterState(ENTERSTATE_NORECOMPUTE)
-      attWM3.SetReadOnly(True)
-      attWM3.SetVisibility(False)
-      
-      attWM4 = attribCreator.AddString(OTC_UNIT_NAME, OTC_UNIT_NAME_LIST[0], GLOBAL_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, OTC_UNIT_NAME)
-      attWM4.SetReComputeEnterState(ENTERSTATE_NORECOMPUTE)
-      attWM4.SetReadOnly(True)
-      attWM4.SetVisibility(True)
-
-      attWM8 = attribCreator.AddString(OTC_UNIT_MECHS, OTC_UNIT_MECHS_LIST[0], GLOBAL_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, OTC_UNIT_MECHS)
-      attWM8.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
-      attWM8.SetReadOnly(True)
-      attWM8.SetVisibility(True)
-
-      #logging.LogInfo('...........................GetAttributeByName(AW_TOUCHSENS_CONNECT_TYPE)')
-      attConnectionType = attribGetter.GetAttributeByName(AW_TOUCHSENS_CONNECT_TYPE)
-      attConnectionType.SetOlpProperty(GLOBAL_ATTRIBUTE | USER_ATTRIBUTE)
-      attConnectionType.SetVisibility(True)
-      #logging.LogInfo('...........................')
-
-      # Hide original Weave attributes
-      #logging.LogInfo('...........................GetAttributeByName(UseWeaveDefine)')
-      weave = attribGetter.GetAttributeByName('UseWeaveDefine')
-      weave.SetVisibility(False)
-      #logging.LogInfo('...........................')
-
-      # Arc Sensing (FD-AR) attributes
-      arcSensorId = attribCreator.AddInteger(AW_ARCSENSE_ST_SENSOR_ID, 1, 1, 12, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_ARCSENSE_ST_SENSOR_ID)
-
-      # Laser Tracking Start - ZT
-      laserSensorId = attribCreator.AddInteger(AW_LASER_SENSOR_ID, 1, 1, 12, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_SENSOR_ID)
-      laserFovX = attribCreator.AddDouble(AW_LASER_FOV_X,0.05, -0.999, 0.999, 0.001, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_FOV_X)
-      laserFovY = attribCreator.AddDouble(AW_LASER_FOV_Y,0.0, -0.999, 0.999, 0.001, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_FOV_Y)
-      laserFovZ = attribCreator.AddDouble(AW_LASER_FOV_Z,-0.04, -0.999, 0.999, 0.001, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_FOV_Z)
-      laserFovA = attribCreator.AddDouble(AW_LASER_FOV_RX,0.0, -90, 90, 5, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_ANGLE, AW_LASER_FOV_RX)
-      laserFovB = attribCreator.AddDouble(AW_LASER_FOV_RY,20.0, -90, 90, 5, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_ANGLE, AW_LASER_FOV_RY)
-      laserFovC = attribCreator.AddDouble(AW_LASER_FOV_RZ,0.0, -90, 90, 5, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_ANGLE, AW_LASER_FOV_RZ)
-      laserZtGFF = attribCreator.AddInteger(AW_LASER_ZT_GFF, 1, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZT_GFF)
-      laserZtLSR = attribCreator.AddInteger(AW_LASER_ZT_LSR, 1, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZT_LSR)
-      laserZtPosRegister = attribCreator.AddInteger(AW_LASER_ZT_POS_REGISTER, 1, 1, 99, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZT_POS_REGISTER)
-      laserZtPosture = attribCreator.AddInteger(AW_LASER_ZT_POSTURE, 0, 0, 10, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZT_POSTURE)
-
-      # Laser Tracking End - ZE
-      laserZeStoreNumber = attribCreator.AddInteger(AW_LASER_ZE_STORE_NUMBER, 1, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZE_STORE_NUMBER)
-      laserZeStoreCoordinate = attribCreator.AddInteger(AW_LASER_ZE_STORE_COORDINATE, 1, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZE_STORE_COORDINATE)
-      laserZeOverDevRange = attribCreator.AddDouble(AW_LASER_ZE_OVER_DEV_RANGE,0.0, 0.0, 0.999, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZE_OVER_DEV_RANGE)
-
-      # Laser Seam Start Search - ZF
-      laserZfOn = attribCreator.AddBool(AW_LASER_ZF_ON, False, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZF_ON)
-      laserZfGFF = attribCreator.AddInteger(AW_LASER_ZF_GFF, 0, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZF_GFF)
-      laserZfLSR = attribCreator.AddInteger(AW_LASER_ZF_LSR, 0, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZF_LSR)
-      laserZfPosRegister = attribCreator.AddInteger(AW_LASER_ZF_POS_REGISTER, 1, 1, 99, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZF_POS_REGISTER)
-      laserZfPosture = attribCreator.AddInteger(AW_LASER_ZF_POSTURE, 0, 0, 10, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZF_POSTURE)
-      laserZfStoreNumber = attribCreator.AddInteger(AW_LASER_ZF_STORE_NUMBER, 1, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZF_STORE_NUMBER)
-      laserZfStoreCoordinate = attribCreator.AddInteger(AW_LASER_ZF_STORE_COORDINATE, 1, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZF_STORE_COORDINATE)
-      laserZfSearchRange = attribCreator.AddDouble(AW_LASER_ZF_SEARCH_RANGE,0.0, 0.0, 0.999, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZF_SEARCH_RANGE)
-      laserZfOffset = attribCreator.AddDouble(AW_LASER_ZF_OFFSET,0.0, 0.0, 0.999, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZF_OFFSET)
-      laserZfSpeed = attribCreator.AddDouble(AW_LASER_ZF_SPEED,0.0, 0.0, 0.999, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZF_SPEED)
-
-      # Laser Seam Start Search - ZF
-      laserZnOn = attribCreator.AddBool(AW_LASER_ZN_ON, False, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZN_ON)
-      laserZnGFF = attribCreator.AddInteger(AW_LASER_ZN_GFF, 0, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZN_GFF)
-      laserZnLSR = attribCreator.AddInteger(AW_LASER_ZN_LSR, 0, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZN_LSR)
-      laserZnOffset = attribCreator.AddDouble(AW_LASER_ZN_OFFSET,0.0, 0.0, 0.999, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZN_OFFSET)
-      laserZnSearchRange = attribCreator.AddDouble(AW_LASER_ZN_SEARCH_RANGE,0.0, 0.0, 0.999, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZN_SEARCH_RANGE)
-
-
-      # Laser Seam Search - ZJ
-      laserZjOn = attribCreator.AddBool(AW_LASER_ZJ_ON, False, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZJ_ON)
-      laserZjOn.SetReComputeEnterState(ENTERSTATE_COMPLETE)
-      laserZjGFF = attribCreator.AddInteger(AW_LASER_ZJ_GFF, 0, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZJ_GFF)
-      laserZjGAP = attribCreator.AddInteger(AW_LASER_ZJ_GAP, 0, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZJ_GAP)
-      laserZjStoreNumber = attribCreator.AddInteger(AW_LASER_ZJ_STORE_NUMBER, 0, 1, 999, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | OPERATION_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZJ_STORE_NUMBER)
-      laserZjBasePositionY = attribCreator.AddDouble(AW_LASER_ZJ_BASE_POS_Y, 0.0, -0.10, 0.10, 0.001, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZJ_BASE_POS_Y)
-      laserZjBasePositionY.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
-      laserZjBasePositionZ = attribCreator.AddDouble(AW_LASER_ZJ_BASE_POS_Z, 0.0, -0.10, 0.10, 0.001, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZJ_BASE_POS_Z)
-      laserZjBasePositionZ.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
-      laserZjSearchWaitDelay = attribCreator.AddDouble(AW_LASER_ZJ_SEARCH_DELAY, 0.0, 0.0, 10.0, 0.1, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_TIME, AW_LASER_ZJ_SEARCH_DELAY)
-      laserZjSearchStableDelay = attribCreator.AddDouble(AW_LASER_ZJ_STABLE_DELAY, 0.0, 0.0, 10.0, 0.1, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_TIME, AW_LASER_ZJ_STABLE_DELAY)
-      
-      laserZjStoreCoordinates = attribCreator.AddEnum(AW_LASER_ZJ_STORE_COORDINATES, AW_LASER_ZJ_STORE_LIT, AW_LASER_ZJ_STORE_LIT[0], PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZJ_STORE_COORDINATES)
-   
-      laserZjDevComposition = attribCreator.AddBool(AW_LASER_ZJ_DEV_COMPOSITION, False, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZJ_DEV_COMPOSITION)
-      laserZjAutoManualModify = attribCreator.AddBool(AW_LASER_ZJ_AUTO_MANUAL_MODIFY, False, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, AW_LASER_ZJ_AUTO_MANUAL_MODIFY)
-   
-      laserZjDeviationLength = attribCreator.AddDouble(AW_LASER_ZJ_DEVIATION_LENGTH, 0.0, 0.0, 10.0, 0.1, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZJ_DEVIATION_LENGTH)
-      laserZjMinDepthValue = attribCreator.AddDouble(AW_LASER_ZJ_MIN_DEPTH_VALUE, 0.0, 0.0, 10.0, 0.1, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZJ_MIN_DEPTH_VALUE)
-      laserZjGapWatchRangeMax = attribCreator.AddDouble(AW_LASER_ZJ_GAP_WATCH_RANGE_MAX, 0.0, 0.0, 10.0, 0.1, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZJ_GAP_WATCH_RANGE_MAX)
-      laserZjGapWatchRangeMin = attribCreator.AddDouble(AW_LASER_ZJ_GAP_WATCH_RANGE_MIN, 0.0, 0.0, 10.0, 0.1, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_LENGTH, AW_LASER_ZJ_GAP_WATCH_RANGE_MIN)
-      laserZjAngleOneRangeMax = attribCreator.AddDouble(AW_LASER_ZJ_ANGLE_ONE_RANGE_MAX, 0.0, 0.0, 360.0, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_ANGLE, AW_LASER_ZJ_ANGLE_ONE_RANGE_MAX)
-      laserZjAngleOneRangeMin = attribCreator.AddDouble(AW_LASER_ZJ_ANGLE_ONE_RANGE_MIN, 0.0, 0.0, 360.0, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_ANGLE, AW_LASER_ZJ_ANGLE_ONE_RANGE_MIN)
-      laserZjAngleTwoRangeMax = attribCreator.AddDouble(AW_LASER_ZJ_ANGLE_TWO_RANGE_MAX, 0.0, 0.0, 360.0, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_ANGLE, AW_LASER_ZJ_ANGLE_TWO_RANGE_MAX)
-      laserZjAngleTwoRangeMin = attribCreator.AddDouble(AW_LASER_ZJ_ANGLE_TWO_RANGE_MIN, 0.0, 0.0, 360.0, 1.0, PROCESS_ATTRIBUTE |USER_ATTRIBUTE | GLOBAL_ATTRIBUTE, ATTRIB_ANGLE, AW_LASER_ZJ_ANGLE_TWO_RANGE_MIN)
-   
-   if (lastVersion < 101):
-      # --------------------------------------------------------------------------------------------
-      # Download Flag for output all Positions in JOINT Mode
-      attrib = attribGetter.GetAttributeByName(AW_DOWNLOAD_JOINTS_ONLY)
-      if not attrib.IsValid():
-         attribCreator.AddBool(AW_DOWNLOAD_JOINTS_ONLY, False, GLOBAL_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, AW_DOWNLOAD_JOINTS_ONLY)
-         #logging.LogInfo('...........................Python Update : created AW_DOWNLOAD_JOINTS_ONLY = "DownloadJointsOnly"')
-      else:
-         attrib.SetOlpProperty(GLOBAL_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE)
-         #logging.LogInfo('...........................Python Update : already exist AW_DOWNLOAD_JOINTS_ONLY = "DownloadJointsOnly", set OlpProperty GlobalProcessUser')
-
-   if (lastVersion < 110):
-      
-      #logging.LogInfo('...........................GetAttributeByName(Speed)')
-      speed = attribGetter.GetAttributeDoubleByName('Speed')
-      if speed.IsValid():
-         #logging.LogInfo('.................................SetOlpPropertySpeed')
-         speed.SetOlpProperty(GLOBAL_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE)
-
-   if (lastVersion < 111):
-      # --------------------------------------------------------------------------------------------
-      # Download Flag for output all Positions in JOINT Mode
-      childs = program.GetChildComponents()
-      #logging.LogInfo(".......AWTech::Update found Components # " + str(len(childs)))
-      iC = 0
-      for child in childs:
-          # loop through Program-Components...
-          iC = iC + 1
-          #logging.LogInfo(".........AWTech::Update found Component # " + str(iC) + " |  Type : " + str(child.GetType()))
-          typOpGr = child.GetType()
-          # ...getting Operations
-          if typOpGr == OLPPROGRAMCOMPONENTTYPE_OPERATIONGROUP:
-              subChilds = child.GetChildComponents()
-              for subChild in subChilds:
-                     # loop through OpGroup-Components...
-                     typOp = subChild.GetType()
-                     # ...getting Operations
-                     if typOp == OLPPROGRAMCOMPONENTTYPE_OPERATION:
-                        childAttribGetter = Operator.GetAttribGetter(subChild)
-                        childAttribCreator = Operator.GetAttribCreator(subChild)
-                        #logging.LogInfo(".......AWTech::Update found Operation")
-                        if childAttribGetter is not None and childAttribCreator is not None:
-                           # ----------- set attribute on TouchSens Operation ---------------------------------------------------------
-                           attribA = childAttribGetter.GetAttributeByName("SF1_P12_IDX_STORE_COORD")
-                           attribB = childAttribGetter.GetAttributeByName(SF1_P12_ENUM_STORE_COORD)
-                           if attribA.IsValid() and not attribB.IsValid():
-                                 #logging.LogInfo("..................AWTech::Update add Attribute ''SF1_P12_ENUM_STORE_COORD'' on Operation")
-                                 # create Attribute SF1_P12_ENUM_STORE_COORD if SF1_P12_IDX_STORE_COORD (then it's a TouchSensing OP)
-                                 try:
-                                    childAttribCreator.AddEnum(SF1_P12_ENUM_STORE_COORD,SF1_P12_ENUM_OPTIONS,SF1_P12_ENUM_OPTIONS[0], OPERATION_ATTRIBUTE | USER_ATTRIBUTE | PROCESS_ATTRIBUTE,SF1_P12_ENUM_STORE_COORD)
-                                    #logging.LogInfo("......................AWTech::Update setted Attribute ''SF1_P12_ENUM_STORE_COORD'' on Operation")
-                                 except:
-                                    logging.LogError("x x x x x x x x CANNOT set Attribute ''SF1_P12_ENUM_STORE_COORD'' x x x x x x x x")
-                           else:
-                              #logging.LogInfo("..................AWTech::Update Attribute no need to set ''SF1_P12_ENUM_STORE_COORD'' on this Operation.")
-                              iDummy = 0
-                           # ----------- set attribute on OpGroup ---------------------------------------------------------
-
-   completeRecomputeNeeded = True   
+   completeRecomputeNeeded = False   
 
    return completeRecomputeNeeded
 
-def RemoveAttribute(Operator: CENPyOlpTech_UpdateOperator, component, Name):
-   if component.GetType() < 4:
-      attribGetter = Operator.GetAttribGetter(component)
-
-      att = attribGetter.GetAttributeByName(Name)
-      if (att):
-         if Operator.RemoveAttribute(component,Name) == False:
-            print("Error removing attribute     " + Name)         
-
-   for childComponent in component.GetChildComponents():      
-      RemoveAttribute(Operator, childComponent, Name)
-
-
-def RemoveAttributeFromWM(Operator: CENPyOlpTech_UpdateOperator, component, Name, CreatorName):
-   if component.GetType() < 4 and component.GetCreatorName()==CreatorName:
-      attribGetter = Operator.GetAttribGetter(component)
-
-      att = attribGetter.GetAttributeByName(Name)
-      if (att):
-         if Operator.RemoveAttribute(component,Name) == False:
-            print("Error removing attribute     " + Name)         
-
-   for childComponent in component.GetChildComponents():      
-      RemoveAttributeFromWM(Operator, childComponent, Name, CreatorName)
 
    # ==               ==========================================================================================
 def getRelatedDataSet(Operator, pgmnr):
