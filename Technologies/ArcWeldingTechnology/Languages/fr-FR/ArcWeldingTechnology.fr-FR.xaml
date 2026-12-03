@@ -1,0 +1,1032 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+   <!--  The name of this ResourceDictionary. Should not be localized.  -->
+   <sys:String x:Key="ResourceDictionaryName">Loc-fr-FR</sys:String>
+   <!--  start localization of UI elements  -->
+   <sys:String x:Key="TechnologyName">Soudage à l'arc</sys:String>
+   <!--  start localization of UI elements  -->
+   <sys:String x:Key="ArcWeldingActiveWorkMethod">Méthode active</sys:String>
+   <sys:String x:Key="WeldContour">Soudage contour</sys:String>
+   <sys:String x:Key="WPSAutomatic">WPS Automatique</sys:String>
+   <sys:String x:Key="WPSAutomaticNames">WPS</sys:String>
+   <sys:String x:Key="SeamCalibrationMethod">Calibration</sys:String>
+   <sys:String x:Key="TouchSensByPoint">Détection par point</sys:String>
+   <sys:String x:Key="TouchSensAutomatic">Détection automatique</sys:String>
+   <sys:String x:Key="SeamSearchLegacy">Recherche de joint</sys:String>
+   <sys:String x:Key="SeamSearching">Recherche de joint via laser (point)</sys:String>
+   <sys:String x:Key="SeamFinding">Recherche de joint via laser 2D</sys:String>
+   <sys:String x:Key="SeamTracking">Suivi de joint via laser 2D</sys:String>
+   <sys:String x:Key="SeamTrackingDB">Suivi de joint via laser 2D</sys:String>
+   <sys:String x:Key="ArcspotPoint">Soudage point (Pointage)</sys:String>
+   <sys:String x:Key="AW_WM_ACTIVE">Méthode</sys:String>
+   <sys:String x:Key="Welding">Soudure</sys:String>
+   <sys:String x:Key="Seam search">Recherche de joint</sys:String>
+   <sys:String x:Key="ArcWeldingMethod">Méthode soudure continue</sys:String>
+   <sys:String x:Key="StitchWeldingWorkMethod">Méthode soudure</sys:String>
+   <sys:String x:Key="BoxWeldingWorkMethod">Soudage boîte</sys:String>
+   <sys:String x:Key="ContourPointWorkMethod">Recherche de joint</sys:String>
+   <sys:String x:Key="TouchSensingWorkMethod">Méthode détection</sys:String>
+   <sys:String x:Key="MulitLayerWeldingWork">Soudage multi-passe</sys:String>
+   <sys:String x:Key="ArcSpotWorkMethod">Méthode pointage</sys:String>
+   <sys:String x:Key="ArcSpotMethod">Méthode pointage</sys:String>
+   <sys:String x:Key="SeamFindingWorkMethod">Recherche de joint</sys:String>
+   <sys:String x:Key="SeamSearchWorkMethod">Recherche de joint au pointage laser</sys:String>
+   <sys:String x:Key="DefaultUploadMethod">Charger</sys:String>
+   <!--  arc on off event  -->
+   <sys:String x:Key="UseSearch">Recherche de joint</sys:String>
+   <sys:String x:Key="UseWeave">Balayage</sys:String>
+   <sys:String x:Key="ArcOn">Arc on</sys:String>
+   <sys:String x:Key="ArcOff">Arc off</sys:String>
+   <sys:String x:Key="ToolOnEvent">Arc on</sys:String>
+   <sys:String x:Key="ToolOffEvent">Arc off</sys:String>
+   <!--  Work and travel angle definition parameter  -->
+   <sys:String x:Key="WeldingSetup">Configuration soudage à l’arc</sys:String>
+   <sys:String x:Key="WeldingMotion">Déplacement</sys:String>
+   <sys:String x:Key="LocalOffsetRx">Angle de travail</sys:String>
+   <sys:String x:Key="LocalOffsetRy">Angle d’avance</sys:String>
+   <sys:String x:Key="LocalOffsetRz">Orientation outil</sys:String>
+   <!--  arcwelding parameter  -->
+   <sys:String x:Key="UseWeaveDefine">Balayage</sys:String>
+   <sys:String x:Key="WeaveFrequenzDefine">Fréquence</sys:String>
+   <sys:String x:Key="WeaveWidthDefine">Largeur</sys:String>
+   <sys:String x:Key="WeaveTime1Define">Temps 1</sys:String>
+   <sys:String x:Key="WeaveTime2Define">Temps 2</sys:String>
+   <sys:String x:Key="WeaveOnOff">Balayage</sys:String>
+   <sys:String x:Key="WeaveFrequenz">Fréquence</sys:String>
+   <sys:String x:Key="WeaveWidth">Largeur</sys:String>
+   <sys:String x:Key="WeaveTime1">Temps 1</sys:String>
+   <sys:String x:Key="WeaveTime2">Temps 2</sys:String>
+   <sys:String x:Key="FlybyWelding">Lissage</sys:String>
+   <sys:String x:Key="Speed">Vitesse</sys:String>
+   <!--  approach/retract  -->
+   <sys:String x:Key="Approach">Approche</sys:String>
+   <sys:String x:Key="ApproachRule">Type d'approche</sys:String>
+   <sys:String x:Key="ApproachArcWeldingStitch">Un point</sys:String>
+   <sys:String x:Key="ApproachArcWelding">Un point</sys:String>
+   <sys:String x:Key="ArcSpotApproach">Un point</sys:String>
+   <sys:String x:Key="ApproachLengthX">Décalage tangentiel</sys:String>
+   <sys:String x:Key="ApproachLengthY">Décalage bitangentiel</sys:String>
+   <sys:String x:Key="ApproachLengthZ">Décalage normale</sys:String>
+   <sys:String x:Key="ApproachMotionType">Type de mouvement</sys:String>
+   <sys:String x:Key="SpeedViaApproach">Vitesse</sys:String>
+   <sys:String x:Key="Retract">Retrait</sys:String>
+   <sys:String x:Key="RetractRule">Type de retrait</sys:String>
+   <sys:String x:Key="RetractArcWeldingStitch">Un point</sys:String>
+   <sys:String x:Key="RetractArcWelding">Un point</sys:String>
+   <sys:String x:Key="ArcSpotRetract">Un point</sys:String>
+   <sys:String x:Key="RetractLengthX">Décalage tangentiel</sys:String>
+   <sys:String x:Key="RetractLengthY">Décalage bitangentiel</sys:String>
+   <sys:String x:Key="RetractLengthZ">Décalage normale</sys:String>
+   <sys:String x:Key="FlybyRetract">Lissage</sys:String>
+   <sys:String x:Key="SpeedViaRetract">Vitesse</sys:String>
+
+   <!--  SeamFinding approach/retract  -->
+   <sys:String x:Key="SeamFindingApproach">Un point d'approche</sys:String>
+   <sys:String x:Key="SFApproachMotionType">Type de mouvement</sys:String>
+   <sys:String x:Key="ApproachOnePointDistanceZ">Décalage normale</sys:String>
+   <sys:String x:Key="SeamFindingRetract">Un point de retrait</sys:String>
+   <sys:String x:Key="RetractOnePointDistanceX">Décalage tangentiel</sys:String>
+   <sys:String x:Key="RetractOnePointDistanceZ">Décalage normale</sys:String>
+
+   <!--  Multilayer  -->
+   <sys:String x:Key="UseMultiLayer">Utiliser multi-passe</sys:String>
+
+   <!--  Work Methods  -->
+   <sys:String x:Key="UseBoxWelding">Soudage boîte</sys:String>
+   <sys:String x:Key="StartpointOffsetAW">Point départ décalé</sys:String>
+   <sys:String x:Key="EndpointOffsetAW">Point arrivée décalé</sys:String>
+   <!--  boxwelding  -->
+   <sys:String x:Key="Box-Strategy">Stratégie</sys:String>
+   <sys:String x:Key="StartpointDistanceBW">Longueur de départ</sys:String>
+   <sys:String x:Key="EndpointDistanceBW">Longueur d'arrivée</sys:String>
+   <sys:String x:Key="ApproachAngleBW">Angle d'approche</sys:String>
+   <sys:String x:Key="RetractAngleBW">Angle de retrait</sys:String>
+   <!--  stitchwelding  -->
+   <sys:String x:Key="WeldingMethod">Méthode soudure</sys:String>
+   <sys:String x:Key="Stitch Attributes">Attributs soudure discontinue</sys:String>
+   <sys:String x:Key="SeamLengthSW">Longueur de cordon</sys:String>
+   <sys:String x:Key="GapLengthSW">Longueur espacement</sys:String>
+   <sys:String x:Key="RecipeModeSW">Répartition</sys:String>
+   <sys:String x:Key="By Gap Length">Par longueur d'espacement</sys:String>
+   <sys:String x:Key="By Endpoint Distance">Par distance d'extrémité</sys:String>
+   <sys:String x:Key="NumberOfSeamsSW">Nombre de cordons</sys:String>
+   <sys:String x:Key="LinkTypeSW">Pont d'espacement</sys:String>
+   <sys:String x:Key="LinkDistanceSW">Hauteur du pont</sys:String>
+   <sys:String x:Key="LinkViaSpeedSW">Vitesse du pont</sys:String>
+   <sys:String x:Key="LinkFlybySW">Lissage du pont</sys:String>
+   <sys:String x:Key="Others">Autres</sys:String>
+   <sys:String x:Key="Direct">Direct</sys:String>
+   <sys:String x:Key="OnePoint">Un point</sys:String>
+   <sys:String x:Key="TwoPoint">Deux points</sys:String>
+   <sys:String x:Key="Continuous">Soudure continue</sys:String>
+   <sys:String x:Key="Stitch">Soudure discontinue</sys:String>
+   <sys:String x:Key="AlternateDirection">Direction inverse</sys:String>
+   <sys:String x:Key="StrategyID">Recette active</sys:String>
+
+   <!--  Event Stuff  -->
+   <sys:String x:Key="ArcOnEvent">Arc On</sys:String>
+   <sys:String x:Key="ArcOffEvent">Arc Off</sys:String>
+
+   <!--  Multilayer  -->
+   <sys:String x:Key="3_Runs">3_Passes</sys:String>
+   <sys:String x:Key="2_Runs">2_Passes</sys:String>
+   <sys:String x:Key="1_Run">1_Passe</sys:String>
+   <sys:String x:Key="3_Runs_noAppRet">3_Passes_SansAppRet</sys:String>
+   <sys:String x:Key="2_Runs_noAppRet">2_Passes_SansAppRet</sys:String>
+   <sys:String x:Key="1_Run_noAppRet">1_Passe_SansAppRet</sys:String>
+   <sys:String x:Key="3_Runs_AppRet">3_Passes_AppRet</sys:String>
+   <sys:String x:Key="2_Runs_AppRet">2_Passes_AppRet</sys:String>
+   <sys:String x:Key="1_Run_AppRet">1_Passe_AppRet</sys:String>
+
+   <!--  ContourPointWorkMethod  -->
+   <sys:String x:Key="ContourPointMotionType">Type de mouvement</sys:String>
+   <sys:String x:Key="ContourPointDistanceLengthOrPercent">Définition de la position du cycle</sys:String>
+   <sys:String x:Key="ContourPointDistanceLength">Position le long du contour</sys:String>
+   <sys:String x:Key="ContourPointDistancePercent">Position le long du contour (en %)</sys:String>
+   <!--  Local Offset Attributes Translation  -->
+   <sys:String x:Key="ContourPointLocalOffsetX">Décalage de X</sys:String>
+   <sys:String x:Key="ContourPointLocalOffsetY">Décalage de Y</sys:String>
+   <sys:String x:Key="ContourPointLocalOffsetZ">Décalage de Z</sys:String>
+   <!--  Local Offset Attributes Rotation  -->
+   <sys:String x:Key="ContourPointLocalOffsetRx">Angle de travail</sys:String>
+   <sys:String x:Key="ContourPointLocalOffsetRy">Angle d’avance</sys:String>
+   <sys:String x:Key="ContourPointLocalOffsetRz">Orientation outil</sys:String>
+
+   <!--  TouchSensingWorkMethod  -->
+   <sys:String x:Key="TSSeamSearch">Attributes de détection</sys:String>
+   <sys:String x:Key="TouchSensingMotionType">Type de mouvement</sys:String>
+   <sys:String x:Key="TouchSensingDistanceLengthOrPercent">Définition de la position du cycle</sys:String>
+   <sys:String x:Key="TouchSensingDistanceLength">Position le long du contour</sys:String>
+   <sys:String x:Key="TouchSensingDistancePercent">Position le long du contour (en %)</sys:String>
+   <sys:String x:Key="TSWireDiam">Diamètre du fil</sys:String>
+   <sys:String x:Key="TSSensingToolType">Sensor Tool Type</sys:String>
+
+   <!--  SeamSearchWorkMethod  -->
+   <sys:String x:Key="SeamSearchSensingLength">Décalage de départ depuis la détection</sys:String>
+   <sys:String x:Key="SeamSearchSensingSpeed">Vitesse de détection</sys:String>
+
+   <!--  SeamFindingWorkMethod  -->
+   <sys:String x:Key="SeamFindingParameters">Recherche de joint</sys:String>
+   <sys:String x:Key="SeamFindingDistance">Distance au laser</sys:String>
+   <sys:String x:Key="TooltipSeamFindingDistance">Décalage entre le cadre de l'outil et le laser tracker</sys:String>
+   <sys:String x:Key="SeamFindingOptionalDirection">Direction inverse</sys:String>
+   <sys:String x:Key="SeamFindingSensingSpeed">Vitesse de détection</sys:String>
+   <sys:String x:Key="SeamFindingLinkingSpeed">Vitesse de liaison</sys:String>
+   <sys:String x:Key="SeamFindingAdditionalToolAngle">Angle d'outil (additionnel)</sys:String>
+   <sys:String x:Key="TooltipSeamFindingOptionalDirection">Inverser la direction de suivi</sys:String>
+   <sys:String x:Key="TooltipSeamFindingSensingSpeed">Vitesse du laser tracker lors du balayage</sys:String>
+   <sys:String x:Key="TooltipSeamFindingLinkingSpeed">Vitesse de retour du laser tracker après le balayage</sys:String>
+
+   <!--  SeamTracking AddOn  -->
+   <sys:String x:Key="SeamTrackingEvent">Suivi de joint</sys:String>
+   <sys:String x:Key="SeamTrackingOffEvent">Arrêt du suivi de joint</sys:String>
+   <sys:String x:Key="SeamTrackingDistancePD">Distance du suivi au laser</sys:String>
+   <sys:String x:Key="SeamTrackingDistance">Distance du suivi au laser</sys:String>
+   <sys:String x:Key="TooltipSeamTrackingDistancePD">Décalage entre le cadre de l'outil et le laser tracker</sys:String>
+   <sys:String x:Key="TooltipSeamTrackingDistance">Décalage entre le cadre de l'outil et le laser tracker</sys:String>
+   <sys:String x:Key="SeamTrackingAdditionalToolAngle">Angle d'outil (additionnel)</sys:String>
+   <sys:String x:Key="SeamTrackingOnOff">Activer le suivi de joint</sys:String>
+
+   <!--  Local Offset Attributes Translation  -->
+   <sys:String x:Key="TouchSensingLocalOffsetX">Décalage de X</sys:String>
+   <sys:String x:Key="TouchSensingLocalOffsetY">Décalage de Y</sys:String>
+   <sys:String x:Key="TouchSensingLocalOffsetZ">Décalage de Z</sys:String>
+   <!--  Local Offset Attributes Rotation  -->
+   <sys:String x:Key="TouchSensingLocalOffsetRx">Angle de travail</sys:String>
+   <sys:String x:Key="TouchSensingLocalOffsetRy">Angle d’avance</sys:String>
+   <sys:String x:Key="TouchSensingLocalOffsetRz">Orientation outil</sys:String>
+   <!--  Default Local Offset Attributes Rotation for arcSpotWM  -->
+   <sys:String x:Key="ArcSpotDefaultOffsetRx">Angle de travail (par défaut)</sys:String>
+   <sys:String x:Key="ArcSpotDefaultOffsetRy">Angle d’avance (par défaut)</sys:String>
+   <sys:String x:Key="ArcSpotDefaultOffsetRz">Orientation outil (par défaut)</sys:String>
+   <!--  Default Local Offset Attributes Rotation for seamSearchWM  -->
+   <sys:String x:Key="SeamSearchWorkAngle">Angle de travail (par défaut)</sys:String>
+   <sys:String x:Key="SeamSearchTravelAngle">Angle d’avance (par défaut)</sys:String>
+   <sys:String x:Key="SeamSearchToolAngle">Orientation outil (par défaut)</sys:String>
+   <!--  Approach Retract Event  -->
+   <sys:String x:Key="ArcSpotOnePointApproach">Un point d'approche</sys:String>
+   <sys:String x:Key="ArcSpotOnePointRetract">Un point de retrait</sys:String>
+   <sys:String x:Key="TouchSensingOnePointApproach">Un point d'approche</sys:String>
+   <sys:String x:Key="TouchSensingOnePointRetract">Un point de retrait</sys:String>
+   <sys:String x:Key="SeamFindingOnePointApproach">Un point d'approche</sys:String>
+   <sys:String x:Key="SeamFindingOnePointRetract">Un point de retrait</sys:String>
+   <sys:String x:Key="SeamSearchingOnePointApproach">Un point d'approche</sys:String>
+   <sys:String x:Key="SeamSearchingOnePointRetract">Un point de retrait</sys:String>
+   <sys:String x:Key="OperationGroupMotionType">Type de mouvement</sys:String>
+   <sys:String x:Key="ArcSpotOperationGroupMotionType">Type de mouvement</sys:String>
+   <sys:String x:Key="TouchMethods">Détection</sys:String>
+   <sys:String x:Key="AngleForNozzleTouch">Angle de travail de la buse</sys:String>
+   <sys:String x:Key="TouchDifferenceAngle">Ajustement de l'angle de contact</sys:String>
+   <sys:String x:Key="TouchDifferenceAngleNozzle">Ajustement de l'angle de contact</sys:String>
+   <sys:String x:Key="MaximumLengthForTouchSensingCollisionCheck">Distance maximale de la zone de test du toucher</sys:String>
+   <sys:String x:Key="TooltipTouchDifferenceAngle">Ajustement de l'angle outil à partir de l'angle de détection initial calculé</sys:String>
+   <sys:String x:Key="SideTouchAlignment">Alignement latéral</sys:String>
+   <sys:String x:Key="AngleForSideTouch">Angle de travail lors de la détection</sys:String>
+   <sys:String x:Key="OtherSideTouch">Tête de torche vers le haut</sys:String>
+   <sys:String x:Key="TSAttributes">Préréglages détection</sys:String>
+   <sys:String x:Key="TSOperationsSorted">Opérations filtrées</sys:String>
+   <sys:String x:Key="TSLastComputedOperation">Opération deriére calculé</sys:String>
+   <sys:String x:Key="TSPointsRelativeToCollisionPoint">Distances relative au point de collision</sys:String>
+   <sys:String x:Key="SensingLength">Décalage de départ depuis la détection</sys:String>
+   <sys:String x:Key="TooltipSensingLength">Démarrage du cycle décalé par rapport à la position de détection</sys:String>
+   <sys:String x:Key="OvertravelLength">Course de la détection</sys:String>
+   <sys:String x:Key="SensingSpeed">Vitesse de détection</sys:String>
+   <sys:String x:Key="TSWeldingConditions">Condition de soudage</sys:String>
+   <sys:String x:Key="TSTouchMethod">Type de détection</sys:String>
+   <sys:String x:Key="TSTouchDirection">Direction de la détection</sys:String>
+   <sys:String x:Key="TSConnectionType">Type de connexion</sys:String>
+   <sys:String x:Key="TSTouchAtStart">Détection début du cordon</sys:String>
+   <sys:String x:Key="TSTouchAtEnd">Détection fin de cordon</sys:String>
+   <sys:String x:Key="TouchMotionAtStart">Direction détection début de cordon</sys:String>
+   <sys:String x:Key="TouchMotionAtEnd">Direction détection fin de cordon</sys:String>
+   <sys:String x:Key="TSWireCheck">Vérification avec le fil</sys:String>
+   <sys:String x:Key="TSWireCheckOperation">Vérification avec le fil</sys:String>
+   <sys:String x:Key="TouchSensingTouchMotions">Movements de détection</sys:String>
+   <sys:String x:Key="TSMotionVerticalAtStart">Orientation outil</sys:String>
+   <sys:String x:Key="TSMotionHorizontalAtStart">Angle de travail</sys:String>
+   <sys:String x:Key="TSMotionWeldDirAtStart">Angle d'avance</sys:String>
+   <sys:String x:Key="TSMotionBoxAtStart">Condition boîte</sys:String>
+   <sys:String x:Key="TSMotionVerticalAtEnd">Orientation outil</sys:String>
+   <sys:String x:Key="TSMotionHorizontalAtEnd">Angle de travail</sys:String>
+   <sys:String x:Key="TSMotionWeldDirAtEnd">Angle d'avance</sys:String>
+   <sys:String x:Key="TSMotionBoxAtEnd">Condition boîte</sys:String>
+   <sys:String x:Key="TSTouchID">ID de détection</sys:String>
+   <sys:String x:Key="Nozzle">Détection avec la buse</sys:String>
+   <sys:String x:Key="Wire">Détection avec le fil</sys:String>
+   <sys:String x:Key="NoCondition">Pas de condition</sys:String>
+   <sys:String x:Key="FilletCondition">Condition soudure d'angle</sys:String>
+   <sys:String x:Key="GrooveCondition">Condition soudure rainure</sys:String>
+   <sys:String x:Key="CircularCondition">Condition soudure circulaire</sys:String>
+   <sys:String x:Key="TouchSensCycleExplode">Cycle de détection éclaté</sys:String>
+
+   <!--  ArcSpotWorkMethod  -->
+   <sys:String x:Key="ArcSpotParameters">Déplacement</sys:String>
+   <sys:String x:Key="ArcSpotAttributes">Attributs soudage point</sys:String>
+   <sys:String x:Key="ArcSpotApproachRetractOption">Approche/Retrait</sys:String>
+   <sys:String x:Key="TooltipArcSpotApproachRetractOption">Créer l'approche et le retrait seulement au début et à la fin du groupe d'opérations.</sys:String>
+
+   <!--  must not be translated  -->
+   <sys:String x:Key="TouchSensCycleExplodeAvailability">TouchSensCycleExplodeAvailability</sys:String>
+   <sys:String x:Key="TSWireCheckFlag">TSWireCheckFlag</sys:String>
+   <sys:String x:Key="TSWireCheckAvailability">TSWireCheckAvailability</sys:String>
+   <sys:String x:Key="ArcWeldingOperationWorkMethodName">ArcWeldingOperationWorkMethodName</sys:String>
+   <sys:String x:Key="TSBaseFrameTouchAxis">Baseframe touch axis</sys:String>
+   <sys:String x:Key="TouchSensStartToolDirDist">Distance in tool direction</sys:String>
+   <sys:String x:Key="TouchSensStartToolDirTangDist">Tangential distance in tool direction</sys:String>
+   <sys:String x:Key="TouchSensStartWorkDirDist">Distance in work direction</sys:String>
+   <sys:String x:Key="TouchSensStartWorkDirTangDist">Tangential distance in work direction</sys:String>
+   <sys:String x:Key="TouchSensStartTravelDirDist">Distance in travel direction</sys:String>
+   <sys:String x:Key="TouchSensStartTravelDirTangDist">Tangential distance in travel direction</sys:String>
+
+   <sys:String x:Key="TouchSensEndToolDirDist">Distance in tool direction</sys:String>
+   <sys:String x:Key="TouchSensEndToolDirTangDist">Tangential distance in tool direction</sys:String>
+   <sys:String x:Key="TouchSensEndWorkDirDist">Distance in work direction</sys:String>
+   <sys:String x:Key="TouchSensEndWorkDirTangDist">Tangential distance in work direction</sys:String>
+   <sys:String x:Key="TouchSensEndTravelDirDist">Distance in travel direction</sys:String>
+   <sys:String x:Key="TouchSensEndTravelDirTangDist">Tangential distance in travel direction</sys:String>
+
+   <!--  must not be translated  -->
+   <sys:String x:Key="BoxCondition">Box condition</sys:String>
+   <sys:String x:Key="AlongFaceNormal">Along face normal</sys:String>
+   <sys:String x:Key="AlongBaseFrame">Along baseframe</sys:String>
+
+   <sys:String x:Key="OperationConnect">Opération</sys:String>
+   <sys:String x:Key="StartEndConnect">Début/Fin</sys:String>
+   <sys:String x:Key="ShortestDistanceConnect">Distance la plus courte</sys:String>
+   <sys:String x:Key="Frame3pConnect">Cadre à 3 points</sys:String>
+
+   <sys:String x:Key="LegacyAppDirProcDirSupportInAppRet">LegacyAppDirProcDirSupportInAppRet</sys:String>
+   <sys:String x:Key="PgAttribBoxWeldingSet">PgAttribBoxWeldingSet</sys:String>
+   <sys:String x:Key="PgAttribBisectorSet">PgAttribBisectorSet</sys:String>
+
+   <!--  Events  -->
+   <sys:String x:Key="TouchId">ID de la détection</sys:String>
+   <sys:String x:Key="TouchID_ViaCir">Appliquer Touch ID au prochain point VIA circulaire</sys:String>
+
+   <!--  OTC/DAIHEN Attrbiutes  -->
+   <!--  Technology attributes  -->
+   <sys:String x:Key="AW_POWER_SOURCE">Source d'alimentation</sys:String>
+
+   <sys:String x:Key="LaserSensorId">Id capteur laser</sys:String>
+   <sys:String x:Key="LaserZfOn">ZF Début recherche</sys:String>
+   <sys:String x:Key="LaserZnOn">ZN Fin de recherche</sys:String>
+   <sys:String x:Key="LaserZjOn">ZJ Recherche cordon</sys:String>
+
+   <sys:String x:Key="LaserZtGFF">ZT GFF</sys:String>
+   <sys:String x:Key="LaserZtLSR">ZT LSR</sys:String>
+   <sys:String x:Key="LaserZtPosRegister">ZT reg. position</sys:String>
+   <sys:String x:Key="LaserZtPosture">ZT posture</sys:String>
+   <sys:String x:Key="LaserZeStoreNumber">ZE Numéro stockage</sys:String>
+   <sys:String x:Key="LaserZeStoreCoordinate">ZE Coord. stockage</sys:String>
+   <sys:String x:Key="LaserZeOverDevRange">ZE Valeurs dépassement</sys:String>
+
+   <sys:String x:Key="LaserZfGFF">ZF GFF</sys:String>
+   <sys:String x:Key="LaserZfLSR">ZF LSR</sys:String>
+   <sys:String x:Key="LaserZfPosRegister">ZF reg. position</sys:String>
+   <sys:String x:Key="LaserZfPosture">ZF posture</sys:String>
+   <sys:String x:Key="LaserZfStoreNumber">ZF Numéro stockage</sys:String>
+   <sys:String x:Key="LaserZfStoreCoordinate">ZF Coord. stockage</sys:String>
+   <sys:String x:Key="LaserZfSearchRange">ZF Plage de recherche</sys:String>
+   <sys:String x:Key="LaserZfOffset">ZF Décalage</sys:String>
+   <sys:String x:Key="LaserZfSpeed">ZF Vitesse</sys:String>
+
+   <sys:String x:Key="LaserZnGFF">ZN GFF</sys:String>
+   <sys:String x:Key="LaserZnLSR">ZN LSR</sys:String>
+   <sys:String x:Key="LaserZnOffset">ZN Décalage</sys:String>
+   <sys:String x:Key="LaserZnSearchRange">ZN Plage de recherche</sys:String>
+
+   <sys:String x:Key="LaserZjGFF">ZJ GFF</sys:String>
+   <sys:String x:Key="LaserZjGAP">ZJ GAP</sys:String>
+   <sys:String x:Key="LaserZjStoreNumber">ZJ Numéro stockage</sys:String>
+   <sys:String x:Key="LaserZjBasePositionY">ZJ Déclalage Y base</sys:String>
+   <sys:String x:Key="LaserZjBasePositionZ">ZJ Déclalage Z base</sys:String>
+   <sys:String x:Key="LaserZjSearchWaitDelay">ZJ Délai d'attente</sys:String>
+   <sys:String x:Key="LaserZjSearchStableDelay">ZJ Délai stable</sys:String>
+   
+   <sys:String x:Key="LaserZjStoreCoordinates">ZJ Store Coordinates</sys:String>
+   <sys:String x:Key="LaserZjDevComposition">ZJ Dev Composition</sys:String>
+   <sys:String x:Key="LaserZjAutoManualModify">ZJ Auto/Manual Modify</sys:String>
+   <sys:String x:Key="LaserZjDeviationLength">ZJ Deviation Length</sys:String>
+   <sys:String x:Key="LaserZjMinDepthValue">ZJ Min.Depth Value</sys:String>
+   <sys:String x:Key="LaserZjGapWatchRangeMax">ZJ Gap Watch Range Max.</sys:String>
+   <sys:String x:Key="LaserZjGapWatchRangeMin">ZJ Gap Watch Range Min.</sys:String>
+   <sys:String x:Key="LaserZjAngleOneRangeMax">ZJ Angle 1 Range Max.</sys:String>
+   <sys:String x:Key="LaserZjAngleOneRangeMin">ZJ Angle 1 Range Min.</sys:String>
+   <sys:String x:Key="LaserZjAngleTwoRangeMax">ZJ Angle 2 Range Max.</sys:String>
+   <sys:String x:Key="LaserZjAngleTwoRangeMin">ZJ Angle 2 Range Min.</sys:String>
+   
+   <sys:String x:Key="LaserZjEvtSensorNr">Sensor</sys:String>
+   <sys:String x:Key="LaserZjEvtMechanismNr">Mechanism No.</sys:String>
+   <sys:String x:Key="LaserZjEvtDEV">DEV</sys:String>
+   <sys:String x:Key="LaserZjEvtGAP">GAP</sys:String>   
+   <sys:String x:Key="LaserZjEvtGFF">GFF</sys:String>
+   <sys:String x:Key="LaserZjEvtStoreCoordinates">Store Coordinates</sys:String>
+   <sys:String x:Key="LaserZjEvtDevComposition">Dev. Composition</sys:String>
+   <sys:String x:Key="LaserZjEvtAutoManualModify">Auto/Manual modify</sys:String>
+   <sys:String x:Key="LaserZjBasePointMemory">Base Position</sys:String>
+   <sys:String x:Key="LaserZjEvtSearchWaitDelay">Search Waiting time</sys:String>
+   <sys:String x:Key="LaserZjEvtSearchStableDelay">Stable Waiting time</sys:String>   
+   <sys:String x:Key="LaserZjEvtStoreNumber">ZJ-Store Nr.</sys:String>   
+   <sys:String x:Key="LaserZjEvtBasePositionX">ZJ-Base offset X</sys:String>
+   <sys:String x:Key="LaserZjEvtBasePositionY">ZJ-Base offset Y</sys:String>
+   <sys:String x:Key="LaserZjEvtBasePositionZ">ZJ-Base offset Z</sys:String>    
+   <sys:String x:Key="LaserZjEvtDeviationLength">Over deviation range</sys:String>
+   <sys:String x:Key="LaserZjEvtGapWatchRangeMax">Gap watch Max</sys:String>
+   <sys:String x:Key="LaserZjEvtGapWatchRangeMin">Gap watch Min</sys:String>   
+   <sys:String x:Key="LaserZjEvtMinDepthValue">Min. Depth value</sys:String>
+   <sys:String x:Key="LaserZjEvtAngleOneRangeMax">Groove 1 Range Max.</sys:String>
+   <sys:String x:Key="LaserZjEvtAngleOneRangeMin">Groove 1 Range Min.</sys:String>
+   <sys:String x:Key="LaserZjEvtAngleTwoRangeMax">Groove 2 Range Max.</sys:String>
+   <sys:String x:Key="LaserZjEvtAngleTwoRangeMin">Groove 2 Range Min.</sys:String>
+   
+   <sys:String x:Key="LaserSF4EvtVersionNr">Version No.</sys:String>
+   <sys:String x:Key="LaserSF4EvtDevFileOne">DEV file 1</sys:String>
+   <sys:String x:Key="LaserSF4EvtRateOne">Rate %</sys:String>
+   <sys:String x:Key="LaserSF4EvtDevFileTwo">DEV file 2</sys:String>
+   <sys:String x:Key="LaserSF4EvtRateTwo">Rate %</sys:String>
+   <sys:String x:Key="LaserSF4EvtDevFileThree">DEV file 3</sys:String>
+   <sys:String x:Key="LaserSF4EvtRateThree">Rate %</sys:String>
+   <sys:String x:Key="LaserSF4EvtDevStoreNr">DEV. store No.</sys:String>
+   
+   <sys:String x:Key="LaserSF3EvtMechanismNr">Mechanism No.</sys:String>
+   <sys:String x:Key="LaserSF3EvtVersionNr">Version No.</sys:String>
+   <sys:String x:Key="LaserSF3EvtSection">SF3 Section</sys:String>
+   <sys:String x:Key="LaserSF3EvtShiftMethod">Shift method</sys:String>
+   <sys:String x:Key="LaserSF3EvtCallNr">Call No.</sys:String>
+   <sys:String x:Key="LaserSF3EvtPostureCalling">Posture calling</sys:String>
+   <sys:String x:Key="LaserSF3EvtBaseCoordSystem">Base coordinate system</sys:String>
+   <sys:String x:Key="LaserSF3EvtBCSUser">BCS User</sys:String>
+   <sys:String x:Key="LaserSF3EvtDEVFileOffsetX">DEV Fileoffset X</sys:String>
+   <sys:String x:Key="LaserSF3EvtDEVFileOffsetY">DEV Fileoffset Y</sys:String>
+   <sys:String x:Key="LaserSF3EvtDEVFileOffsetZ">DEV Fileoffset Z</sys:String>
+   <sys:String x:Key="LaserSF3EvtNumericalShiftDistanceX">Shift Distance X</sys:String>
+   <sys:String x:Key="LaserSF3EvtNumericalShiftDistanceY">Shift Distance X</sys:String>
+   <sys:String x:Key="LaserSF3EvtNumericalShiftDistanceZ">Shift Distance Z</sys:String>
+   <sys:String x:Key="LaserSF3EvtMainDEVNr">Main DEV No.</sys:String>
+   <sys:String x:Key="LaserSF3EvtAuxiliaryDEVNr1">Auxiliary DEV No.1</sys:String>
+   <sys:String x:Key="LaserSF3EvtAuxiliaryDEVNr2">Auxiliary DEV No.2</sys:String>
+   <sys:String x:Key="LaserSF3EvtAuxiliaryDEVNr3">Auxiliary DEV No.3</sys:String>
+   
+   <sys:String x:Key="LaserSF8EvtStoringDirection">Storing direction</sys:String>
+   <sys:String x:Key="LaserSF8EvtRegister">Register Kind</sys:String>
+   <sys:String x:Key="LaserSF8EvtNo">Register No.</sys:String>
+   <sys:String x:Key="LaserSF8EvtCallNr">Deviation file No.</sys:String>
+   <sys:String x:Key="LaserSF8EvtMechanismNr">Mechanism No.</sys:String>
+   <sys:String x:Key="LaserSF8EvtBaseCoordSystem">Store coordinates</sys:String>
+   <sys:String x:Key="LaserSF8EvtPostureDeviation">Posture-deviation</sys:String>
+   <sys:String x:Key="LaserSF8EvtPositionMax">Postion Max</sys:String>
+   <sys:String x:Key="LaserSF8EvtPositionMin">Postion Max</sys:String>
+   <sys:String x:Key="LaserSF8EvtPostureMax">Posture Max</sys:String>
+   <sys:String x:Key="LaserSF8EvtPostureMin">Posture Min</sys:String>
+   
+   <sys:String x:Key="ArcSensorId">Id capteur arc</sys:String>
+   <sys:String x:Key="ArcSenseSt">ST ArcSense</sys:String>
+   <sys:String x:Key="ArcSenseStCondFile">ST Fichier condition</sys:String>
+   <sys:String x:Key="ArcSenseStSampleData">ST Exemple de données</sys:String>
+   <sys:String x:Key="ArcSenseEtCondFile">ET Fichier condition</sys:String>
+
+   <!--  Work method attributes  -->
+   <sys:String x:Key="TS_AUTO_SIDE_OFFSET">Décalage latéral</sys:String>
+   <sys:String x:Key="TS_AUTO_TANG_OFFSET">Décalage tangentiel</sys:String>
+   <sys:String x:Key="TouchSensMotionTypeFirstTpe">Mouvement de départ de la détection</sys:String>
+   <sys:String x:Key="TooltipTouchSensMotionTypeFirstTpe">Mouvement vers la position de départ du cycle de détection</sys:String>
+   <!--  Event attributes  -->
+   <sys:String x:Key="OTC_CELL_UNIT">Cellule/Unité</sys:String>
+   <sys:String x:Key="OTC_UNIT_NAME">Nom base prg.</sys:String>
+   <sys:String x:Key="OTC_WELD_CHARACTER">Char.soudage #</sys:String>
+   <sys:String x:Key="OTC_WELD_PRGNR_DEF">Prg. soudage on #</sys:String>
+   <sys:String x:Key="OTC_WELD_OFF_PRGNR_DEF">Prg. soudage off #</sys:String>
+   <sys:String x:Key="OTC_AS_PROCESSID">ProcessID</sys:String>
+   <sys:String x:Key="OTC_AS_THICKNESS">Épaisseur</sys:String>
+   <sys:String x:Key="OTC_AS_PLASMA_FLOW">Débit plasma (psi)</sys:String>
+   <sys:String x:Key="OTC_AS_SHIELD_FLOW">Débit gaz de protection (psi)</sys:String>
+   <sys:String x:Key="OTC_AS_PIERCE_FLOW">Débit de perçage (psi)</sys:String>
+   <sys:String x:Key="OTC_AS_PIERCE_DELAY">Délai de perçage</sys:String>
+   <sys:String x:Key="OTC_AS_CREATE_START_MOVE">Créer mouvement de départ</sys:String>
+   <sys:String x:Key="OTC_AS_PIERCE_TYPE">Type de perçage</sys:String>
+   <sys:String x:Key="OTC_AS_CUTTING_HEIGHT">Hauteur de coupe</sys:String>
+   <sys:String x:Key="OTC_AS_IGNITION_HEIGHT">Hauteur d'allumage</sys:String>
+   <sys:String x:Key="OTC_AS_PIERCE_HEIGHT">Hauteur de perçage</sys:String>
+   <sys:String x:Key="OTC_AS_PIERCING_SPEED">Vitesse de perçage (mm/min)</sys:String>
+   <sys:String x:Key="OTC_AS_DELAY_IGNITION">Délai d'allumage</sys:String>
+   <sys:String x:Key="OTC_AS_DELAY_MOVING">Délai de mouvement</sys:String>
+   <sys:String x:Key="OTC_AS_MATERIAL">Matériau</sys:String>
+   <sys:String x:Key="OTC_AS_CUT_TYPE">Type de coupe</sys:String>
+   <sys:String x:Key="OTC_AS_TORCH_PROTECTION">Protection de la torche</sys:String>
+   <sys:String x:Key="OTC_AS_RMPDWN_ERR_PROTECT">Protection erreur rampe descendante</sys:String>
+   <sys:String x:Key="OTC_AS_PROCESSID_SETTING_WAIT">Attente réglage ProcessID (s)</sys:String>
+   <sys:String x:Key="OTC_AS_MOVE_COND_NO">Cond. mouvement #</sys:String>
+   <sys:String x:Key="OTC_AS_ARC_END_ADVANCE_TIME">Temps d'avance fin d'arc</sys:String>
+   <sys:String x:Key="ASCuttingStart">AS Cutting Start</sys:String>
+   <sys:String x:Key="ASCuttingEnd">AS Cutting End</sys:String>
+
+   <sys:String x:Key="OTC_STITCH_PULSE_AS_COND">ASS prg. #</sys:String>
+   <sys:String x:Key="OTC_STITCH_PULSE_AE_COND">AES prg. #</sys:String>
+   <sys:String x:Key="OTC_STITCH_PULSE_ENABLED">Point/impulsion on</sys:String>
+   <sys:String x:Key="OTC_STITCH_PULSE_WELDING_TIME">Temps soudage</sys:String>
+   <sys:String x:Key="OTC_STITCH_PULSE_COOLING_TIME">Durée de refroidissement</sys:String>
+   <sys:String x:Key="OTC_STITCH_PULSE_MOVEMENT_PITCH">Pas mouvement</sys:String>
+   <sys:String x:Key="OTC_STITCH_PULSE_MOVE_COND_NUMBER">Cond. mouvement #</sys:String>
+
+   <sys:String x:Key="OTC_ARC_ON_CODE">AS Code</sys:String>
+   <sys:String x:Key="OTC_ARC_OFF_CODE">AE Code</sys:String>
+   <sys:String x:Key="OTC_WIRE_FEED">Fil d'alimentation</sys:String>
+   <sys:String x:Key="OTC_CURRENT">Courant de soudage</sys:String>
+   <sys:String x:Key="OTC_VOLTAGE">Tension de soudage</sys:String>
+   <sys:String x:Key="OTC_USE_WEAVE">Balayage</sys:String>
+   <sys:String x:Key="OTC_WEAVE_COND_NR">Prg. balayage #</sys:String>
+
+   <!--  Touch attributes  -->
+   <sys:String x:Key="AW_ARC_ON_CODE">ARC_ON_CODE</sys:String>
+   <sys:String x:Key="AW_ARC_OFF_CODE">ARC_OFF_CODE</sys:String>
+   <sys:String x:Key="DaihenTouchStart">Daihen départ de détection</sys:String>
+   <sys:String x:Key="SF1_TOUCH_PARAMS">Réglage paramètre</sys:String>
+   <sys:String x:Key="SF1_1ST_IS_SF0">Première pos. est SF0</sys:String>
+   <sys:String x:Key="SF1_P01_MECHNO">Mechan. #</sys:String>
+   <sys:String x:Key="SF1_P02_STORENR">Numéro de memoire</sys:String>
+   <sys:String x:Key="SF1_P03_IDX_STORE_COORD">Index système coord.</sys:String>
+   <sys:String x:Key="SF1_P04_DUMMY">Factice</sys:String>
+   <sys:String x:Key="SF1_P05_STORE_POS_START">Memoire départ pos.</sys:String>
+   <sys:String x:Key="SF1_P06_DEV_COMP">Déviation Compo.</sys:String>
+   <sys:String x:Key="SF1_P07_TOUCH_LOGIC">Logique détection</sys:String>
+   <sys:String x:Key="SF1_P08_SEARCH_SPEED">Vitesse de recherche</sys:String>
+   <sys:String x:Key="SF1_P09_S_RANGE_MAX">Plage de recherche max.</sys:String>
+   <sys:String x:Key="SF1_P10_S_RANGE_MIN">Plage de recherche min.</sys:String>
+   <sys:String x:Key="SF1_P11_OVER_DEV_RANGE">Plage déviation</sys:String>
+   <sys:String x:Key="SF1_P12_IDX_STORE_COORD">Index système coord.</sys:String>
+   <sys:String x:Key="SF1_P12_ENUM_STORE_COORD">Store coordinate No.</sys:String>
+   <sys:String x:Key="SF1_P13_DUMMY">Factice</sys:String>
+
+   <sys:String x:Key="DaihenTouchEnd">Daihen fin de détection</sys:String>
+   <sys:String x:Key="SF4_OUTPUT">Déviation combinée</sys:String>
+   <sys:String x:Key="SF4_P1_DUMMY">Factice</sys:String>
+   <sys:String x:Key="SF4_P2_DEVPOS_1">Enregistrer # en position 1</sys:String>
+   <sys:String x:Key="SF4_P3_RATIO_1">Ratio de la position 1</sys:String>
+   <sys:String x:Key="SF4_P4_DEVPOS_2">Enregistrer # en position 2</sys:String>
+   <sys:String x:Key="SF4_P5_RATIO_2">Ratio de la position 2</sys:String>
+   <sys:String x:Key="SF4_P6_DEVPOS_3">Enregistrer # en position 3</sys:String>
+   <sys:String x:Key="SF4_P7_RATIO_3">Ratio de la position 3</sys:String>
+   <sys:String x:Key="SF4_P8_DEVPOS_COMB">Enregistrer # résultat</sys:String>
+
+   <sys:String x:Key="DaihenTouchCall">DaihenAppelDétection</sys:String>
+   <sys:String x:Key="SF3_P01_MECHNO">Meca. #</sys:String>
+   <sys:String x:Key="SF3_P02_DUMMY">Factice P2</sys:String>
+   <sys:String x:Key="SF3_P03_CALL_POS">Appeler position (0=Off)</sys:String>
+   <sys:String x:Key="SF3_P04_SF3_SECTION">Section SF3</sys:String>
+   <sys:String x:Key="SF3_P05_POSTURE_CALL_0">Appel Config</sys:String>
+   <sys:String x:Key="SF3_P06_OFFSET_X">Direction décalage X</sys:String>
+   <sys:String x:Key="SF3_P07_OFFSET_Y">Direction décalage Y</sys:String>
+   <sys:String x:Key="SF3_P08_OFFSET_Z">Direction décalage Z</sys:String>
+
+   <sys:String x:Key="Search Options">Options de détection</sys:String>
+   <sys:String x:Key="Touch Calculate Options">Options de calcul du toucher</sys:String>
+   <sys:String x:Key="Call Options">Options d'appel</sys:String>
+   <sys:String x:Key="DownloadJointsOnly">Download juste en joints</sys:String>
+
+
+   <!--  FANUC Attributes  -->
+   <sys:String x:Key="TSTouchSchedule">Prévoir détection</sys:String>
+   <sys:String x:Key="TSTouchOffsetTempRegister">Registre décalage temp. détection</sys:String>
+   <sys:String x:Key="TSTouchOffsetRegister">Registre décalage détection</sys:String>
+   <!--  FANUC Weaving Event Attributes  -->
+   <sys:String x:Key="WeavePattern">Modèle de balayage</sys:String>
+   <sys:String x:Key="WeaveUseSchedule">Utilisation prévue</sys:String>
+   <sys:String x:Key="WeaveSchedule">Balayage prévue</sys:String>
+   <!--  FANUC Weaving Tech Base Attributes  -->
+   <sys:String x:Key="WeavePatternDefine">Modèle de balayage</sys:String>
+   <sys:String x:Key="WeaveUseScheduleDefine">Utilisation prévue</sys:String>
+   <sys:String x:Key="WeaveScheduleDefine">Balayage prévue</sys:String>
+
+   <!--  FANUC ArcWeld Tech Base Attributes  -->
+   <sys:String x:Key="WeldSpeedType">Type de vitesse</sys:String>
+   <sys:String x:Key="WeldSequence">Séquence soudage</sys:String>
+
+   <sys:String x:Key="ArcSense">TRACK TAST on</sys:String>
+   <sys:String x:Key="ArcSenseSchedule">TAST schedule</sys:String>
+   <sys:String x:Key="ArcSenseCarryOn">TAST carry On</sys:String>
+   <sys:String x:Key="ArcSenseCarryOnSchedule">Carry on schedule</sys:String>
+
+   <sys:String x:Key="LaserTrackerId">ID du traqueur</sys:String>
+   <sys:String x:Key="LaserTrackerSchedule">Recherche prévue</sys:String>
+   <sys:String x:Key="LaserTrackerPosRegister">Registre décalage recherche</sys:String>
+   <sys:String x:Key="LaserTrackerDelay">Délai activation laser</sys:String>
+
+
+   <!--  Kawasaki Attributes  -->
+   <sys:String x:Key="Group">Groupe</sys:String>
+   <sys:String x:Key="Group Number">Numéro de goupe</sys:String>
+   <sys:String x:Key="CWChainMode">Mode chaîne</sys:String>
+   <sys:String x:Key="ChainBegin">Début de chaîne</sys:String>
+   <sys:String x:Key="ChainEnd">Fin de chaîne</sys:String>
+   <sys:String x:Key="CraterSpotConditionName">Nom condition cratère/point</sys:String>
+   <sys:String x:Key="CraterSpotConditionNumber">Numéro condition cratère/point</sys:String>
+   <sys:String x:Key="CraterSpotJobNumber">Numéro de travail cratère/point</sys:String>
+   <sys:String x:Key="DLSetArcWeldMode">Réglage arc mode soudure DL</sys:String>
+   <sys:String x:Key="GroupNumber">Numéro de groupe</sys:String>
+   <sys:String x:Key="JobNumber">Numéro de travail</sys:String>
+   <sys:String x:Key="JobNumberForLaser">Numéro de travail (laser)</sys:String>
+   <sys:String x:Key="LTActiv">SL actif</sys:String>
+   <sys:String x:Key="RefMode">Mode ref</sys:String>
+   <sys:String x:Key="SetArcWeldMode">Réglage arc mode soudure</sys:String>
+   <sys:String x:Key="WC1PulseDynamicCorr">CS1 Corr. pulse/dynamique (%)</sys:String>
+   <sys:String x:Key="WC1ArcLengthCorr">CS1 Corr. longueur arc (%)</sys:String>
+   <sys:String x:Key="WC1WeldCurrent">CS1 Courant soudure (A)</sys:String>
+   <sys:String x:Key="WC1WeldSpeed">CS1 Vitesse soudure (cm/min)</sys:String>
+   <sys:String x:Key="WC1WeldVoltage">CS1 Voltage soudure (V)</sys:String>
+   <sys:String x:Key="WC1WireFeedSpeed">CS1 Avance fil (m/min)</sys:String>
+   <sys:String x:Key="WC1WireRetractCorr">CS1 Corr. retrait fil (%)</sys:String>
+   <sys:String x:Key="WC2ArcLengthCorr">CS2 Corr. longueur arc (%)</sys:String>
+   <sys:String x:Key="WC2Crater">CS2 Cratère</sys:String>
+   <sys:String x:Key="WC2PulseDynamicCorr">CS2 Corr. pulse/dynamique (%)</sys:String>
+   <sys:String x:Key="WC2Time">CS2 Temps (s)</sys:String>
+   <sys:String x:Key="WC2WeldCurrent">CS2 Courant soudure (A)</sys:String>
+   <sys:String x:Key="WC2WeldVoltage">CS2 Voltage soudure (V)</sys:String>
+   <sys:String x:Key="WC2WireFeedSpeed">CS2 Avance fil (m/min)</sys:String>
+   <sys:String x:Key="WC2WireRetractCorr">CS2 Corr. retrait fil (%)</sys:String>
+   <sys:String x:Key="WCDelayTime">CS Temps d'attente</sys:String>
+   <sys:String x:Key="WCDistInGroove">CS Distance rainure</sys:String>
+   <sys:String x:Key="WCHorizontalBIAS">CS Horizontal BIAS</sys:String>
+   <sys:String x:Key="WCHorizontalGain">CS Horizontal GAIN</sys:String>
+   <sys:String x:Key="WCInitialChangeCurrent">CS Courant initial de changement</sys:String>
+   <sys:String x:Key="WCInitialGainTime">CS Temps gain initial</sys:String>
+   <sys:String x:Key="WCInitialHorizontalCurrent">CS Courant initial horizontal</sys:String>
+   <sys:String x:Key="WCInitialVerticalCurrent">CS Courant initial vertical</sys:String>
+   <sys:String x:Key="WCPreHeatTime">CS Préchauffage</sys:String>
+   <sys:String x:Key="WCRTPM">CS RTPM</sys:String>
+   <sys:String x:Key="WCReliefDist">CS Distance de sécurité</sys:String>
+   <sys:String x:Key="WCSSDown">CS SSDown</sys:String>
+   <sys:String x:Key="WCStartDist">CS Distance de départ</sys:String>
+   <sys:String x:Key="WCStartGain">CS Départ GAIN</sys:String>
+   <sys:String x:Key="WCStartPointSensing">CS Type de cordon/détection</sys:String>
+   <sys:String x:Key="WCVerticalBIAS">CS Vertical BIAS</sys:String>
+   <sys:String x:Key="WCVerticalGain">CS Vertical GAIN</sys:String>
+   <sys:String x:Key="WCWeaveFreq">CS Fréquence de balayage</sys:String>
+   <sys:String x:Key="WCWeaveFrequenz">CS Fréquence de balayage</sys:String>
+   <sys:String x:Key="WCWeavePattern">CS Motif de balayage</sys:String>
+   <sys:String x:Key="WCWeavePatternNumber">CS Type de balayage</sys:String>
+   <sys:String x:Key="WCWeaveWidth">CS Largeur de balayage</sys:String>
+   <sys:String x:Key="WCWeaveWidth1">CS Largeur de balayage</sys:String>
+   <sys:String x:Key="WCWireStick">CS Fil</sys:String>
+   <sys:String x:Key="WeldConditionMode">Mode condition soudure</sys:String>
+   <sys:String x:Key="WeldConditionName">Nom condition soudure</sys:String>
+   <sys:String x:Key="WeldConditionNumber">Numéro condition soudure</sys:String>
+   <!--  Event Attribs  -->
+   <sys:String x:Key="ArcSetProgNumber">Numéro prog. arc</sys:String>
+   <sys:String x:Key="DLCraterSpotConditionName">DL Nom condition cratère/point</sys:String>
+   <sys:String x:Key="DLCraterSpotConditionNumber">DL Numéro condition cratère/point</sys:String>
+   <sys:String x:Key="DLCraterSpotJobNumber">DL Numéro de travail cratère/point</sys:String>
+   <sys:String x:Key="DLDistInGroove">DL Distance dans la rainure (mm)</sys:String>
+   <sys:String x:Key="DLJobNumber">DL Numéro de travail</sys:String>
+   <sys:String x:Key="DLJobNumberLaser">DL Numéro de travail (laser)</sys:String>
+   <sys:String x:Key="DLLTBiasX">DL SL bias X</sys:String>
+   <sys:String x:Key="DLLTBiasY">DL SL bias Y</sys:String>
+   <sys:String x:Key="DLLTBiasZ">DL SL bias Z</sys:String>
+   <sys:String x:Key="DLLTE">DL Suivi Laser Fin</sys:String>
+   <sys:String x:Key="DLLTECount">DL Compteur SLF</sys:String>
+   <sys:String x:Key="DLLTEIndex">DL Index SLF</sys:String>
+   <sys:String x:Key="DLLTOff">DL SL Off</sys:String>
+   <sys:String x:Key="DLLTS">DL Suivi Laser Début</sys:String>
+   <sys:String x:Key="DLLTSCount">DL Nompteur SLD</sys:String>
+   <sys:String x:Key="DLLTSIndex">DL Index SLD</sys:String>
+   <sys:String x:Key="DLPatternNum">DL Type de balayage</sys:String>
+   <sys:String x:Key="DLPatternSPS">DL Type de cordon SPS</sys:String>
+   <sys:String x:Key="DLReliefDist">DL Distance de détection (mm)</sys:String>
+   <sys:String x:Key="DLRTPM">DL RTPM</sys:String>
+   <sys:String x:Key="DLSSDown">DL SSDown</sys:String>
+   <sys:String x:Key="DLStartDist">DL Distance de départ (mm)</sys:String>
+   <sys:String x:Key="DLWC1ArcLengthCorr">DL CS1 Corr. longueur arc (%)</sys:String>
+   <sys:String x:Key="DLWC1PulseDynamicCorr">DL CS1 Corr. pulse/dynamique (%)</sys:String>
+   <sys:String x:Key="DLWC1WeldCurrent">DL CS1 Courant soudure (A)</sys:String>
+   <sys:String x:Key="DLWC1WeldSpeed">DL CS1 Vitesse soudure (cm/min)</sys:String>
+   <sys:String x:Key="DLWC1WeldVoltage">DL CS1 Voltage soudure (V)</sys:String>
+   <sys:String x:Key="DLWC1WireFeedSpeed">DL CS1 Avance fil (m/min)</sys:String>
+   <sys:String x:Key="DLWC1WireRetractCorr">DL CS1 Corr. retrait fil (%)</sys:String>
+   <sys:String x:Key="DLWC2ArcLengthCorr">DL CS2 Corr. longueur arc (%)</sys:String>
+   <sys:String x:Key="DLWC2Crater">DL CS2 Cratère</sys:String>
+   <sys:String x:Key="DLWC2PulseDynamicCorr">DL CS2 Corr. pulse dynamique (%)</sys:String>
+   <sys:String x:Key="DLWC2Time">DL CS2 Temps (s)</sys:String>
+   <sys:String x:Key="DLWC2WeldCurrent">DL CS2 Courant soudure (A)</sys:String>
+   <sys:String x:Key="DLWC2WeldVoltage">DL CS2 Voltage soudure (V)</sys:String>
+   <sys:String x:Key="DLWC2WireFeedSpeed">DL CS2 Avance fil (m/min)</sys:String>
+   <sys:String x:Key="DLWC2WireRetractCorr">DL CS2 Corr. retrait fil (%)</sys:String>
+   <sys:String x:Key="DLWCDelayTime">DL CS Temps d'attente</sys:String>
+   <sys:String x:Key="DLWCHorizontalBIAS">DL CS Horizontal BIAS</sys:String>
+   <sys:String x:Key="DLWCHorizontalGain">DL CS Horizontal GIN</sys:String>
+   <sys:String x:Key="DLWCInitialChangeCurrent">DL CS Changement initial courant</sys:String>
+   <sys:String x:Key="DLWCInitialGainTime">DL CS Temps initial GAIN</sys:String>
+   <sys:String x:Key="DLWCInitialHorizontalCurrent">DL CS Courant initial horizontal</sys:String>
+   <sys:String x:Key="DLWCInitialVerticalCurrent">DL CS Courant initial vertical</sys:String>
+   <sys:String x:Key="DLWCPreHeatTime">DL CS Temps de préchauffage (s)</sys:String>
+   <sys:String x:Key="DLWCRTPMNum">DL CS Numéro RTPM</sys:String>
+   <sys:String x:Key="DLWCSSDown">DL CS SSDown</sys:String>
+   <sys:String x:Key="DLWCStartGain">DL CS Départ GAIN</sys:String>
+   <sys:String x:Key="DLWCVerticalBIAS">DL CS Vertical BIAS</sys:String>
+   <sys:String x:Key="DLWCVerticalGain">DL CS Vertical GAIN</sys:String>
+   <sys:String x:Key="DLWCWeaveFreq">DL CS Fréquence de balayage(Hz)</sys:String>
+   <sys:String x:Key="DLWCWeaveNum">DL CS Numéro de balayage</sys:String>
+   <sys:String x:Key="DLWCWeavePattern">DL CS Motif de balayage</sys:String>
+   <sys:String x:Key="DLWeavePattern">DL CS Motif de balayage</sys:String>
+   <sys:String x:Key="DLWCWeaveWidth">DL CS largeur de balayage (mm)</sys:String>
+   <sys:String x:Key="DLWCWireStick">DL CS Fil</sys:String>
+   <sys:String x:Key="DLWeldConditionMode">DL Mode condition soudure</sys:String>
+   <sys:String x:Key="DLWeldConditionName">DL Nom condition soudure</sys:String>
+   <sys:String x:Key="DLWeldConditionNumber">DL Numéro condition soudure</sys:String>
+   <sys:String x:Key="JobNumberLaser">Numéro de travail (laser)</sys:String>
+   <sys:String x:Key="LTBiasX">SL bias X</sys:String>
+   <sys:String x:Key="LTBiasY">SL bias Y</sys:String>
+   <sys:String x:Key="LTBiasZ">SL bias Z</sys:String>
+   <sys:String x:Key="LTE">Suivi Laser Fin</sys:String>
+   <sys:String x:Key="LTECount">Compteur SLF</sys:String>
+   <sys:String x:Key="LTSCount">Compteur SLD</sys:String>
+   <sys:String x:Key="LTS">Suivi Laser Début</sys:String>
+   <sys:String x:Key="Motion">Déplacement</sys:String>
+   <sys:String x:Key="OffsetP1X">Décalage P1 X</sys:String>
+   <sys:String x:Key="OffsetP1Y">Décalage P1 Y</sys:String>
+   <sys:String x:Key="OffsetP1Z">Décalage P1 Z</sys:String>
+   <sys:String x:Key="OffsetP2X">Décalage P2 X</sys:String>
+   <sys:String x:Key="OffsetP2Y">Décalage P2 Y</sys:String>
+   <sys:String x:Key="OffsetP2Z">Décalage P2 Z</sys:String>
+   <sys:String x:Key="Point">Point</sys:String>
+   <sys:String x:Key="PatternNumber">Numéro de motif</sys:String>
+   <sys:String x:Key="SensingDistanceInTheGroove">Distance de détection dans la rainure</sys:String>
+   <sys:String x:Key="StartDistance">Distance de départ</sys:String>
+   <sys:String x:Key="TouchPointReliefDistance">Distance de sécurité point de détection</sys:String>
+
+   <!--  Kawasaki Enum Literals  -->
+   <sys:String x:Key="JobMode">Mode travail</sys:String>
+   <sys:String x:Key="ManualMode">Mode manuel</sys:String>
+   <sys:String x:Key="None">Aucun</sys:String>
+   <sys:String x:Key="no weaving">Pas de balayage</sys:String>
+   <sys:String x:Key="harmonic">Harmonique</sys:String>
+   <sys:String x:Key="harmonic with end stop">Harmonique avec arrêt harmonic with end stop</sys:String>
+   <sys:String x:Key="reciprocating triangular">Triangulaire alternatif</sys:String>
+   <sys:String x:Key="circular clockwise">circulaire sens horaire</sys:String>
+   <sys:String x:Key="circular counterclockwise">circulaire sens antihoraire</sys:String>
+   <sys:String x:Key="user pattern 1">Motif utilisateur 1</sys:String>
+   <sys:String x:Key="user pattern 2">Motif utilisateur 2</sys:String>
+   <sys:String x:Key="user pattern 3">Motif utilisateur 3</sys:String>
+   <sys:String x:Key="user pattern 4">Motif utilisateur 4</sys:String>
+   <sys:String x:Key="user pattern 5">Motif utilisateur 5</sys:String>
+   <sys:String x:Key="horizontal fillet">Soudure d'angle horizontale</sys:String>
+   <sys:String x:Key="flat fillet">Soudure d'angle à plat</sys:String>
+   <sys:String x:Key="V groove">Soudure rainure en V</sys:String>
+   <sys:String x:Key="flat bevel groove">Soudure rainure biseautée plate</sys:String>
+   <sys:String x:Key="bevel groove">Soudure rainure biseautée</sys:String>
+   <sys:String x:Key="horizontal bevel groove">Soudure rainure biseautée horizontale</sys:String>
+   <sys:String x:Key="Disabled">Désactivé</sys:String>
+   <sys:String x:Key="Enabled">Activé</sys:String>
+   <sys:String x:Key="On">On</sys:String>
+   <sys:String x:Key="Off">Off</sys:String>
+   <sys:String x:Key="TouchApprRetrSpeed">Vitesse détection approche + retrait</sys:String>
+   <sys:String x:Key="TouchApprFlyBy">Lissage détection approche</sys:String>
+   <sys:String x:Key="TouchAutoOffsets">Décalages détection automatique</sys:String>
+
+   <!--  start customization of KUKA ArcWelding UI elements  -->
+   <!--  Global definition  -->
+   <sys:String x:Key="KukaPowerSource">Source puissance</sys:String>
+   <sys:String x:Key="KukaPowerSourceJobChannel">Canal #</sys:String>
+   <sys:String x:Key="KukaSingleWDat">Simple WDAT</sys:String>
+   <sys:String x:Key="KukaAddWDatIndex">Ajout index WDAT</sys:String>
+   <sys:String x:Key="KukaArcTechAdv">Options avancées</sys:String>
+   <sys:String x:Key="KukaWeaveType">Type de configuration</sys:String>
+   <sys:String x:Key="KukaSortDat">Trier fichier DAT</sys:String>
+   <sys:String x:Key="KukaTrackArcSense">ArcSense Option</sys:String>
+   <!--  ArcOn definition  -->
+   <sys:String x:Key="KukaArcSwitch">Événement ArcSwitch</sys:String>
+   <sys:String x:Key="KukaIgnitionProgNumber">Numéro travail allumage</sys:String>
+   <sys:String x:Key="KukaIgnitionParmSet">Param set Allumage</sys:String>
+   <sys:String x:Key="KukaPreflowTime">Temps de pré-débit</sys:String>
+   <sys:String x:Key="KukaOnTheFlyActive">Activation à la volée</sys:String>
+   <sys:String x:Key="KukaOnTheFlyGasPreflowTime">Temps de pré-débit à la volée</sys:String>
+   <sys:String x:Key="KukaWaitTimeAfterIgnition">Attente après l'allumage</sys:String>
+   <sys:String x:Key="KukaProgNumber">Numéro travail soudage</sys:String>
+   <sys:String x:Key="KukaWeldParmSet">Param Set soudage</sys:String>
+   <sys:String x:Key="KukaRobotVelocity1">Vitesse robot</sys:String>
+   <!--  Weaving definition  -->
+   <sys:String x:Key="KukaWeavePattern">Modèle balayage</sys:String>
+   <sys:String x:Key="KukaWeaveLength">Longueur</sys:String>
+   <sys:String x:Key="KukaWeaveFrequency">Fréquence</sys:String>
+   <sys:String x:Key="KukaWeaveDeflection">Déflexion</sys:String>
+   <sys:String x:Key="KukaWeaveAngle">Angle</sys:String>
+   <!--  ArcOff Definition  -->
+   <sys:String x:Key="KukaArcOffJobNumber">Numéro travail arc off</sys:String>
+   <sys:String x:Key="KukaArcOffParmSet">Param Set arc Off</sys:String>
+   <sys:String x:Key="KukaEndCraterTime">Temps fin cratère</sys:String>
+   <sys:String x:Key="KukaPostFlowTime">Délai de post-débit</sys:String>
+   <!--  Spline Definition  -->
+   <sys:String x:Key="SPtpSLin">Interpolation spline</sys:String>
+
+   <!--  start customization of PANASONIC ArcWelding UI elements  -->
+   <sys:String x:Key="Arc Data Set">Data Set Arc</sys:String>
+   <sys:String x:Key="ArcSet ProgNumber">Numréo programme ArcSet</sys:String>
+   <sys:String x:Key="ArcSet Amp (A)">ArcSet Amp (A)</sys:String>
+   <sys:String x:Key="ArcSet Volt (V)">ArcSet Volt (V)</sys:String>
+   <sys:String x:Key="ArcSet Speed (m/min)">ArcSet Vitesse (m/min)</sys:String>
+   <sys:String x:Key="Crater Amp (A)">Cratère Amp (A)</sys:String>
+   <sys:String x:Key="Crater Volt (V)">Cratère Volt (V)</sys:String>
+   <sys:String x:Key="Crater Time (s)">Temps cratère (s)</sys:String>
+   <sys:String x:Key="Mechanism">Mécanisme</sys:String>
+   <sys:String x:Key="SlaveProgram">Programme esclave</sys:String>
+   <sys:String x:Key="SlaveRobotName">Nom robot esclave</sys:String>
+   <sys:String x:Key="IsSlaveProgram">Est le programme esclave</sys:String>
+
+   <!--  start customization of NEURA ArcWelding UI elements  -->
+   <sys:String x:Key="NeuraSpecific">Paramètres du contrôleur</sys:String>
+   <sys:String x:Key="CustomAppType">Utilisation Custom App</sys:String>
+
+   <!--  Various Enum Literals  -->
+   <sys:String x:Key="WB-M400">WB-M400</sys:String>
+   <sys:String x:Key="WB-400L">WB-400L</sys:String>
+   <sys:String x:Key="WB-400P">WB-400P</sys:String>
+   <sys:String x:Key="WB-400/500L">WB-400/500L</sys:String>
+   <sys:String x:Key="WB-W400">WB-W400</sys:String>
+   <sys:String x:Key="WB-A350P">WB-A350P</sys:String>
+   <sys:String x:Key="Schedule_10">Schedule_10</sys:String>
+   <sys:String x:Key="Schedule_20">Schedule_20</sys:String>
+   <sys:String x:Key="Schedule_30">Schedule_30</sys:String>
+   <sys:String x:Key="Schedule_40">Schedule_40</sys:String>
+   <sys:String x:Key="All End">All End</sys:String>
+   <sys:String x:Key="SF1">SF1</sys:String>
+   <sys:String x:Key="SF4">SF4</sys:String>
+   <sys:String x:Key="SF3">SF3</sys:String>
+
+   <!--  Python PlugIn Events  -->
+   <sys:String x:Key="ArcWeldConditionEvent">Condition soudage à l'arc</sys:String>
+   <sys:String x:Key="ConnectTouchProcessPointEvent">Connexion point process détection</sys:String>
+   <sys:String x:Key="TouchPointCollisionEvent">Événement collision point de détection</sys:String>
+   <sys:String x:Key="TouchPointEndEvent">Événement point de détection début-fin</sys:String>
+   <sys:String x:Key="TouchPointStartAppEvent">Approche point de détection début-fin</sys:String>
+   <sys:String x:Key="TouchPointStartRetEvent">Retrait point de détection début-fin</sys:String>
+   <sys:String x:Key="LT_Event">Événement suivi laser</sys:String>
+   <sys:String x:Key="LT_Param_Event">Événement paramètre suivi laser</sys:String>
+   <sys:String x:Key="LTOffEvent">Événement SL OFF</sys:String>
+   <sys:String x:Key="LTOnEvent">Événement SL ON</sys:String>
+   <sys:String x:Key="SPSEvent">Événement SPS</sys:String>
+
+   <!--  Python Auxiliary Command Names  -->
+   <sys:String x:Key="ConnectTouchAndProcessPoints">Connecter points process et de détection</sys:String>
+
+   <!--  ArcWelding XML-Groups, must not be translated  -->
+   <sys:String x:Key="TSLocationAtEnd">TSLocationAtEnd</sys:String>
+   <sys:String x:Key="TSContourTpeUUID">TSContourTpeUUID</sys:String>
+   <sys:String x:Key="NewRecipes">NewRecipes</sys:String>
+   <sys:String x:Key="OpsSorted">OpsSorted</sys:String>
+   <sys:String x:Key="Weave">Weave</sys:String>
+   <sys:String x:Key="Weave1">Weave1</sys:String>
+   <sys:String x:Key="Weave2">Weave2</sys:String>
+   <sys:String x:Key="MultiLayerStrategy">MultiLayerStrategy</sys:String>
+   <sys:String x:Key="SearchMotionType">SearchMotionType</sys:String>
+   <sys:String x:Key="SearchDistanceOnCurve">SearchDistanceOnCurve</sys:String>
+   <sys:String x:Key="SearchTranslation">SearchTranslation</sys:String>
+   <sys:String x:Key="SearchRotation">SearchRotation</sys:String>
+   <sys:String x:Key="TouchSensingAttributes">TouchSensingAttributes</sys:String>
+   <sys:String x:Key="AdditionalAngles">AdditionalAngles</sys:String>
+   <sys:String x:Key="TouchLengths">TouchLengths</sys:String>
+   <sys:String x:Key="WhichTouches">WhichTouches</sys:String>
+   <sys:String x:Key="WireCheck">WireCheck</sys:String>
+   <sys:String x:Key="Group1">Group1</sys:String>
+   <sys:String x:Key="Recipes1">Recipes1</sys:String>
+   <sys:String x:Key="WC1_1">WC1_1</sys:String>
+   <sys:String x:Key="WC1_2_JobMode">WC1_2_JobMode</sys:String>
+   <sys:String x:Key="WC1_2_ManualMode">WC1_2_ManualMode</sys:String>
+   <sys:String x:Key="WC1_3">WC1_3</sys:String>
+   <sys:String x:Key="WC2_1">WC2_1</sys:String>
+   <sys:String x:Key="WC2_2">WC2_2</sys:String>
+   <sys:String x:Key="WC2_3">WC2_3</sys:String>
+   <sys:String x:Key="WC2_4_JobMode">WC2_4_JobMode</sys:String>
+   <sys:String x:Key="WC2_4_ManualMode">WC2_4_ManualMode</sys:String>
+   <sys:String x:Key="WC2_5">WC2_5</sys:String>
+   <sys:String x:Key="SPS">SPS</sys:String>
+   <sys:String x:Key="SPS1">SPS1</sys:String>
+   <sys:String x:Key="RTPM">RTPM</sys:String>
+   <sys:String x:Key="RTPM1">RTPM1</sys:String>
+   <sys:String x:Key="RTPM2">RTPM2</sys:String>
+   <sys:String x:Key="RTPM3">RTPM3</sys:String>
+   <sys:String x:Key="SSDown">SSDown</sys:String>
+   <sys:String x:Key="SSDown1">SSDown1</sys:String>
+   <sys:String x:Key="HideCommonWeave">HideCommonWeave</sys:String>
+   <sys:String x:Key="GeneralAttributes1">GeneralAttributes1</sys:String>
+   <sys:String x:Key="LJT">LJT</sys:String>
+   <sys:String x:Key="LTBIAS">LTBIAS</sys:String>
+   <sys:String x:Key="LTS_Group">LTS_Group</sys:String>
+   <sys:String x:Key="LTE_Group">LTE_Group</sys:String>
+   <sys:String x:Key="Motion_Speed">Motion_Speed</sys:String>
+   <sys:String x:Key="ApproachLength1">ApproachLength1</sys:String>
+   <sys:String x:Key="ApproachLength2">ApproachLength2</sys:String>
+   <sys:String x:Key="ApproachLength3">ApproachLength3</sys:String>
+   <sys:String x:Key="ApproachLength4">ApproachLength4</sys:String>
+   <sys:String x:Key="ApproachLength5">ApproachLength5</sys:String>
+   <sys:String x:Key="CWGeneralAttribs">CWGeneralAttribs</sys:String>
+   <sys:String x:Key="CWRetractLength">CWRetractLength</sys:String>
+   <sys:String x:Key="TouchSpeeds">TouchSpeeds</sys:String>
+   <sys:String x:Key="Special">Special</sys:String>
+   <sys:String x:Key="TouchAutoDefs">TouchAutoDefs</sys:String>
+
+   <sys:String x:Key="Sys_Att_Touch_Sensing_Active">Sys_Att_Touch_Sensing_Active</sys:String>
+   <sys:String x:Key="Sys_Att_Touch_Sensing_Point">Sys_Att_Touch_Sensing_Point</sys:String>
+   <sys:String x:Key="Touch_Cntr">Touch_Cntr</sys:String>
+
+   <!--  technology attributes  -->
+   <sys:String x:Key="TouchSystemSetup">Configuration détection</sys:String>
+   <sys:String x:Key="TSCycleType">Méthode détection</sys:String>
+   <sys:String x:Key="AWGlobalTouchCounter">Registre décalage</sys:String>
+   <sys:String x:Key="TSDigitalInput">Entrée détection</sys:String>
+   <sys:String x:Key="TSDigitalOutput">Sortie détection</sys:String>
+
+   <!--  start customization of OTC ArcWelding UI elements  -->
+   <sys:String x:Key="OTC_UNIT_MECHS">Unité du mécanisme</sys:String>
+   <sys:String x:Key="OTC_POWER_SOURCE_NUMBER">Source de puissance #</sys:String>
+   <sys:String x:Key="OTC_SMOOTHNESS">Lissage [0-3]</sys:String>
+
+   <!--  start customization of YASKAWA ArcWelding UI elements  -->
+   <sys:String x:Key="ArcWeldingStationNr">Station #</sys:String>
+   <sys:String x:Key="ArcWeldingPSManufacturer">Source de puissance</sys:String>
+   <sys:String x:Key="ArcWeldingTorchType">Type de torche</sys:String>
+   <sys:String x:Key="ArcWeldingArcOnCmd">Prg. arc on #</sys:String>
+   <sys:String x:Key="ArcWeldingArcOffCmd">Prg. arc off #</sys:String>
+   <sys:String x:Key="ArcWeldingWeaveOnCmd">Prg. balayage #</sys:String>
+   <sys:String x:Key="ArcWeldingArcOffCraterFill">Remplissage cratère</sys:String>
+   <sys:String x:Key="ArcWeldingArcOffCraterFillDelay">Délai cratère</sys:String>
+   <sys:String x:Key="WaitTime">Temps d'attente</sys:String>
+
+   <sys:String x:Key="ArcWeldingSensingPort">Port détection rapide</sys:String>
+   <sys:String x:Key="ArcWeldingSSSensingTool">Outil de détection</sys:String>
+   <sys:String x:Key="ArcWeldingTSSensingTool">Outil de détection</sys:String>
+
+   <sys:String x:Key="ProgNumberDefine">Prg. arc on #</sys:String>
+   <sys:String x:Key="ProgNumber2Define">Prg. arc off #</sys:String>
+   <sys:String x:Key="ProgNumber">Prg. arc #</sys:String>
+   <sys:String x:Key="WeaveOnCmd">Prg. balayage #</sys:String>
+   <sys:String x:Key="ArcWeldingWeaveOnDefine">Prg. balayage #</sys:String>
+
+   <sys:String x:Key="ArcWeldingWireFeed">Alimentation du fil</sys:String>
+   <sys:String x:Key="ArcWeldingWireConsumption">Consommation de fil</sys:String>
+   <sys:String x:Key="ArcWeldingVoltage">Tension de soudage</sys:String>
+   <sys:String x:Key="ArcWeldingCurrent">Courant de soudage</sys:String>
+   <sys:String x:Key="ArcWeldingGasFlow">Débit de gaz de soudage</sys:String>
+   <sys:String x:Key="ArcWeldingGasConsumption">Consommation de gaz de soudage</sys:String>
+
+   <sys:String x:Key="SeamSearchApprRetrSpeed">Approche détection + vitesse retrait</sys:String>
+   <sys:String x:Key="SeamSearchApprFlyBy">Survol approche détection</sys:String>
+   <sys:String x:Key="SeamSearchMotionTypeFirstTpe">Déplacement pour début détection</sys:String>
+   <sys:String x:Key="SeamSearchOvertravelLength">Dépassement détection</sys:String>
+
+   <sys:String x:Key="ArcWeldingWeaveMethod">Méthode balayage</sys:String>
+   <sys:String x:Key="ComArcAmplitude">Amplitude</sys:String>
+   <sys:String x:Key="ComArcFrequency">Fréquence</sys:String>
+   <sys:String x:Key="ComArcUseAngle">Angle utilisation</sys:String>
+   <sys:String x:Key="ComArcAngle">Angle</sys:String>
+   <sys:String x:Key="ComArcWeavingDirection">Direction balayage</sys:String>
+   <sys:String x:Key="ComArcCorrectionUpDown">Correction haut/bas</sys:String>
+   <sys:String x:Key="ComArcCorrectionRightLeft">Correction droite/gauche</sys:String>
+   <sys:String x:Key="ComArcUseConditionFile">Fichier utilisation condition</sys:String>
+   <sys:String x:Key="ComArcConditionFileNumber">Numéro fichier condition</sys:String>  
+
+   <!--  Overrun attribute  -->
+   <sys:String x:Key="TrackExtensionEnd">Dépassement</sys:String>
+
+   <!--  start customization of KUKA ArcWelding UI elements  -->
+   <!--  ArcSense Definition  -->
+   <sys:String x:Key="KukaArcSense">ArcSense</sys:String>
+   <sys:String x:Key="KukaArcSensePattern">Motif de tissage (ArcSense)</sys:String>
+   <sys:String x:Key="KukaArcSenseLatCtrlGain">Gain de contrôle latéral</sys:String>
+   <sys:String x:Key="KukaArcSenseHeightCtrl">Sensibilité hauteur</sys:String>
+   <sys:String x:Key="KukaArcSenseLatBias">Biais latéral</sys:String>
+   <sys:String x:Key="KukaArcSenseMaxCorr">Correction maximale</sys:String>
+   <sys:String x:Key="KukaArcSenseFindCenter">Trouver centre du joint</sys:String>
+   <sys:String x:Key="KukaArcSenseActivDelay">Délai calibration</sys:String>
+   <!--  SeamTracking Definition  -->
+   <sys:String x:Key="KukaTrackingOnDistance">On: Distance</sys:String>
+   <sys:String x:Key="KukaTrackingSetId">Ensemble suivi joint</sys:String>
+   <sys:String x:Key="KukaTrackingSeamPatternNr">Motif joint</sys:String>
+   <sys:String x:Key="KukaTrackingSearchLength">Longueur de recherche</sys:String>
+   <sys:String x:Key="KukaTrackingContAfterErr">Continuer après erreur</sys:String>
+   <sys:String x:Key="KukaTrackingMaxLinCorrection">Correction linéaire max</sys:String>
+   <sys:String x:Key="KukaTrackingCorrElimDistance">Distance élimination corr.</sys:String>
+   <sys:String x:Key="KukaTrackingOffDistance">Off: Distance</sys:String>
+   <sys:String x:Key="KukaTrackingOffKeepDistance">Off: Garder décalage</sys:String>
+   <sys:String x:Key="SeamTrackSearchStart">Point départ recherche</sys:String>
+   <sys:String x:Key="SeamTrackSearchSpeed">Vitesse recherche</sys:String>
+   <!--  SeamFinding Mount & Recipe  -->
+   <sys:String x:Key="KukaSeamFindingMountType">Position montage capteur</sys:String>
+   <sys:String x:Key="KukaSeamFindingRecipe">Recette SeamFinding</sys:String>
+
+   <!--  TouchSense related  -->
+   <sys:String x:Key="TSSpeedFromCycleLin">Vitesse vers/de détection </sys:String>
+   <sys:String x:Key="TSSpeedFromCyclePtp">Vitesse vers/de détection </sys:String>
+   <sys:String x:Key="SeamFindingJointType">ID tâche capteur</sys:String>
+   <sys:String x:Key="SeamFindingId">ID corr SF</sys:String>
+   <sys:String x:Key="SeamCalibCadMastered">CAD maîtrisé</sys:String>
+   <sys:String x:Key="TSLinkedTouch">Toucher lié</sys:String>
+   
+   <!-- start customization of KUKA ArcWelding UI elements --> 
+   <!-- Global definition --> 
+   <sys:String x:Key="ABBPowerSource">Source d’alimentation</sys:String> 
+   <sys:String x:Key="ABBPowerSourceJobChannel">Canal #</sys:String> 
+   <sys:String x:Key="ABBSingleWDat">WDAT unique</sys:String> 
+   <sys:String x:Key="ABBAddWDatIndex">Ajouter l’index WDAT</sys:String> 
+   <sys:String x:Key="ABBArcTechAdv">Options avancées</sys:String> 
+   <sys:String x:Key="ABBWeaveType">Type de configuration</sys:String> 
+   <sys:String x:Key="ABBSortDat">Trier le fichier DAT</sys:String> 
+   <sys:String x:Key="ABBTrackArcSense">Option ArcSense</sys:String> 
+   <!-- ArcOn definition --> 
+   <sys:String x:Key="ABBArcSwitch">Événement ArcSwitch</sys:String> 
+   <sys:String x:Key="ABBIgnitionProgNumber">Numéro d’emploi allumage</sys:String> 
+   <sys:String x:Key="ABBIgnitionParmSet">Jeu de paramètres – allumage</sys:String> 
+   <sys:String x:Key="ABBPreflowTime">Temps de pré-débit</sys:String> 
+   <sys:String x:Key="ABBOnTheFlyActive">Actif à la volée</sys:String> 
+   <sys:String x:Key="ABBOnTheFlyGasPreflowTime">Temps de pré-débit à la volée</sys:String> 
+   <sys:String x:Key="ABBWaitTimeAfterIgnition">Attente après allumage</sys:String> 
+   <sys:String x:Key="ABBProgNumber">Numéro d’emploi soudage</sys:String> 
+   <sys:String x:Key="ABBWeldParmSet">Jeu de paramètres – soudage</sys:String> 
+   <sys:String x:Key="ABBRobotVelocity1">Vitesse du robot</sys:String> 
+   <!-- Weaving definition --> 
+   <sys:String x:Key="ABBWeavePattern">Motif de tissage</sys:String> 
+   <sys:String x:Key="ABBWeaveLength">Longueur</sys:String> 
+   <sys:String x:Key="ABBWeaveFrequency">Fréquence</sys:String> 
+   <sys:String x:Key="ABBWeaveDeflection">Déflexion</sys:String> 
+   <sys:String x:Key="ABBWeaveAngle">Angle</sys:String> 
+   <!-- ArcOff Definition --> 
+   <sys:String x:Key="ABBArcOffJobNumber">Numéro d’emploi arrêt</sys:String> 
+   <sys:String x:Key="ABBArcOffParmSet">Jeu de paramètres – arrêt</sys:String> 
+   <sys:String x:Key="ABBEndCraterTime">Temps de cratère final</sys:String> 
+   <sys:String x:Key="ABBPostFlowTime">Temps de post‑débit</sys:String> 
+   <!-- ArcSense Definition --> 
+   <sys:String x:Key="ABBArcSense">ArcSense</sys:String> 
+   <sys:String x:Key="ABBArcSensePattern">Motif de tissage (ArcSense)</sys:String> 
+   <sys:String x:Key="ABBArcSenseLatCtrlGain">Gain de contrôle latéral</sys:String> 
+   <sys:String x:Key="ABBArcSenseHeightCtrl">Sensibilité en hauteur</sys:String> 
+   <sys:String x:Key="ABBArcSenseLatBias">Décalage latéral</sys:String> 
+   <sys:String x:Key="ABBArcSenseMaxCorr">Correction max.</sys:String> 
+   <sys:String x:Key="ABBArcSenseFindCenter">Trouver le centre du joint</sys:String> 
+   <sys:String x:Key="ABBArcSenseActivDelay">Délai pour calibr.</sys:String> 
+   <!-- SeamTracking Definition --> 
+   <sys:String x:Key="ABBTrackingOnDistance">Marche : distance</sys:String> 
+   <sys:String x:Key="ABBTrackingSetId">Jeu de suivi de joint</sys:String> 
+   <sys:String x:Key="ABBTrackingSeamPatternNr">Motif de joint</sys:String> 
+   <sys:String x:Key="ABBTrackingSearchLength">Longueur de recherche</sys:String> 
+   <sys:String x:Key="ABBTrackingContAfterErr">Continuer après erreur</sys:String> 
+   <sys:String x:Key="ABBTrackingMaxLinCorrection">Correction linéaire max</sys:String> 
+   <sys:String x:Key="ABBTrackingCorrElimDistance">Dist. élimin. corr.</sys:String> 
+   <sys:String x:Key="ABBTrackingOffDistance">Arrêt : distance</sys:String> 
+   <sys:String x:Key="ABBTrackingOffKeepDistance">Arrêt : conserver le décalage</sys:String> 
+   <!-- SeamFinding Mount & Recipe --> 
+   <sys:String x:Key="ABBSeamFindingMountType">Position de montage du capteur</sys:String> 
+   <sys:String x:Key="ABBSeamFindingRecipe">Recette SeamFinding</sys:String> 
+   <!--  ArcSpot WM  -->
+   <sys:String x:Key="ArcSpotABBParameters">Paramètres</sys:String>
+   <sys:String x:Key="ABBArcSpotDiameter">Diamètre</sys:String>
+   <sys:String x:Key="ABBArcAngleRange">Plage d’angles</sys:String>
+   <sys:String x:Key="ABBArcAngle1">Angle 1</sys:String>
+   <sys:String x:Key="ABBArcSpotWeldAngle">Angle de soudage</sys:String>
+   <sys:String x:Key="ABBArcSpotWeldSpeed">Vitesse de soudage</sys:String>
+   <sys:String x:Key="ABBArcSpotUpDown">Dessus / dessous</sys:String>
+   <sys:String x:Key="ABBArcSpotSide">Côté</sys:String>
+   <sys:String x:Key="ABBArcSpotInOut">Intérieur / extérieur</sys:String>
+   <sys:String x:Key="ABBArcSpotNrPoints">Nombre de points</sys:String>
+   <sys:String x:Key="ABBArcSpotVariant">Variante</sys:String>
+   <sys:String x:Key="ABBArcSpotKREIS">CERCLE</sys:String>
+   <sys:String x:Key="ABBArcSpotKREUZBOGEN">ARC CROISÉ</sys:String>
+
+</ResourceDictionary>
