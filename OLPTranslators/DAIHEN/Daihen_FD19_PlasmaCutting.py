@@ -129,10 +129,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
    WM_NAME_STICH = "StitchWeldingWorkMethod"
    # touch sensing operation name
    WM_NAME_TOUCH = "TouchSensingWorkMethod"
-   # seam search operation name
-   WM_NAME_SEAM = "SeamSearchWorkMethod"
-   # seam search operation name
-   WM_NAME_SEAM_FIND = "SeamFindingWorkMethod"
    # continues welding operation name
    WM_NAME_CONTINUES = "ContourPointWorkMethod"
    # Upload WorkMethod name
@@ -162,8 +158,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
    AW_EVT_TOUCH_ID_VIACIR = "TouchID_ViaCir"
    # Calibration methods
    AW_SEAM_CALIBRATION_METHOD = "SeamCalibrationMethod"
-   AW_SEAMSEARCHING = "SeamSearching"
-   AW_SEAMFINDING = "SeamFinding"   
    AW_SEAMTRACKING = "SeamTracking"
    # ArcOn attribues JSON
    OTC_ARCON_JSON = "OTC_ARCON_JSON"
@@ -330,16 +324,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       self.WorkmethodName = ''
       # Calibration Method
       self.SeamCalibrationMethod = ''
-      self.SeamSearching = 0
-      # Flag to distinguish between SeamFinding for start or endpoint
-      self.SeamFindingEndLocation = False
-      self.SeamFindingId = 0
-      self.SeamFindingIdSet = False
-
-      self.SeamFindingStartId = 0
-      self.SeamFindingEndId = 0
-      # Set seam finding flag for stitch welding WM
-      self.SeamFindingIsActive = False
       # 
       self.SeamTracking = 0
 		# Weaving
@@ -461,8 +445,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
 
       self._operationMarker = ["Arc Spot:",
                                "Arc Weld:",
-                               "SeamSearch ID:",
-                               "SeamFind:",
                                "Touch ID:",
                                "Operation:"]
       
@@ -585,11 +567,8 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       
       # Calibration methods
       self.SeamCalibrationMethod = operation.GetLiteral(self.AW_SEAM_CALIBRATION_METHOD,True)
-      if self.SeamCalibrationMethod == '':
-         if self.WorkmethodName == 'SeamFindingWorkMethod':
-            self.SeamCalibrationMethod = self.AW_SEAMFINDING
 
-      if (self.SeamCalibrationMethod == self.AW_SEAMTRACKING) or (self.SeamCalibrationMethod == self.AW_SEAMFINDING):
+      if self.SeamCalibrationMethod == self.AW_SEAMTRACKING:
          # Laser Tracker On/Off
          self.LaserTrackerOnOff=operation.GetBool('SeamTrackingOnOff', True)
          # Laser Tracking Start - ZT
@@ -627,10 +606,7 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
          self.LaserZjOn = operation.GetBool(self.AW_LASER_ZJ_ON, True)
          self.LaserZjGFF = operation.GetInteger(self.AW_LASER_ZJ_GFF, True)
          self.LaserZjGAP = operation.GetInteger(self.AW_LASER_ZJ_GAP, True)
-         if self.SeamFindingIdSet == False:
-            self.SeamFindingId = self.LaserZjGAP - 1
-            self.SeamFindingIdSet = True
-            
+
          self.LaserZjStoreNumber = operation.GetInteger(self.AW_LASER_ZJ_STORE_NUMBER, True)
          self.LaserZjBasePositionY = operation.GetDouble(self.AW_LASER_ZJ_BASE_POS_Y, True)
          self.LaserZjBasePositionZ = operation.GetDouble(self.AW_LASER_ZJ_BASE_POS_Z, True)
@@ -660,27 +636,11 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       # Do not reuse an offset from a preceding operation.
       if self.WorkmethodName == self.WM_NAME_CONTINUES:
          self.sf3EventActivated = False
-         self.SeamFindingStartId = 0
          self.OutputOtcComment(operator, ' Arc Spot: %s' % (operation.GetName()))
       elif self.WorkmethodName == self.WM_NAME_STICH:
          self.sf3EventActivated = False
-         self.SeamFindingStartId = 0
          self.OutputOtcComment(operator, ' Arc Weld: %s' % (operation.GetName()))
 
-      # seam search operation
-      elif self.WorkmethodName == self.WM_NAME_SEAM:
-         self.OutputOtcComment(operator, ' SeamSearch ID: %s' % (operation.GetName()))
-
-      elif self.WorkmethodName == self.WM_NAME_SEAM_FIND:
-         self.OutputOtcComment(operator, ' SeamFind: %s' % (operation.GetName()))
-         self.SeamFindingEndLocation = operation.GetBool('SeamFindingEndLocation', True)
-         # self.SeamFindingId = operation.GetInteger('SeamFindingId', True)
-         self.SeamFindingId += 1
-         if self.SeamFindingEndLocation:
-            self.SeamFindingEndId = self.SeamFindingId
-         else:
-            self.SeamFindingStartId = self.SeamFindingId
-         pass
       # touch sensing operation
       elif self.WorkmethodName == self.WM_NAME_TOUCH:
          # OTC touch-sense specific attributes
@@ -743,7 +703,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
          self.TouchSensingSequencingCounter += 1
          # add some comment for touch start
          self.OutputOtcComment(operator, ' Touch ID:%d-%d' % (self.LastTouchSensingSequenceID, self.TouchSensingSequencingCounter))
-         self.SeamFindingStartId = 0
       else:
          if any(marker in operation.GetName() for marker in self._operationMarker):
             self.OutputOtcComment(operator, ' %s' % (operation.GetName()))
@@ -791,15 +750,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       # check if ARC OFF event
       elif event.GetName() == 'ArcOffEvent':
          self.OutputArcOffEvent(operator, currentMotion, event)
-         # return to avoid postential double handling
-         return
-
-      # check if SeamFinding event
-      elif event.GetName() == 'SeamFindingScanEvent':
-         self.SeamFindingIsActive = True
-         self.SpecialMotion = False
-         self.LaserTrackerZJ = True
-         self.OutputSeamFindingEvent(operator, currentMotion, event)
          # return to avoid postential double handling
          return
 
@@ -880,14 +830,9 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
             sOutput = self.passSF3Params(paraString)
             self.AddLineToSource(sOutput)
             # Do not carry the touch offset into the next welding operation.
-            self.SeamFindingStartId = 0
             self.sf3EventActivated = False
          self.AddLineToSource('  ')
 
-      # seam search operation
-      elif self.WorkmethodName == self.WM_NAME_SEAM:
-         # add empty line after operation to increase readability
-         self.AddLineToSource('  ')
       # touch sensing operation
       elif self.WorkmethodName == self.WM_NAME_TOUCH:
          if self.UseTouchSensingSurface:
@@ -956,8 +901,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
 
          zjPulseString, zjPulseValue0 = self.SetZJPulseString(joints)
       
-         self.LaserZjStoreNumber = self.SeamFindingId
-         
          # ----------------------------------------------
          self.ZJCycleParams = ZJCycleParams()
          self.ZJCycleParams.zjSensor = self.LaserSensorId
@@ -1218,16 +1161,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       self.AddLineToSource(self.OutputASPLX(operator))
       self.OutputST(operator)
                   
-      # Output offset at End of weld
-      if self.SeamFindingEndId != 0:
-         # Activate SF3 Offset
-         paraString = "%d,%d,3,%d,1,0,0,0,0,0,0,0,0,1,1,0 'Activate Offset"  % \
-                              (self.sf1P00SensorNumber,self.sf1P01MechanismNumber,self.SeamFindingEndId)
-         sOutput = self.passSF3Params(paraString)
-         self.AddLineToSource(sOutput)
-
-         self.SeamFindingEndId = 0
-
 
    def OutputArcOffEvent(self, operator: DULPythonDownloadOperator, motion: DULPythonMotion, event: DULPythonEvent):
       """Set the current speed from speed event
@@ -1259,79 +1192,6 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
          self.LaserTrackerZF = True
 
 
-   def OutputSeamFindingEvent(self, operator: DULPythonDownloadOperator, motion: DULPythonMotion, event: DULPythonEvent):
-      """Take a ZJ scan at the current position
-
-      Args:
-         operator: download operator
-         motion: current motion object
-         event: event object
-      """
-      # get logger
-      logger = operator.GetLogOperator()
-
-      if not self.LaserSensorIsOn:
-         # add laser on instruction
-         self.AddLineToSource("ZON 1,"+str(self.LaserSensorId))
-         self.AddLineToSource("DELAY 4")
-         self.LaserSensorIsOn = True
-
-      # Laser Tracker ZJ command
-      if self.LaserTrackerZJ:
-         # create motion group structure but skip non-Unit mechanisms
-         motionGroups = self.CreateMotionGroupStructure(operator, motion.GetPosition())
-         motionGroupRobot = self.GetMotionGroupByIndex(motionGroups, self.GroupRobot)
-
-         robotJointTarget = ""
-         joints = []
-         for joint in motionGroupRobot.Joints:
-            if robotJointTarget == "":
-               robotJointTarget = "(" + str(round(joint.Value, 2))
-               joints.append(joint.Value)
-            else:
-               robotJointTarget = robotJointTarget + ", " + ("%.2f" % joint.Value)
-               joints.append(joint.Value)
-         robotJointTarget = robotJointTarget + ")"
-
-         zjPulseString, zjPulseValue0 = self.SetZJPulseString(joints)
-      
-         self.LaserZjStoreNumber = self.SeamFindingId
-         
-         # ----------------------------------------------
-         self.ZJCycleParams = ZJCycleParams()
-         self.ZJCycleParams.zjSensor = self.LaserSensorId
-         self.ZJCycleParams.zjMechanism = 1
-         self.ZJCycleParams.zjDEV = self.LaserZjStoreNumber
-         self.ZJCycleParams.zjGAP = self.LaserZjGAP
-         self.ZJCycleParams.zjGFF = self.LaserZjGFF
-         self.ZJCycleParams.zjStoreCoordinates = self.GetZjStoreCoordIdx(self.LaserZjStoreCoordinates)  # ["World", "Tool", "Machine"]
-         self.ZJCycleParams.zjDevComposition = self.LaserZjDevComposition
-         self.ZJCycleParams.zjAutoManualModify = self.LaserZjAutoManualModify
-         self.ZJCycleParams.zjBasePointMemory = False
-         self.ZJCycleParams.zjSearchWaitDelay = self.LaserZjSearchWaitDelay
-         self.ZJCycleParams.zjSearchStableDelay = self.LaserZjSearchStableDelay
-         self.ZJCycleParams.zjStoreNumber = self.LaserZjStoreNumber
-         self.ZJCycleParams.zjBasePositionX = 0.0
-         self.ZJCycleParams.zjBasePositionY = self.LaserZjBasePositionY
-         self.ZJCycleParams.zjBasePositionZ = self.LaserZjBasePositionZ
-         self.ZJCycleParams.zjDeviationLength = self.LaserZjDeviationLength
-         self.ZJCycleParams.zjGapWatchRangeMax = self.LaserZjGapWatchRangeMax
-         self.ZJCycleParams.zjGapWatchRangeMin = self.LaserZjGapWatchRangeMin
-         self.ZJCycleParams.zjMinDepthValue = self.LaserZjMinDepthValue
-         self.ZJCycleParams.zjAngleOneRangeMax = self.LaserZjAngleOneRangeMax
-         self.ZJCycleParams.zjAngleOneRangeMin = self.LaserZjAngleOneRangeMin
-         self.ZJCycleParams.zjAngleTwoRangeMax = self.LaserZjAngleTwoRangeMax
-         self.ZJCycleParams.zjAngleTwoRangeMin = self.LaserZjAngleTwoRangeMin
-         self.ZJCycleParams.zjPulseString = zjPulseString
-         zjBaseOffset = '%s,%s,%s' % (self.formatDbl(self.ZJCycleParams.zjBasePositionX*1000), self.formatDbl(self.ZJCycleParams.zjBasePositionY*1000), self.formatDbl(self.ZJCycleParams.zjBasePositionZ*1000))
-         self.ZJCycleParams.zjBaseOffset = zjBaseOffset
-         self.ZJCycleParams.zjPulseValue = zjPulseValue0
-         cycleString = self.OutputZJCycle(self.ZJCycleParams)
-         self.AddLineToSource(cycleString)
-         # ----------------------------------------------
-
-         self.LaserTrackerZJ = False
-   
    def formatDbl(self, value):
       rounded = round(value, 3)
       formatted = f"{rounded:.3f}".rstrip('0').rstrip('.')

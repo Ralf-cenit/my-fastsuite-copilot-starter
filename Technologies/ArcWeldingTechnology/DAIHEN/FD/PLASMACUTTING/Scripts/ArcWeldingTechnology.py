@@ -86,11 +86,8 @@ AW_ARCSENSE_ST_SENSOR_ID = "ArcSensorId"
 MAX_INTEGER = 2147483647
 AW_TOUCHSENS_CONNECT_TYPE = "TSConnectionType"
 AW_TOUCHSENSE_BY_POINT    = "TouchSensByPoint"
-AW_TOUCHSENSE_AUTOMATIC   = "TouchSensAutomatic"
 AW_SEAM_CALIBRATION_METHOD = "SeamCalibrationMethod"
 AW_SEAMTRACKING_OFF_EVENT_ACTIVE = "SeamTrackingOffEventActive"
-AW_SEAMSEARCHING = "SeamSearching"
-AW_SEAMFINDING = "SeamFinding"   
 AW_SEAMTRACKING = "SeamTracking"
 # Laser Tracking Start - ZT
 AW_LASER_SENSOR_ID = "LaserSensorId"
@@ -464,7 +461,7 @@ def PostTechOnAttribChanged(Operator: CENPyOlpTech_AttribChangedOperator):
          #logging.LogInfo('.............................Calibration Method Attribute AW_SEAM_CALIBRATION_METHOD  IsValid')
          calibrationMethod=calibrationMethodAttrib.GetValue()
          #logging.LogInfo('.....................................Calibration Method = ' + str(calibrationMethod))
-         if (calibrationMethod == AW_SEAMSEARCHING) or (calibrationMethod == AW_TOUCHSENSE_BY_POINT) or (calibrationMethod == AW_TOUCHSENSE_AUTOMATIC):
+         if (calibrationMethod == AW_TOUCHSENSE_BY_POINT):
             attrVisi=True
          else:
             attrVisi=False
@@ -560,33 +557,16 @@ def PostTechOnAttribChanged(Operator: CENPyOlpTech_AttribChangedOperator):
       else:
          attribSetter.SetBool(AW_SEAMTRACKING_OFF_EVENT_ACTIVE, False)
 
-      if (calibrationMethod == AW_SEAMTRACKING) or (calibrationMethod == AW_SEAMFINDING):
+      if (calibrationMethod == AW_SEAMTRACKING):
          laserSensorId.SetVisibility(True)
-         if (calibrationMethod == AW_SEAMFINDING):
-            attribSetter.SetBool(AW_LASER_ZF_ON, False)
-            attribSetter.SetBool(AW_LASER_ZN_ON, False)
-            attribSetter.SetBool(AW_LASER_ZJ_ON, True)
-            useLaserZfOn = attribGetter.GetBool(AW_LASER_ZF_ON)
-            useLaserZnOn = attribGetter.GetBool(AW_LASER_ZN_ON)
-            useLaserZjOn = attribGetter.GetBool(AW_LASER_ZJ_ON)
- 
-            laserZtGFF.SetVisibility(False)
-            laserZtLSR.SetVisibility(False)
-            laserZtPosRegister.SetVisibility(False)
-            laserZtPosture.SetVisibility(False)
+         laserZtGFF.SetVisibility(True)
+         laserZtLSR.SetVisibility(True)
+         laserZtPosRegister.SetVisibility(True)
+         laserZtPosture.SetVisibility(True)
 
-            laserZeStoreNumber.SetVisibility(False)
-            laserZeStoreCoordinate.SetVisibility(False)
-            laserZeOverDevRange.SetVisibility(False)
-         else:
-            laserZtGFF.SetVisibility(True)
-            laserZtLSR.SetVisibility(True)
-            laserZtPosRegister.SetVisibility(True)
-            laserZtPosture.SetVisibility(True)
-
-            laserZeStoreNumber.SetVisibility(True)
-            laserZeStoreCoordinate.SetVisibility(True)
-            laserZeOverDevRange.SetVisibility(True)
+         laserZeStoreNumber.SetVisibility(True)
+         laserZeStoreCoordinate.SetVisibility(True)
+         laserZeOverDevRange.SetVisibility(True)
          laserZfOn.SetVisibility(True)
          laserZnOn.SetVisibility(True)
          laserZjOn.SetVisibility(True)

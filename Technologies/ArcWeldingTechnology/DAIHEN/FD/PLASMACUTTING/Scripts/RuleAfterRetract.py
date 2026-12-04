@@ -19,7 +19,6 @@ ERROR_SET_ATTRIB = "(Error) Could not set attribute."
 
 AW_SEAM_CALIBRATION_METHOD = "SeamCalibrationMethod"
 AW_SEAMTRACKING_ONOFF = "SeamTrackingOnOff"
-AW_SEAMFINDING = "SeamFinding"   
 AW_SEAMTRACKING = "SeamTracking"
 
 def GetUniqueId():
@@ -67,7 +66,7 @@ def PostExecute(Operator):
    except:
       logging.LogError(ERROR_GET_ATTRIB +' '+ AW_SEAMTRACKING_ONOFF)
 
-   if ((calibrationMethod == AW_SEAMFINDING) or (calibrationMethod == AW_SEAMTRACKING)) and seamTrackingOnOff:
+   if (calibrationMethod == AW_SEAMTRACKING) and seamTrackingOnOff:
       tpes = Operator.FindTpeByTechRequestId(TPETECHREQUESTID_RETRACTEND)
       for x in tpes:
          Operator.AddTpe(x)

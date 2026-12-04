@@ -93,8 +93,6 @@ AW_GLOBAL_TOUCH_COUNTER = "AWGlobalTouchCounter"
 # Custom Attributes
 AW_TOUCHSENS_APPR_RETR_SPEED="TouchApprRetrSpeed"
 AW_TOUCHSENS_APPR_RETR_FLYBY="TouchApprFlyBy"
-TS_AUTO_SIDE_OFFSET = "TS_AUTO_SIDE_OFFSET"
-TS_AUTO_TANG_OFFSET = "TS_AUTO_TANG_OFFSET"
 AW_MOTION_TYPE_FIRST_TPE = "TouchSensMotionTypeFirstTpe"
 AW_MOTION_TYPE_FIRST_TPE_TOOLTIP_KEY = "Tooltip" + AW_MOTION_TYPE_FIRST_TPE
 AW_MOTION_TYPE_FIRST_TPE_LITERALS = ["PTP", "LIN"]
@@ -129,8 +127,6 @@ def PostWmInitAttributes(Operator: CENPyOlpWM_AttribInitOperator):
 
    attribCreator.AddDouble(AW_TOUCHSENS_APPR_RETR_SPEED, 0.200,0,1,0.001, GLOBAL_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, ATTRIB_LENGTH, AW_TOUCHSENS_APPR_RETR_SPEED)
    attribCreator.AddDouble(AW_TOUCHSENS_APPR_RETR_FLYBY, 0.0025,0,0.1,0.005, GLOBAL_ATTRIBUTE | OPERATION_GROUP_ATTRIBUTE | OPERATION_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, ATTRIB_LENGTH, AW_TOUCHSENS_APPR_RETR_FLYBY)
-   attribCreator.AddDouble(TS_AUTO_TANG_OFFSET, 0.015,-1,1,0.001, GLOBAL_ATTRIBUTE | USER_ATTRIBUTE, ATTRIB_LENGTH, TS_AUTO_TANG_OFFSET)
-   attribCreator.AddDouble(TS_AUTO_SIDE_OFFSET, 0.02,-1,1,0.001, GLOBAL_ATTRIBUTE | USER_ATTRIBUTE, ATTRIB_LENGTH, TS_AUTO_SIDE_OFFSET)
    
    searchMoTypeIndex = attribGetter.GetEnumIndex(WM_MOTION_TYPE)
    attrib = attribCreator.AddEnum(AW_MOTION_TYPE_FIRST_TPE, AW_MOTION_TYPE_FIRST_TPE_LITERALS, AW_MOTION_TYPE_FIRST_TPE_LITERALS[searchMoTypeIndex], OPERATION_ATTRIBUTE | USER_ATTRIBUTE, AW_MOTION_TYPE_FIRST_TPE)
@@ -217,8 +213,6 @@ def PostWmInitAttributes(Operator: CENPyOlpWM_AttribInitOperator):
    attribCreator.AddDouble(SF4_P7_RATIO_3, 1,-1,1,0.5, OPERATION_ATTRIBUTE | USER_ATTRIBUTE | PROCESS_ATTRIBUTE, ATTRIB_PERCENT, SF4_P7_RATIO_3)
    # Store # of compiled deviation
    attribCreator.AddInt(SF4_P8_DEVPOS_COMB, 500,1,999, OPERATION_ATTRIBUTE | USER_ATTRIBUTE | PROCESS_ATTRIBUTE, SF4_P8_DEVPOS_COMB)
-
-   UpdateAutoDefault(Operator)
 
 # -------------------------------------------------------------------------------------------
 # Work method post init events
@@ -393,9 +387,6 @@ def PostWmOnAttribChanged(Operator: CENPyOlpWM_AttribChangedOperator):
 
    changedAttrib = Operator.GetChangedAttribute()  
    attribName = changedAttrib.GetName()
-      
-   if (attribName == TS_AUTO_TANG_OFFSET) or (attribName == TS_AUTO_SIDE_OFFSET):
-      UpdateAutoDefault(Operator)
 
    if (attribName == SF1_TOUCH_PARAMS):
       readSf1Schedule(Operator)
@@ -422,44 +413,3 @@ def PostWmOnAttribChanged(Operator: CENPyOlpWM_AttribChangedOperator):
 
 #    # debug logging
 #    logging.LogDebug(FILE_NAME + DEBUG_INIT_ATTRIBS_END)
-
-# -------------------------------------------------------------------------------------------
-# sub method UpdateAutoDefault
-def UpdateAutoDefault(Operator: CENPyOlpWM_AttribChangedOperator):
-   # get logger
-   logging = Operator.GetLoggerOperator()
-   # debug logging
-   logging.LogDebug(FILE_NAME + DEBUG_POST_ON_ATTRIB_CHANGE_START)
-
-   # changedAttrib = Operator.GetChangedAttribute()  
-   # attribName = changedAttrib.GetName()
-
-   # YOUR CODE
-
-   # debug logging
-   logging.LogDebug(FILE_NAME + DEBUG_POST_ON_ATTRIB_CHANGE_END)
-
-   # retrieve the select recipe id
-   attribGetter = Operator.GetAttribGetter()
-   attribSetter = Operator.GetAttribSetter()
-
-   # Set default offsets for automatic TS mode
-   try:
-      # get sensing length; value from collision point to start point
-      TsTangOffset=attribGetter.GetDouble(TS_AUTO_TANG_OFFSET)
-      TsSideOffset=attribGetter.GetDouble(TS_AUTO_SIDE_OFFSET)
-      attribSetter.SetDouble("TouchSensStartToolDirTangDist",TsSideOffset)
-      attribSetter.SetDouble("TouchSensStartToolDirDist",TsTangOffset)
-      attribSetter.SetDouble("TouchSensStartWorkDirTangDist",TsSideOffset)
-      attribSetter.SetDouble("TouchSensStartWorkDirDist",TsTangOffset)
-      attribSetter.SetDouble("TouchSensStartTravelDirTangDist",TsSideOffset)
-      attribSetter.SetDouble("TouchSensStartTravelDirDist",TsTangOffset)
-
-      attribSetter.SetDouble("TouchSensEndToolDirTangDist",TsSideOffset)
-      attribSetter.SetDouble("TouchSensEndToolDirDist",TsTangOffset)
-      attribSetter.SetDouble("TouchSensEndWorkDirTangDist",TsSideOffset)
-      attribSetter.SetDouble("TouchSensEndWorkDirDist",TsTangOffset)
-      attribSetter.SetDouble("TouchSensEndTravelDirTangDist",TsSideOffset)
-      attribSetter.SetDouble("TouchSensEndTravelDirDist",TsTangOffset)
-   except:
-      logging.LogError("Could not set default TS offsets")

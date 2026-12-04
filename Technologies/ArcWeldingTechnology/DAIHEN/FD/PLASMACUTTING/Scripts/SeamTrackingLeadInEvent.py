@@ -30,10 +30,6 @@ LEADIN_DISTANCE_X="SeamTrackingDistancePD"
 LASER_BASE_OFFSET_Y="0"
 LASER_BASE_OFFSET_Y="0"
 
-AW_SEAMFIND_END_LOCATION = "SeamFindingEndLocation"
-AW_SEAMFIND_OPTIONAL_DIR = "SeamFindingOptionalDirection"
-AW_SEAMFIND_DISTANCE = "SeamFindingDistance"
-
 SEAM_TRACKING_ZJ_EVENT_UUID = '75f08226-eca4-4a46-aa5e-a33a40e7cfb8'
 AW_SKIP_PRC_POINT_EVENT_UUID = "30abbd0a-30ca-4ebe-8358-6089f9542492"
 
@@ -66,8 +62,6 @@ def PostProcessAttributes(CENPyOlpEvent_PEOperator):
 def PostCompute(Operator):
    # get logger
    logging = Operator.GetLoggerOperator()
-   # !!! get SeamFinding operator !!!
-   sfOperator = Operator.GetSeamFindingOperator()
    # get event operator
    eventOperator = Operator.GetEventOperator()
    # debug logging: post compute
@@ -75,14 +69,6 @@ def PostCompute(Operator):
 
    # get attribute getter
    attribGetter = Operator.GetAttribGetter()
-   
-   # get SeamFinding Attributes to place Approach on Startpoint
-   # atEndLocation = attribGetter.GetBool(AW_SEAMFIND_END_LOCATION)
-   # optionalDir = attribGetter.GetBool(AW_SEAMFIND_OPTIONAL_DIR)
-   # seamFindDistance = attribGetter.GetDouble(AW_SEAMFIND_DISTANCE)
-   
-   # get the Point Matrixes from SeamFindingOperator
-   # sfStartPointMatrix = sfOperator.GetSeamFindingPoint(atEndLocation, optionalDir, seamFindDistance)
    
    laserZjOn = attribGetter.GetBool(AW_LASER_ZJ_ON)
    
@@ -101,19 +87,6 @@ def PostCompute(Operator):
       # Remove position from simulation but keep cycle reference point in place
       # eventOperator.AddEvent(AW_SKIP_PRC_POINT_EVENT_UUID, tpElement, TPINSERTPOS_INSERTAFTER)
 
-   # # place the AR Point RotX:RotPathTool / RotY&Z:RotTool
-   # sfARMatrix = sfOperator.SeamFindingApproachRetractPoint(sfStartPointMatrix, LX1, LY1, LZ1)
-   
-   # if (sfStartPointMatrix):
-   #    # got the Event Point -> AR-Point
-   #    tpElementStart = Operator.MoveLin(sfARMatrix)
-   # else:
-   #    # Alternative Actions
-   #    startM = Operator.GetRefTpElement().GetInitialPathMatrix()
-   #    startM.Translate(0.0, 0.0, LZ1, True)
-   #    # to the StartPoint
-   #    tpElementStart = Operator.MoveLin(startM)
-      
    logging.LogDebug(FILE_NAME + DEBUG_POST_EVENT_COMPUTE_END)
    pass
 

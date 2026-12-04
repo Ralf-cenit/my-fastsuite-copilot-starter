@@ -1,5 +1,13 @@
 # DAIHEN Current Changes
 
+## 2026-12-03 (cleanup)
+
+- Plasma technology no longer loads the workmethods `TouchSensAutomatic`, `SeamSearching` and `SeamFinding`. Removed from `Technologies/.../PLASMACUTTING/Scripts/`: `SeamFindingWorkMethod.py`, `SeamFindingEvent.py`, `SeamFindingRefEvent.py`, `SeamFindingScanEvent.py`, `SeamFindingApproach.py`, `SeamFindingRetract.py`, `SeamSearchEvent.py`, the `TS_AUTO_*` attributes and `UpdateAutoDefault` in `TouchSensingWorkMethod.py`, and the related constants and branches in `ArcWeldingTechnology.py`, `RuleAfterRetract.py`, `SeamTrackingLeadInEvent.py`, `ArcOnEvent.py`.
+- Downloader: removed `WM_NAME_SEAM`, `WM_NAME_SEAM_FIND`, the `SeamFinding*` state, `OutputSeamFindingEvent`, the `SeamFindingScanEvent` handler, and the SF3 offset activation after ArcOn that depended on a seam finding operation.
+- Behavior change: the ZJ store number of the tracking ZJ cycle is now the operation attribute `LaserZjStoreNumber`; it was the seam finding counter (`LaserZjGAP - 1` without seam finding operations).
+- `Settings.xml`: removed the tabs `SeamSearchWorkMethod` and `SeamFindingWorkMethod` and the container `TouchAutoOffsets` (`TS_AUTO_*`).
+- Still open: the matching NLS keys in the language files (intentionally not changed yet).
+
 ## 2026-12-03
 
 - Created the OTC plasma cutting variant as a copy of the Arc Welding downloader/technology: `OLPTranslators/DAIHEN/Daihen_FD19_PlasmaCutting.py` and `Technologies/ArcWeldingTechnology/DAIHEN/FD/PLASMACUTTING/` (`Standard/` kept as the unmodified original).
