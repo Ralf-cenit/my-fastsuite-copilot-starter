@@ -452,6 +452,8 @@
    <sys:String x:Key="OTC_WELD_CHARACTER">Welding Char. #</sys:String>
    <sys:String x:Key="OTC_WELD_PRGNR_DEF">Welding On Prg. #</sys:String>
    <sys:String x:Key="OTC_WELD_OFF_PRGNR_DEF">Welding Off Prg. #</sys:String>
+   <sys:String x:Key="OTC_WELD_PRGNR">Welding On Prg. #</sys:String>
+   <sys:String x:Key="OTC_WELD_OFF_PRGNR">Welding Off Prg. #</sys:String>
    <sys:String x:Key="OTC_AS_PROCESSID">ProcessID</sys:String>
    <sys:String x:Key="OTC_AS_THICKNESS">Thickness</sys:String>
    <sys:String x:Key="OTC_AS_PLASMA_FLOW">Plasma flow (psi)</sys:String>

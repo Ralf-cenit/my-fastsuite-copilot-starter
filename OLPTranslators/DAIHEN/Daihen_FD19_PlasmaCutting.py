@@ -529,6 +529,9 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       """Initialize touch-offset output for each generated program."""
       super().ProgramStart(operator, program)
       self.initialTouchCancelAdded = False
+      # between header and first operation
+      self.AddLineToSourceHeader('')
+      self.AddLineToSourceHeader('SETPROCESSID %d' % program.GetInteger(self.OTC_POWER_SOURCE_NUMBER, True))
 
    def OperationStart(self, operator: DULPythonDownloadOperator, operation: DULPythonOperation):
       """Operation start
@@ -639,7 +642,7 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
          self.OutputOtcComment(operator, ' Arc Spot: %s' % (operation.GetName()))
       elif self.WorkmethodName == self.WM_NAME_STICH:
          self.sf3EventActivated = False
-         self.OutputOtcComment(operator, ' Arc Weld: %s' % (operation.GetName()))
+         self.OutputOtcComment(operator, ' Plasma Cut: %s' % (operation.GetName()))
 
       # touch sensing operation
       elif self.WorkmethodName == self.WM_NAME_TOUCH:

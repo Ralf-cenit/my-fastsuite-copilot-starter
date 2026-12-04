@@ -10,9 +10,13 @@ Status: implemented, not yet validated in E2 (static checks only).
 | Uploader (Arc Welding ArcOn attributes) | `OLPTranslators/DAIHEN/Daihen_FD19_ul.py` |
 | Technology | `Technologies/ArcWeldingTechnology/DAIHEN/FD/PLASMACUTTING/` (`Standard/` is the untouched original) |
 | Attribute table | `.../PLASMACUTTING/Scripts/PlasmaCuttingAttribs.py` |
+| Attribute list (documentation only) | `.../PLASMACUTTING/Scripts/PlasmaAttributes.csv`, generated from the table, read by no script |
+| Lead-in/lead-out events | `.../PLASMACUTTING/Scripts/*-approach.py`, `*-retract.py`, `PlasmaLeadInStrategies.py`, `PlasmaP2Accuracy.py`, `StraightPerpendicularSpeedUI.py`; registered in `StitchWeldingWorkMethod.py` by event name (`AddPyEvent`) |
 | Parameter evidence (outside the repo, read-only) | `C:\Store\FASTSuiteE2\Tech-Packages\Daihen_OTC_PlasmaCutting\Manual\` |
 
 Manual files used: `Sources/Original_jobs/ASCII_Plasma_Parameter_Map.md` (raw ASCII layout, jobs 7000-7040), `Code/map-data.json`, `Code/process.js`, `Documentation/reference/ST_ASCII_Reference.png`, `ET_ASCII_Reference.png`, exported jobs `Sources/**/NV8L-02-A.70xx`. The manual describes observed serialization only; it is not a validated machine specification.
+
+Workmethods in use: `StitchWeldingWorkMethod`, `ContourPointWorkMethod`, `TouchSensingWorkMethod` (`TouchSensByPoint`) and the `SeamTracking` calibration method. `TouchSensAutomatic`, `SeamSearching` and `SeamFinding` are not loaded.
 
 ## Data flow
 
@@ -26,6 +30,7 @@ Visibility: mapped `OTC_AS_*` attributes are visible only when `OTC_WELD_PRGNR` 
 ## Output order
 
 ```text
+SETPROCESSID n  (after the header, once per program; n = program attribute OTC_POWER_SOURCE_NUMBER)
 ASPLX ...      (always)
 ST ...         (only if OTC_ST_ST_ON)  directly after ASPLX
    ... motions ...
@@ -115,7 +120,8 @@ Positions are 1-based; the code uses list index = position - 1. Unlisted positio
 7. AEPLX: only [14] is mapped; [2]/[3] for `OTC_WELD_OFF_PRGNR` = 0 are assumed (0 / 1).
 8. ST [1]/[2] and ET [1]/[2] use the touch-sense sensor/mechanism numbers (default 1/1); the manual lists sensor first for ST, mechanism first for ET.
 9. ST [14] reference voltage 123 V is derived from one test (job 7023).
-10. ST [24]/[25] and [27]/[28]: lower limit as first field, upper limit as second field is an assumption; the manual only says "first/second field".
+10. ST [24]/[25] and [27]/[28]: lower limit as first field, upper limit as second field is confirmed by the note in `map-data.json` ("Lower/upper order is confirmed by the manual figures"); the exact bound semantics when disabled are still open.
 11. ST plane codes 5 and 6 (User YZ/ZX) are untested; the attribute offers only five literals.
 12. ET [5]-[7] (endpoint detection) are untested in the manual.
 13. ST/ET values are read per operation, not per event; the `_DEF` attributes have no event copy.
+14. `SETPROCESSID` is not mapped in the manual (always `1` in the samples); the value is the program-level `OTC_POWER_SOURCE_NUMBER`, read in `ProgramStart`.

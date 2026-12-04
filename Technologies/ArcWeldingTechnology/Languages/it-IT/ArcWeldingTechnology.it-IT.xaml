@@ -452,6 +452,8 @@
    <sys:String x:Key="OTC_WELD_CHARACTER">Caratteristica di saldatura n.</sys:String>
    <sys:String x:Key="OTC_WELD_PRGNR_DEF">Programma saldatura ON n.</sys:String>
    <sys:String x:Key="OTC_WELD_OFF_PRGNR_DEF">Programma saldatura OFF n.</sys:String>
+   <sys:String x:Key="OTC_WELD_PRGNR">Programma saldatura ON n.</sys:String>
+   <sys:String x:Key="OTC_WELD_OFF_PRGNR">Programma saldatura OFF n.</sys:String>
    <sys:String x:Key="OTC_AS_PROCESSID">ProcessID</sys:String>
    <sys:String x:Key="OTC_AS_THICKNESS">Spessore</sys:String>
    <sys:String x:Key="OTC_AS_PLASMA_FLOW">Flusso plasma (psi)</sys:String>

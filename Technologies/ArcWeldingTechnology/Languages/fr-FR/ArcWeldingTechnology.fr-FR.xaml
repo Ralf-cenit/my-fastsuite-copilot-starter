@@ -437,6 +437,8 @@
    <sys:String x:Key="OTC_WELD_CHARACTER">Char.soudage #</sys:String>
    <sys:String x:Key="OTC_WELD_PRGNR_DEF">Prg. soudage on #</sys:String>
    <sys:String x:Key="OTC_WELD_OFF_PRGNR_DEF">Prg. soudage off #</sys:String>
+   <sys:String x:Key="OTC_WELD_PRGNR">Prg. soudage on #</sys:String>
+   <sys:String x:Key="OTC_WELD_OFF_PRGNR">Prg. soudage off #</sys:String>
    <sys:String x:Key="OTC_AS_PROCESSID">ProcessID</sys:String>
    <sys:String x:Key="OTC_AS_THICKNESS">Épaisseur</sys:String>
    <sys:String x:Key="OTC_AS_PLASMA_FLOW">Débit plasma (psi)</sys:String>

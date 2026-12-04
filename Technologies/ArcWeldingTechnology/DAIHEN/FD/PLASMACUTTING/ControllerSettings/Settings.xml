@@ -140,7 +140,7 @@
               </Group>
               <Group Name="ArcWeldWPS" Order="3">
                 <Attributes>
-                  <Attribute Name="WPSAutomatic" Order="1" Visibility="true" Icon="ArcWeld_WPSAutomatic" />
+                  <Attribute Name="WPSAutomatic" Order="1" Visibility="false" Icon="ArcWeld_WPSAutomatic" />
                   <Attribute Name="WPSAutomaticNames" Order="2" Visibility="false" Icon="ArcWeld_WPS" />
                 </Attributes>
               </Group>
@@ -286,9 +286,9 @@
               <Group Name="TorchAngles" Order="1">
                 <Attributes>
                   <Attribute Name="UseProcessAngles" Order="1" Value="true" Visibility="false" Icon="Param_ProcessAngles" />
-                  <Attribute Name="LocalOffsetRx" Order="2" Value="45.0" Visibility="true" Icon="ArcweldAngleWork" />
+                  <Attribute Name="LocalOffsetRx" Order="2" Value="0.0" Visibility="true" Icon="ArcweldAngleWork" />
                   <Attribute Name="LocalOffsetRy" Order="3" Value="0.0" Visibility="true" Icon="ArcweldAngleTravel" />
-                  <Attribute Name="LocalOffsetRz" Order="4" Value="-90.0" Visibility="true" Icon="ArcweldAngleTool" />
+                  <Attribute Name="LocalOffsetRz" Order="4" Value="0.0" Visibility="true" Icon="ArcweldAngleTool" />
                 </Attributes>
               </Group>
             </Groups>
@@ -437,59 +437,6 @@
               </Group>
             </Groups>
           </Container>
-          <!-- This Containers are only for ActiveProgram Dashboard. This are used for old Programs.-->
-          <Container Name="ApproachRule" Order="14" Visibility="true" Icon="ToolpathApproach">
-            <Groups>
-              <Group Name="EventRule" Order="1">
-                <Rule Name="ApproachRule" Visibility="true" Icon="ToolpathApproach">
-                  <Events>
-                    <Event Name="ApproachArcWelding" />
-                  </Events>
-                </Rule>
-              </Group>
-              <Group Name="GeneralAttributes" Order="2">
-                <Attributes>
-                  <Attribute Name="ApproachMotionType" Order="1" Visibility="true" Icon="MotionType" Rule="ApproachRule" Event="ApproachArcWelding" />
-                  <Attribute Name="SpeedViaApproach" Order="2" Visibility="true" Icon="Velocity" Rule="ApproachRule" Event="ApproachArcWelding" />
-                  <Attribute Name="OPAMotionType" Order="3" Visibility="false" Icon="MotionType" Rule="ApproachRule" Event="ApproachArcWelding" />
-                  <Attribute Name="AppOffsetRefCoordSys" Order="4" Visibility="false" Icon="ReferenceAttribute" Rule="ApproachRule" Event="ApproachArcWelding" />
-                </Attributes>
-              </Group>
-              <Group Name="ApproachLength" Order="3">
-                <Attributes>
-                  <Attribute Name="ApproachLengthX" Order="1" Visibility="true" Icon="OffsetX" Rule="ApproachRule" Event="ApproachArcWelding" />
-                  <Attribute Name="ApproachLengthY" Order="2" Visibility="true" Icon="OffsetY" Rule="ApproachRule" Event="ApproachArcWelding" />
-                  <Attribute Name="ApproachLengthZ" Order="3" Visibility="true" Icon="OffsetZ" Rule="ApproachRule" Event="ApproachArcWelding" />
-                </Attributes>
-              </Group>
-            </Groups>
-          </Container>
-          <Container Name="RetractRule" Order="15" Visibility="true" Icon="ToolpathRetract">
-            <Groups>
-              <Group Name="EventRule" Order="1">
-                <Rule Name="RetractRule" Visibility="true" Icon="ToolpathRetract">
-                  <Events>
-                    <Event Name="RetractArcWelding" />
-                  </Events>
-                </Rule>
-              </Group>
-              <Group Name="GeneralAttributes" Order="2">
-                <Attributes>
-                  <Attribute Name="SpeedViaRetract" Order="1" Visibility="true" Icon="Velocity" Rule="RetractRule" Event="RetractArcWelding" />
-                  <Attribute Name="FlybyRetract" Order="2" Visibility="true" Icon="FlybyDistance" Rule="RetractRule" Event="RetractArcWelding" />
-                  <Attribute Name="OPRMotionType" Order="3" Visibility="false" Icon="MotionType" Rule="RetractRule" Event="RetractArcWelding" />
-                  <Attribute Name="RetOffsetReference" Order="4" Visibility="false" Icon="ReferenceAttribute" Rule="RetractRule" Event="RetractArcWelding" />
-                </Attributes>
-              </Group>
-              <Group Name="RetractLength" Order="3">
-                <Attributes>
-                  <Attribute Name="RetractLengthX" Order="1" Visibility="true" Icon="OffsetX" Rule="RetractRule" Event="RetractArcWelding" />
-                  <Attribute Name="RetractLengthY" Order="2" Visibility="true" Icon="OffsetY" Rule="RetractRule" Event="RetractArcWelding" />
-                  <Attribute Name="RetractLengthZ" Order="3" Visibility="true" Icon="OffsetZ" Rule="RetractRule" Event="RetractArcWelding" />
-                </Attributes>
-              </Group>
-            </Groups>
-          </Container>
         </Containers>
       </TechTab>
       <!-- ************************StitchWeldingWorkMethod************************ -->
@@ -531,11 +478,11 @@
               </Group>
             </Groups>
           </Container>
-          <Container Name="SeamTrackingDB" Order="3" Visibility="true" Icon="ArcWeldCalibration_SeamTracking">
+          <Container Name="SeamTrackingDB" Order="3" Visibility="false" Icon="ArcWeldCalibration_SeamTracking">
             <Groups>
               <Group Name="SeamTracking" Order="1">
                 <Attributes>
-                  <Attribute Name="SeamTrackingOnOff" Order="1" Visibility="true" Icon="ArcWeldCalibration_SeamTracking" />
+                  <Attribute Name="SeamTrackingOnOff" Order="1" Visibility="false" Icon="ArcWeldCalibration_SeamTracking" />
                   <Attribute Name="SeamTrackingDistance" Order="2" Value="0.030" Visibility="false" Icon="ArcWeldCalibration_TrackingOffset" />
                   <Attribute Name="SeamTrackingAdditionalToolAngle" Order="5" Value="90.0" Visibility="false" Icon="Comment" />
                   <Attribute Name="SeamTrackingOffEventActive" Order="8" Value="false" Visibility="false" Icon="" />
@@ -582,7 +529,12 @@
               <Group Name="EventRule" Order="1">
                 <Rule Name="ApproachRule" Visibility="true" Icon="ToolpathApproach">
                   <Events>
-                    <Event Name="ApproachArcWeldingStitch" />
+                    <!-- Active strategies and their parameter groups are configured here. No approach / No retract is the built-in empty selection. -->
+                    <Event Name="Single-point-approach" Visibility="true" />
+                    <Event Name="Straight-perpendicular-approach" Visibility="true" />
+                    <Event Name="Straight-tangential-approach" Visibility="true" />
+                    <Event Name="Tangent-arc-approach" Visibility="true" />
+                    <Event Name="Line-plus-arc-approach" Visibility="true" />
                   </Events>
                 </Rule>
               </Group>
@@ -601,6 +553,133 @@
                   <Attribute Name="ApproachLengthZ" Order="3" Value="0.05" Visibility="true" Icon="OffsetZ" Rule="ApproachRule" Event="ApproachArcWeldingStitch" />
                 </Attributes>
               </Group>
+              <Group Name="Single-point-approach_GeneralAttributes" Order="4">
+                <Attributes>
+                  <Attribute Name="SI_ApproachMotionType" Order="1" Visibility="true" Icon="MotionType" Rule="ApproachRule" Event="Single-point-approach" />
+                  <Attribute Name="SI_PtpSpeed" Order="2" Icon="Velocity" Rule="ApproachRule" Event="Single-point-approach" Value="80.0" />
+                  <Attribute Name="SI_SpeedViaApproach" Order="3" Icon="Velocity" Rule="ApproachRule" Event="Single-point-approach" Value="0.3" />
+                </Attributes>
+              </Group>
+              <Group Name="Single-point-approach_P1Offsets" Order="5">
+                <Attributes>
+                  <Attribute Name="SI_P1OffsetX" Order="1" Value="0.0" Visibility="true" Icon="OffsetX" Rule="ApproachRule" Event="Single-point-approach" />
+                  <Attribute Name="SI_P1OffsetY" Order="2" Value="0.0" Visibility="true" Icon="OffsetY" Rule="ApproachRule" Event="Single-point-approach" />
+                  <Attribute Name="SI_P1OffsetZ" Order="3" Value="0.05" Visibility="true" Icon="OffsetZ" Rule="ApproachRule" Event="Single-point-approach" />
+                </Attributes>
+              </Group>
+              <Group Name="Single-point-approach_StartMotion" Order="6">
+                <Attributes>
+                  <Attribute Name="SI_P2MotionType" Order="1" Value="LIN" Visibility="true" Icon="MotionType" Rule="ApproachRule" Event="Single-point-approach" />
+                  <Attribute Name="SI_P2Speed" Order="2" Value="0.05" Visibility="true" Icon="Velocity" Rule="ApproachRule" Event="Single-point-approach" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-perpendicular-approach_GeneralAttributes" Order="7">
+                <Attributes>
+                  <Attribute Name="SP_ApproachMotionType" Order="1" Visibility="true" Icon="MotionType" Rule="ApproachRule" Event="Straight-perpendicular-approach" />
+                  <Attribute Name="SP_PtpSpeed" Order="2" Icon="Velocity" Rule="ApproachRule" Event="Straight-perpendicular-approach" Value="80.0" />
+                  <Attribute Name="SP_SpeedViaApproach" Order="3" Icon="Velocity" Rule="ApproachRule" Event="Straight-perpendicular-approach" Value="0.3" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-perpendicular-approach_P1Offsets" Order="8">
+                <Attributes>
+                  <Attribute Name="SP_P1OffsetX" Order="1" Value="0.0" Visibility="true" Icon="OffsetX" Rule="ApproachRule" Event="Straight-perpendicular-approach" />
+                  <Attribute Name="SP_P1OffsetY" Order="2" Value="0.0" Visibility="true" Icon="OffsetY" Rule="ApproachRule" Event="Straight-perpendicular-approach" />
+                  <Attribute Name="SP_P1OffsetZ" Order="3" Value="0.05" Visibility="true" Icon="OffsetZ" Rule="ApproachRule" Event="Straight-perpendicular-approach" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-perpendicular-approach_P2Motion" Order="9">
+                <Attributes>
+                  <Attribute Name="SP_P2MotionType" Order="1" Value="LIN" Visibility="true" Icon="MotionType" Rule="ApproachRule" Event="Straight-perpendicular-approach" />
+                  <Attribute Name="SP_P2Speed" Order="2" Value="0.05" Visibility="true" Icon="Velocity" Rule="ApproachRule" Event="Straight-perpendicular-approach" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-perpendicular-approach_P2Offsets" Order="10">
+                <Attributes>
+                  <Attribute Name="SP_P2OffsetX" Order="1" Value="-0.01" Visibility="true" Icon="OffsetX" Rule="ApproachRule" Event="Straight-perpendicular-approach" />
+                  <Attribute Name="SP_P2OffsetY" Order="2" Value="0.0" Visibility="true" Icon="OffsetY" Rule="ApproachRule" Event="Straight-perpendicular-approach" />
+                  <Attribute Name="SP_P2OffsetZ" Order="3" Value="0.0" Visibility="true" Icon="OffsetZ" Rule="ApproachRule" Event="Straight-perpendicular-approach" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-tangential-approach_GeneralAttributes" Order="11">
+                <Attributes>
+                  <Attribute Name="SA_ApproachMotionType" Order="1" Icon="MotionType" Rule="ApproachRule" Event="Straight-tangential-approach" Visibility="true" />
+                  <Attribute Name="SA_PtpSpeed" Order="2" Icon="Velocity" Rule="ApproachRule" Event="Straight-tangential-approach" />
+                  <Attribute Name="SA_SpeedViaApproach" Order="3" Icon="Velocity" Rule="ApproachRule" Event="Straight-tangential-approach" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-tangential-approach_P1Offsets" Order="12">
+                <Attributes>
+                  <Attribute Name="SA_P1OffsetX" Order="1" Icon="OffsetX" Rule="ApproachRule" Event="Straight-tangential-approach" Visibility="true" Value="0.0" />
+                  <Attribute Name="SA_P1OffsetY" Order="2" Icon="OffsetY" Rule="ApproachRule" Event="Straight-tangential-approach" Visibility="true" Value="0.0" />
+                  <Attribute Name="SA_P1OffsetZ" Order="3" Icon="OffsetZ" Rule="ApproachRule" Event="Straight-tangential-approach" Visibility="true" Value="0.05" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-tangential-approach_P2Motion" Order="13">
+                <Attributes>
+                  <Attribute Name="SA_P2MotionType" Order="1" Icon="MotionType" Rule="ApproachRule" Event="Straight-tangential-approach" Visibility="true" Value="LIN" />
+                  <Attribute Name="SA_P2Speed" Order="2" Icon="Velocity" Rule="ApproachRule" Event="Straight-tangential-approach" Visibility="true" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-tangential-approach_P2Offsets" Order="14">
+                <Attributes>
+                  <Attribute Name="SA_P2OffsetX" Order="1" Icon="OffsetX" Rule="ApproachRule" Event="Straight-tangential-approach" Visibility="true" Value="0.0" />
+                  <Attribute Name="SA_P2OffsetY" Order="2" Icon="OffsetY" Rule="ApproachRule" Event="Straight-tangential-approach" Visibility="true" Value="-0.01" />
+                  <Attribute Name="SA_P2OffsetZ" Order="3" Icon="OffsetZ" Rule="ApproachRule" Event="Straight-tangential-approach" Visibility="true" Value="0.0" />
+                </Attributes>
+              </Group>
+              <Group Name="Tangent-arc-approach_GeneralAttributes" Order="15">
+                <Attributes>
+                  <Attribute Name="TA_ApproachMotionType" Order="1" Icon="MotionType" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" />
+                  <Attribute Name="TA_PtpSpeed" Order="2" Icon="Velocity" Rule="ApproachRule" Event="Tangent-arc-approach" />
+                  <Attribute Name="TA_SpeedViaApproach" Order="3" Icon="Velocity" Rule="ApproachRule" Event="Tangent-arc-approach" />
+                </Attributes>
+              </Group>
+              <Group Name="Tangent-arc-approach_P1Offsets" Order="16">
+                <Attributes>
+                  <Attribute Name="TA_P1OffsetX" Order="1" Icon="OffsetX" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" Value="0.0" />
+                  <Attribute Name="TA_P1OffsetY" Order="2" Icon="OffsetY" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" Value="0.0" />
+                  <Attribute Name="TA_P1OffsetZ" Order="3" Icon="OffsetZ" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" Value="0.05" />
+                </Attributes>
+              </Group>
+              <Group Name="Tangent-arc-approach_P2Motion" Order="17">
+                <Attributes>
+                  <Attribute Name="TA_P2MotionType" Order="1" Icon="MotionType" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" Value="LIN" />
+                  <Attribute Name="TA_P2Speed" Order="2" Icon="Velocity" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" />
+                </Attributes>
+              </Group>
+              <Group Name="Tangent-arc-approach_Geometry" Order="18">
+                <Attributes>
+                  <Attribute Name="TA_Radius" Order="1" Icon="OLP_Param_MotionTypeCircular" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" Value="0.01" />
+                  <Attribute Name="TA_Side" Order="2" Icon="MGDirection" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" Value="Right" />
+                </Attributes>
+              </Group>
+              <Group Name="Line-plus-arc-approach_GeneralAttributes" Order="19">
+                <Attributes>
+                  <Attribute Name="LA_ApproachMotionType" Order="1" Icon="MotionType" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" />
+                  <Attribute Name="LA_PtpSpeed" Order="2" Icon="Velocity" Rule="ApproachRule" Event="Line-plus-arc-approach" />
+                  <Attribute Name="LA_SpeedViaApproach" Order="3" Icon="Velocity" Rule="ApproachRule" Event="Line-plus-arc-approach" />
+                </Attributes>
+              </Group>
+              <Group Name="Line-plus-arc-approach_P1Offsets" Order="20">
+                <Attributes>
+                  <Attribute Name="LA_P1OffsetX" Order="1" Icon="OffsetX" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="0.0" />
+                  <Attribute Name="LA_P1OffsetY" Order="2" Icon="OffsetY" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="0.0" />
+                  <Attribute Name="LA_P1OffsetZ" Order="3" Icon="OffsetZ" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="0.05" />
+                </Attributes>
+              </Group>
+              <Group Name="Line-plus-arc-approach_P2Motion" Order="21">
+                <Attributes>
+                  <Attribute Name="LA_P2MotionType" Order="1" Icon="MotionType" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="LIN" />
+                  <Attribute Name="LA_P2Speed" Order="2" Icon="Velocity" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" />
+                </Attributes>
+              </Group>
+              <Group Name="Line-plus-arc-approach_Geometry" Order="22">
+                <Attributes>
+                  <Attribute Name="LA_Radius" Order="1" Icon="OLP_Param_MotionTypeCircular" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="0.01" />
+                  <Attribute Name="LA_StraightLength" Order="2" Icon="OffsetX" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="0.01" />
+                  <Attribute Name="LA_Side" Order="3" Icon="MGDirection" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="Right" />
+                </Attributes>
+              </Group>
             </Groups>
           </Container>
           <Container Name="RetractRule" Order="7" Visibility="true" Icon="ToolpathRetract">
@@ -608,24 +687,84 @@
               <Group Name="EventRule" Order="1">
                 <Rule Name="RetractRule" Visibility="true" Icon="ToolpathRetract">
                   <Events>
-                    <Event Name="RetractArcWeldingStitch" />
+                    <!-- Active strategies and their parameter groups are configured here. No approach / No retract is the built-in empty selection. -->
+                    <Event Name="Single-point-retract" Visibility="true" />
+                    <Event Name="Straight-tangential-retract" Visibility="true" />
+                    <Event Name="Tangent-arc-retract" Visibility="true" />
+                    <Event Name="Line-plus-arc-retract" Visibility="true" />
                   </Events>
                 </Rule>
               </Group>
-              <Group Name="GeneralAttributes" Order="2">
+              <Group Name="Single-point_P3Offsets" Order="2">
                 <Attributes>
-                  <Attribute Name="SpeedViaRetract" Order="1" Visibility="true" Icon="Velocity" Rule="RetractRule" Event="RetractArcWeldingStitch" />
-                  <Attribute Name="UseFlybyRetract" Order="2" Visibility="true" Icon="OLP_FlybyOn" Rule="RetractRule" Event="RetractArcWeldingStitch" />
-                  <Attribute Name="FlybyRetract" Order="3" Visibility="true" Icon="FlybyDistance" Rule="RetractRule" Event="RetractArcWeldingStitch" />
-                  <Attribute Name="OPRMotionType" Order="4" Visibility="false" Icon="MotionType" Rule="RetractRule" Event="RetractArcWeldingStitch" />
-                  <Attribute Name="RetOffsetReference" Order="5" Visibility="false" Icon="ReferenceAttribute" Rule="RetractRule" Event="RetractArcWeldingStitch" />
+                  <Attribute Name="SR_P3OffsetX" Order="1" Value="0.0" Visibility="true" Icon="OffsetX" Rule="RetractRule" Event="Single-point-retract" />
+                  <Attribute Name="SR_P3OffsetY" Order="2" Value="0.0" Visibility="true" Icon="OffsetY" Rule="RetractRule" Event="Single-point-retract" />
+                  <Attribute Name="SR_P3OffsetZ" Order="3" Value="0.05" Visibility="true" Icon="OffsetZ" Rule="RetractRule" Event="Single-point-retract" />
                 </Attributes>
               </Group>
-              <Group Name="RetractLength" Order="3">
+              <Group Name="Single-point_GeneralAttributes" Order="3">
                 <Attributes>
-                  <Attribute Name="RetractLengthX" Order="1" Value="0.0" Visibility="true" Icon="OffsetX" Rule="RetractRule" Event="RetractArcWeldingStitch" />
-                  <Attribute Name="RetractLengthY" Order="2" Value="0.0" Visibility="true" Icon="OffsetY" Rule="RetractRule" Event="RetractArcWeldingStitch" />
-                  <Attribute Name="RetractLengthZ" Order="3" Value="0.05" Visibility="true" Icon="OffsetZ" Rule="RetractRule" Event="RetractArcWeldingStitch" />
+                  <Attribute Name="SR_ClearanceSpeed" Order="1" Value="0.3" Visibility="true" Icon="Velocity" Rule="RetractRule" Event="Single-point-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-tangential-retract_P2Offsets" Order="4">
+                <Attributes>
+                  <Attribute Name="SO_P2OffsetX" Order="1" Value="0.0" Visibility="true" Icon="OffsetX" Rule="RetractRule" Event="Straight-tangential-retract" />
+                  <Attribute Name="SO_P2OffsetY" Order="2" Value="0.01" Visibility="true" Icon="OffsetY" Rule="RetractRule" Event="Straight-tangential-retract" />
+                  <Attribute Name="SO_P2OffsetZ" Order="3" Value="0.0" Visibility="true" Icon="OffsetZ" Rule="RetractRule" Event="Straight-tangential-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-tangential-retract_P3Offsets" Order="5">
+                <Attributes>
+                  <Attribute Name="SO_P3OffsetX" Order="1" Value="0.0" Visibility="true" Icon="OffsetX" Rule="RetractRule" Event="Straight-tangential-retract" />
+                  <Attribute Name="SO_P3OffsetY" Order="2" Value="0.0" Visibility="true" Icon="OffsetY" Rule="RetractRule" Event="Straight-tangential-retract" />
+                  <Attribute Name="SO_P3OffsetZ" Order="3" Value="0.05" Visibility="true" Icon="OffsetZ" Rule="RetractRule" Event="Straight-tangential-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Straight-tangential-retract_GeneralAttributes" Order="6">
+                <Attributes>
+                  <Attribute Name="SO_ClearanceSpeed" Order="1" Value="0.3" Visibility="true" Icon="Velocity" Rule="RetractRule" Event="Straight-tangential-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Tangent-arc-retract_Geometry" Order="7">
+                <Attributes>
+                  <Attribute Name="TR_Radius" Order="1" Value="0.01" Visibility="true" Icon="OLP_Param_MotionTypeCircular" Rule="RetractRule" Event="Tangent-arc-retract" />
+                  <Attribute Name="TR_Side" Order="2" Value="Left" Visibility="true" Icon="MGDirection" Rule="RetractRule" Event="Tangent-arc-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Tangent-arc-retract_P3Offsets" Order="8">
+                <Attributes>
+                  <Attribute Name="TR_P3OffsetX" Order="1" Value="0.0" Visibility="true" Icon="OffsetX" Rule="RetractRule" Event="Tangent-arc-retract" />
+                  <Attribute Name="TR_P3OffsetY" Order="2" Value="0.0" Visibility="true" Icon="OffsetY" Rule="RetractRule" Event="Tangent-arc-retract" />
+                  <Attribute Name="TR_P3OffsetZ" Order="3" Value="0.05" Visibility="true" Icon="OffsetZ" Rule="RetractRule" Event="Tangent-arc-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Tangent-arc-retract_GeneralAttributes" Order="9">
+                <Attributes>
+                  <Attribute Name="TR_ClearanceSpeed" Order="1" Value="0.3" Visibility="true" Icon="Velocity" Rule="RetractRule" Event="Tangent-arc-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Line-plus-arc-retract_LinearOffset" Order="10">
+                <Attributes>
+                  <Attribute Name="LR_LineOffsetY" Order="1" Value="0.01" Visibility="true" Icon="OffsetY" Rule="RetractRule" Event="Line-plus-arc-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Line-plus-arc-retract_Geometry" Order="11">
+                <Attributes>
+                  <Attribute Name="LR_Radius" Order="1" Value="0.01" Visibility="true" Icon="OLP_Param_MotionTypeCircular" Rule="RetractRule" Event="Line-plus-arc-retract" />
+                  <Attribute Name="LR_Side" Order="2" Value="Left" Visibility="true" Icon="MGDirection" Rule="RetractRule" Event="Line-plus-arc-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Line-plus-arc-retract_P3Offsets" Order="12">
+                <Attributes>
+                  <Attribute Name="LR_P3OffsetX" Order="1" Value="0.0" Visibility="true" Icon="OffsetX" Rule="RetractRule" Event="Line-plus-arc-retract" />
+                  <Attribute Name="LR_P3OffsetY" Order="2" Value="0.0" Visibility="true" Icon="OffsetY" Rule="RetractRule" Event="Line-plus-arc-retract" />
+                  <Attribute Name="LR_P3OffsetZ" Order="3" Value="0.05" Visibility="true" Icon="OffsetZ" Rule="RetractRule" Event="Line-plus-arc-retract" />
+                </Attributes>
+              </Group>
+              <Group Name="Line-plus-arc-retract_GeneralAttributes" Order="13">
+                <Attributes>
+                  <Attribute Name="LR_ClearanceSpeed" Order="1" Value="0.3" Visibility="true" Icon="Velocity" Rule="RetractRule" Event="Line-plus-arc-retract" />
                 </Attributes>
               </Group>
             </Groups>

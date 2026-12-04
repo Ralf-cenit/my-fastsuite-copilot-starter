@@ -1,0 +1,90 @@
+"""P1 contour end -> P2 (Arc Off) -> P3 clearance. Distances in metres."""
+from centypes import *
+from PlasmaP2Accuracy import AddP2Accuracy
+import math
+ARC_OFF_UUID = "68454C98-EA2F-47A7-BF62-EAB53818C6E9"
+POINT_DEFAULTS = (
+ ("SR_P3OffsetX",0.,"Offset P3 tangential"),
+ ("SR_P3OffsetY",0.,"Offset P3 bitangential"),
+ ("SR_P3OffsetZ",.050,"Offset P3 normal"),
+)
+def PostInitAttributes(Operator):
+    c=Operator.GetAttribCreator();props=USER_ATTRIBUTE | PROCESS_ATTRIBUTE
+    for name,value,caption in POINT_DEFAULTS:
+        a=c.AddDouble(name,value,-1.,1.,.001,props,ATTRIB_LENGTH,caption)
+        a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+    a=c.AddDouble("SR_ClearanceSpeed",.3,.001,1.,.001,props,ATTRIB_SPEED,"SpeedViaApproach")
+    a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+def PostCompute(Operator):
+    g=Operator.GetAttribGetter()
+    p3=[g.GetDouble("SR_P3Offset"+axis) for axis in "XYZ"]
+    clearance_speed=g.GetDouble("SR_ClearanceSpeed")
+    if not all(math.isfinite(v) for v in p3+[clearance_speed]) or clearance_speed<=0:
+        raise ValueError("Invalid Straight overrun offsets or speeds")
+    # Existing End target receives the stop, Arc Off and outgoing speed.
+    events=Operator.GetEventOperator()
+    tpe=Operator.GetRefTpElement()
+    Operator.SetTechnologyRequestId(tpe,TPETECHREQUESTID_RETRACTSTART)
+    AddP2Accuracy(events,tpe,after_distance=0.005)
+    # Apply P3 clearance speed after the Arc Off target, not on arrival at P2.
+    speed=events.AddSpeed(tpe,TPINSERTPOS_INSERTAFTER)
+    speed.SetPathType(EVENTPATHTYPE_CONTOUR);speed.SetUnit(ATTRIB_SPEED);speed.SetSpeed(clearance_speed)
+    del speed
+    events.AddEvent(ARC_OFF_UUID,tpe,TPINSERTPOS_INSERTAFTER)
+    del tpe
+    # Reacquire the reference after native P2/event creation.
+    clearance=Operator.GetRefTpElement().GetInitialPathMatrix()
+    if not clearance.IsValid():raise ValueError("Invalid P3 clearance reference frame")
+    clearance.Translate(p3[0],p3[1],p3[2],True)
+    tpe=Operator.MoveLin(clearance)
+    Operator.SetTechnologyRequestId(tpe,TPETECHREQUESTID_RETRACTEND)
+def PostProcessAttributes(Operator):pass
+def PostOnAttribChanged(Operator):pass
+
+def GetEventName():
+   return "Single-point-retract"
+   
+def GetEventUuId():
+   return "44c699e7-212c-5c7c-9dbb-2f79341d679c"
+   
+def GetIconName():
+   return "ToolpathRetract"
+   
+def GetExplodeCycle():
+   return 0
+
+def GetCycleExplodeBehavior():
+   return CYCLE_EXPLODEIMMEDIATELY   
+   
+def GetMultipleCreationIsPossible():
+   return 1
+   
+def GetEventType():
+   return OLPEVENT_RETRACT
+
+def GetCycleTranslationFlag():
+   return CYCLETRANSLATION_TRANSYES
+
+def GetCycleTranslationManualFlag():
+   return CYCLETRANSLATION_TRANSYES
+
+def GetCycleTranslationAutoFlag():
+   return CYCLETRANSLATION_TRANSYES
+
+def GetCycleRotationFlag():
+   return CYCLEROTATION_ROTPATHTOOL
+
+def GetCycleRotationAutoFlag():
+   return CYCLEROTATION_ROTPATHTOOL
+
+def GetCycleRotationManualFlag():
+   return CYCLEROTATION_ROTPATHTOOL
+   
+def IsMachiningCycle():
+   return False
+
+def GetGroupName():
+   return "TpdbIgnore"
+   
+def IsEnabled():
+   return False

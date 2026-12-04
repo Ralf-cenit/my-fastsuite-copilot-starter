@@ -70,6 +70,15 @@ def PostWmInitAttributes(Operator):
    pass 
 
 def PostWmInitEvents(Operator):
+   Operator.RegisterPyTechnologyEvent("Single-point-approach.py")
+   Operator.RegisterPyTechnologyEvent("Line-plus-arc-approach-retract.py")
+   Operator.RegisterPyTechnologyEvent("Single-point-retract.py")
+   Operator.RegisterPyTechnologyEvent("Straight-tangential-retract.py")
+   Operator.RegisterPyTechnologyEvent("Tangent-arc-retract.py")
+   Operator.RegisterPyTechnologyEvent("Straight-perpendicular-approach.py")
+   Operator.RegisterPyTechnologyEvent("Straight-tangential-approach.py")
+   Operator.RegisterPyTechnologyEvent("Tangent-arc-approach.py")
+   Operator.RegisterPyTechnologyEvent("Line-plus-arc-approach.py")
    # get logger
    logging = Operator.GetLoggerOperator()
    # debug logging
@@ -80,17 +89,33 @@ def PostWmInitEvents(Operator):
    Operator.RegisterPyTechnologyEvent('SeamTrackingLeadInEvent.py')
    Operator.RegisterPyTechnologyEvent('SeamTrackingZJEvent.py')
    Operator.RegisterPyTechnologyEvent('SeamTrackerOffEvent.py')
-   logging.LogDebug(FILE_NAME + '............................................................RegisterPyTechnologyEvent  :  SkipPrcPtEvent ')
    
    # debug logging
    logging.LogDebug(FILE_NAME + DEBUG_INIT_EVENTS_END)
 
 def PostWmInitRules(Operator):
-     Operator.AddPyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')
-     Operator.SetActivePyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')
+   # Approaches
+   Operator.RemoveEventFromRule("ApproachRule", "ApproachArcWeldingStitch")
+   Operator.AddPyEvent("ApproachRule", "Single-point-approach")
+   Operator.AddPyEvent("ApproachRule", "Straight-perpendicular-approach")
+   Operator.AddPyEvent("ApproachRule", "Straight-tangential-approach")
+   Operator.AddPyEvent("ApproachRule", "Tangent-arc-approach")
+   Operator.AddPyEvent("ApproachRule", "Line-plus-arc-approach")
+   Operator.SetActivePyEvent("ApproachRule", "Straight-perpendicular-approach")
+   # Retracts
+   Operator.RemoveEventFromRule("RetractRule", "RetractArcWeldingStitch")
+   Operator.AddPyEvent("RetractRule", "Single-point-retract")
+   Operator.AddPyEvent("RetractRule", "Straight-tangential-retract")
+   Operator.AddPyEvent("RetractRule", "Tangent-arc-retract")
+   Operator.AddPyEvent("RetractRule", "Line-plus-arc-approach-retract")
+   Operator.SetActivePyEvent("RetractRule", "Single-point-retract")
+   Operator.AddPyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')
+   Operator.SetActivePyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')
    # pass
 
 def PostWmOnAttribChanged(Operator):
+   from StraightPerpendicularSpeedUI import UpdateSpeedVisibility
+   UpdateSpeedVisibility(Operator)
    # get logger
    #logging = Operator.GetLoggerOperator()
    # debug logging: create attributes
@@ -101,7 +126,10 @@ def PostWmOnAttribChanged(Operator):
    pass
    
 def PostWmSyncPgAttributes(Operator):
-   pass
+   from StraightPerpendicularSpeedUI import UpdateSpeedVisibilityFromGetter
+   for event_name in ('Single-point-approach', 'Straight-perpendicular-approach', 'Straight-tangential-approach', 'Tangent-arc-approach', 'Line-plus-arc-approach'):
+      UpdateSpeedVisibilityFromGetter(Operator.GetEventAttribGetter(event_name))
+
    
 def PostProcessOperationAttributes(Operator):
    pass

@@ -1,5 +1,15 @@
 # DAIHEN Current Changes
 
+## 2026-12-04
+
+- Downloader: `SETPROCESSID <n>` is written after the header (`ProgramStart`, via the source header); `n` is the program attribute `OTC_POWER_SOURCE_NUMBER`.
+- Technology: new plasma lead-in/lead-out events (`Single-point`, `Straight-perpendicular`, `Straight-tangential`, `Tangent-arc`, `Line-plus-arc`) with shared modules `PlasmaLeadInStrategies.py`, `PlasmaP2Accuracy.py`, `StraightPerpendicularSpeedUI.py`. `Single-point.py` was renamed to `Single-point-retract.py` (event name `Single-point-retract`).
+- `StitchWeldingWorkMethod.PostWmInitRules` registers the events with `AddPyEvent(rule, eventName)` instead of `AddPyEventByUUID`.
+- Removed the `PlasmaTrackingEvents` import and `AddTracking(...)` calls from all lead-in/lead-out scripts (the module does not exist). `StitchWeldingWorkMethod.py` still registers `ST.py` and `ET.py`, which do not exist either.
+- `PlasmaCuttingAttribs.py`: no attribute is read-only any more; the optional 8th table item (`True` = read-only) is still supported by `CreatePlasmaAttributes`.
+- New `Scripts/PlasmaAttributes.csv`: list of all `OTC_AS_*`, `OTC_ST_*`, `OTC_ET_*` attributes (name, type, default, vmin, vmax, step, literals). Documentation only.
+- Language files: added `OTC_WELD_PRGNR` and `OTC_WELD_OFF_PRGNR` (copies of the `_DEF` texts). The NLS keys of the removed workmethods are still there.
+
 ## 2026-12-03 (cleanup)
 
 - Plasma technology no longer loads the workmethods `TouchSensAutomatic`, `SeamSearching` and `SeamFinding`. Removed from `Technologies/.../PLASMACUTTING/Scripts/`: `SeamFindingWorkMethod.py`, `SeamFindingEvent.py`, `SeamFindingRefEvent.py`, `SeamFindingScanEvent.py`, `SeamFindingApproach.py`, `SeamFindingRetract.py`, `SeamSearchEvent.py`, the `TS_AUTO_*` attributes and `UpdateAutoDefault` in `TouchSensingWorkMethod.py`, and the related constants and branches in `ArcWeldingTechnology.py`, `RuleAfterRetract.py`, `SeamTrackingLeadInEvent.py`, `ArcOnEvent.py`.

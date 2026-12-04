@@ -451,6 +451,8 @@
    <sys:String x:Key="OTC_WELD_CHARACTER">Schweiss Charakter #</sys:String>
    <sys:String x:Key="OTC_WELD_PRGNR_DEF">Schweiss An Prg. #</sys:String>
    <sys:String x:Key="OTC_WELD_OFF_PRGNR_DEF">Schweiss Aus Prg. #</sys:String>
+   <sys:String x:Key="OTC_WELD_PRGNR">Schweiss An Prg. #</sys:String>
+   <sys:String x:Key="OTC_WELD_OFF_PRGNR">Schweiss Aus Prg. #</sys:String>
    <sys:String x:Key="OTC_AS_PROCESSID">ProcessID</sys:String>
    <sys:String x:Key="OTC_AS_THICKNESS">Materialstärke</sys:String>
    <sys:String x:Key="OTC_AS_PLASMA_FLOW">Plasmagas-Durchfluss (psi)</sys:String>
