@@ -98,7 +98,7 @@ For focused work, name the appropriate role in your request: **E2Downloader**, *
 │   ├── DAIHEN/                        # DAIHEN FD19 downloaders (Arc Welding, PlasmaCutting) and uploader
 │   └── .instructions.md              # Auto-applied coding rules
 ├── Technologies/                      # YOUR technology plugins
-│   ├── ArcWeldingTechnology/DAIHEN/   # FD/PLASMACUTTING (project variant), Standard (original)
+│   ├── ArcWeldingTechnology/DAIHEN/   # FD/FD19PLASMACUTTING (project variant), Standard (original)
 │   └── .instructions.md              # Auto-applied coding rules
 └── community/                         # Git submodule — reference code (read-only)
     ├── OLPTranslators/

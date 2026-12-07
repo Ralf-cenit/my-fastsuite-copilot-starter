@@ -11,7 +11,7 @@ Read [`docs/technology/attributes-ui-localization.md`](../../../docs/technology/
 | UI and process/output access needed? | Start from `USER_ATTRIBUTE | PROCESS_ATTRIBUTE`, then add only the owning-level flag required by the reference template |
 | Need runtime visibility changes? | Use the matching `*OnAttribChanged` callback and `GetAttributeByName(...).SetVisibility(...)` |
 | Label missing? | Check `Add*` NLS key = XAML `x:Key`, resource filename/path, locale, then restart E2 |
-| Many related parameters (20+) for one controller command? | Table-driven module: one tuple table plus generic create/visibility/copy/JSON helpers shared by `PostTechInitAttributes` (`_DEF` suffix) and the event script; see `Technologies/ArcWeldingTechnology/DAIHEN/FD/PLASMACUTTING/Scripts/PlasmaCuttingAttribs.py` |
+| Many related parameters (20+) for one controller command? | Table-driven module: one tuple table plus generic create/visibility/copy/JSON helpers shared by `PostTechInitAttributes` (`_DEF` suffix) and the event script; see `Technologies/ArcWeldingTechnology/DAIHEN/FD/FD19PLASMACUTTING/Scripts/PlasmaCuttingAttribs.py` |
 
 Required checks:
 

@@ -16,7 +16,7 @@ Read the spec before changing output behavior. Update the spec and `current.md` 
 
 ## Required invariants
 
-- `Daihen_FD19_Arc_Welding.py` and `Technologies/ArcWeldingTechnology/DAIHEN/Standard/` are the reference copies; plasma changes go only into `Daihen_FD19_PlasmaCutting.py` and `.../FD/PLASMACUTTING/`.
+- `Daihen_FD19_Arc_Welding.py` and `Technologies/ArcWeldingTechnology/DAIHEN/Standard/` are the reference copies; plasma changes go only into `Daihen_FD19_PlasmaCutting.py` and `.../FD/FD19PLASMACUTTING/`.
 - Parameters travel technology to downloader as: `_DEF` technology attributes, event attributes, JSON in `OTC_ARCON_JSON`, `ArcOnInfo` via `setattr`. Tracking (ST/ET) values are the exception: they are read from the operation's `_DEF` attributes in `OperationStart`.
 - Build NC argument lists by index (`["0"] * N`), not as long literal strings.
 - Lines that belong between header and first operation (e.g. `SETPROCESSID`) go through `AddLineToSourceHeader()` in `ProgramStart`; the base `ProgramStart` runs first.

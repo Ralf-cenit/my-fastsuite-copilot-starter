@@ -479,7 +479,8 @@
    <sys:String x:Key="ASCuttingEnd">AS Cutting End</sys:String>
    <sys:String x:Key="STStartTracking">ST Start Tracking</sys:String>
    <sys:String x:Key="ETEndTracking">ET End Tracking</sys:String>
-   <sys:String x:Key="OTC_ST_ST_ON">ST on</sys:String>
+   <sys:String x:Key="OTC_ST_ST_ON">ST</sys:String>
+   <sys:String x:Key="OTC_ET_ET_OFF">ET</sys:String>
    <sys:String x:Key="OTC_ST_CONDITION_FILE_NO">Condition file No.</sys:String>
    <sys:String x:Key="OTC_ST_SAMPLE_DATA_NO">Sample data No.</sys:String>
    <sys:String x:Key="OTC_ST_TRACKING_SENSITIVITY_HORIZONTAL">Tracking sensitivity (Horizontal)</sys:String>

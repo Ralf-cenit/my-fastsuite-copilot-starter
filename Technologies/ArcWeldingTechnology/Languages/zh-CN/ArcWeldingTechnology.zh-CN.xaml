@@ -478,7 +478,8 @@
    <sys:String x:Key="ASCuttingEnd">AS Cutting End</sys:String>
    <sys:String x:Key="STStartTracking">ST Start Tracking</sys:String>
    <sys:String x:Key="ETEndTracking">ET End Tracking</sys:String>
-   <sys:String x:Key="OTC_ST_ST_ON">ST开启</sys:String>
+   <sys:String x:Key="OTC_ST_ST_ON">ST</sys:String>
+   <sys:String x:Key="OTC_ET_ET_OFF">ET</sys:String>
    <sys:String x:Key="OTC_ST_CONDITION_FILE_NO">条件文件号</sys:String>
    <sys:String x:Key="OTC_ST_SAMPLE_DATA_NO">采样数据号</sys:String>
    <sys:String x:Key="OTC_ST_TRACKING_SENSITIVITY_HORIZONTAL">跟踪灵敏度（水平）</sys:String>

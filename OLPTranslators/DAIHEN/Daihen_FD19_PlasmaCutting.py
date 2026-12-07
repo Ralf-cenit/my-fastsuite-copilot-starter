@@ -113,6 +113,41 @@ class SF4CycleParams():
    sf4DevStoreNr: int = 1       # P08
    sf4Comment: str = "Offset"   # PComment
 
+class OperationTrackingValues():
+   """ST/ET attribute values of an operation (technology _DEF attributes)."""
+   def __init__(self, operation, suffix):
+      self.operation = operation
+      self.suffix = suffix
+
+   def whole(self, name):
+      return str(self.operation.GetInteger(name + self.suffix, True))
+
+   def decimal(self, name):
+      return self.operation.GetDouble(name + self.suffix, True)
+
+   def index(self, name):
+      return self.operation.GetLiteralAttribute(name + self.suffix, True).GetIndex()
+
+   def flag(self, name):
+      return self.operation.GetBool(name + self.suffix, True)
+
+class EventTrackingValues():
+   """ST/ET attribute values of an STEvent/ETEvent."""
+   def __init__(self, event):
+      self.event = event
+
+   def whole(self, name):
+      return str(self.event.GetIntegerAttribute(name, True).GetValue())
+
+   def decimal(self, name):
+      return self.event.GetDoubleAttribute(name, True).GetValue()
+
+   def index(self, name):
+      return self.event.GetLiteralAttribute(name, True).GetIndex()
+
+   def flag(self, name):
+      return self.event.GetBoolAttribute(name, True).GetValue()
+
 # import base class and define class name of the current download
 BASE_DL_NAME = "Daihen_FD19"
 from Daihen_FD19 import Daihen_FD19
@@ -267,6 +302,9 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
    PLASMA_CUT_TYPES = {"Cutting": 0, "Underwater": 1, "Marking": 2}
    # ST/ET tracking cycle: operation attributes are the technology _DEF attributes
    OTC_ST_ST_ON = "OTC_ST_ST_ON"
+   OTC_ET_ET_OFF = "OTC_ET_ET_OFF"
+   # hidden flag of ST/ET events inserted by the approach/retract events
+   OTC_TRACKING_EVENT_AUTO = "OTC_EVENT_AUTO"
    TRACKING_DEF_SUFFIX = "_DEF"
    ST_ARG_COUNT = 43
    ET_ARG_COUNT = 10
@@ -804,6 +842,12 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       elif event.GetName() == 'SF8Event':
          self.OutputManualSF8Event(operator, currentMotion, event)
          return
+      elif event.GetName() == 'STEvent':
+         self.OutputManualSTEvent(operator, currentMotion, event)
+         return
+      elif event.GetName() == 'ETEvent':
+         self.OutputManualETEvent(operator, currentMotion, event)
+         return
       elif event.GetName() == 'OperationNameEvent':
          self.OutputOperationNameEvent(operator, currentMotion, event)
          return
@@ -1057,27 +1101,23 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       return self.otcArcOff + " " + ",".join(args)
 
    def ReadTrackingParameters(self, operation: DULPythonOperation):
-      """Builds the ST/ET argument lists of the operation; both stay empty when OTC_ST_ST_ON is false."""
+      """Builds the ST and ET argument lists of the operation from the _DEF attributes; each list stays empty while its switch (OTC_ST_ST_ON / OTC_ET_ET_OFF) is false."""
       self.stArgs = []
       self.etArgs = []
-      if not operation.GetBool(self.OTC_ST_ST_ON, True):
-         return
+      values = OperationTrackingValues(operation, self.TRACKING_DEF_SUFFIX)
+      if operation.GetBool(self.OTC_ST_ST_ON, True):
+         self.stArgs = self.BuildSTArgs(values)
+      if operation.GetBool(self.OTC_ET_ET_OFF, True):
+         self.etArgs = self.BuildETArgs(values)
 
-      def whole(name):
-         return str(operation.GetInteger(name + self.TRACKING_DEF_SUFFIX, True))
-
+   def BuildSTArgs(self, values):
+      """ST arguments (43); values reads the attributes from an operation (_DEF) or from an STEvent."""
       def number(name, factor=1.0):
-         return self.formatPlasma(operation.GetDouble(name + self.TRACKING_DEF_SUFFIX, True) * factor)
-
-      def index(name):
-         return operation.GetLiteralAttribute(name + self.TRACKING_DEF_SUFFIX, True).GetIndex()
-
-      def flag(name):
-         return operation.GetBool(name + self.TRACKING_DEF_SUFFIX, True)
+         return self.formatPlasma(values.decimal(name) * factor)
 
       def voltageRange(modeName, firstName, secondName):
          # mode 0 = Disabled, 1 = Value (volts x 10), 2 = Ratio (percent)
-         mode = index(modeName)
+         mode = values.index(modeName)
          if mode == 0:
             return ["0", "0", "0"]
          factor = 10.0 if mode == 1 else 1.0
@@ -1087,55 +1127,76 @@ class Daihen_FD19_PlasmaCutting(Daihen_FD19):
       st = ["0"] * self.ST_ARG_COUNT
       st[0] = str(self.sf1P00SensorNumber)                                                  # [1] Sensor
       st[1] = str(self.sf1P01MechanismNumber)                                               # [2] Mechanism number
-      st[2] = whole("OTC_ST_CONDITION_FILE_NO")                                             # [3] Cond. file No.
-      st[3] = whole("OTC_ST_SAMPLE_DATA_NO")                                                # [4] Sample data No.
-      st[4] = whole("OTC_ST_TRACKING_SENSITIVITY_HORIZONTAL")                               # [5] Tracking sensitivity Hori.
+      st[2] = values.whole("OTC_ST_CONDITION_FILE_NO")                                      # [3] Cond. file No.
+      st[3] = values.whole("OTC_ST_SAMPLE_DATA_NO")                                         # [4] Sample data No.
+      st[4] = values.whole("OTC_ST_TRACKING_SENSITIVITY_HORIZONTAL")                        # [5] Tracking sensitivity Hori.
       st[5] = number("OTC_ST_TRACKING_SENSITIVITY_VERT", 100)                               # [6] Tracking sensitivity Vert. x 100
       st[6] = number("OTC_ST_OFFSET_HORIZONTAL", 1000)                                      # [7] Offset horizontal
       st[7] = number("OTC_ST_OFFSET", 1000)                                                 # [8] Offset vertical
-      st[8] = str(index("OTC_ST_TRACKING_COORDINATES"))                                     # [9] Work = 0, Torch = 1
+      st[8] = str(values.index("OTC_ST_TRACKING_COORDINATES"))                              # [9] Work = 0, Torch = 1
       st[9] = number("OTC_ST_TRACK_DEVIATION_RANGE", 1000)                                  # [10] Tracking deviation range
-      st[10] = whole("OTC_ST_CENTER_INVALID_SECTION")                                       # [11] Center invalid section
-      st[11] = str(index("OTC_ST_TRACKING_KIND"))                                           # [12] Tracking kind
-      st[12] = whole("OTC_ST_WIRE_FEED_STABLE_SURVEILLANCE_VALUE")                         # [13] Wire feed stable surveillance
-      st[13] = self.formatPlasma(operation.GetDouble("OTC_ST_ARC_STANDARD_VOLTAGE" + self.TRACKING_DEF_SUFFIX, True) - self.ST_REFERENCE_VOLTAGE)  # [14] Arc standard voltage
-      st[14] = whole("OTC_ST_BASE_VOLTAGE")                                                 # [15] Base voltage
+      st[10] = values.whole("OTC_ST_CENTER_INVALID_SECTION")                                # [11] Center invalid section
+      st[11] = str(values.index("OTC_ST_TRACKING_KIND"))                                    # [12] Tracking kind
+      st[12] = values.whole("OTC_ST_WIRE_FEED_STABLE_SURVEILLANCE_VALUE")                   # [13] Wire feed stable surveillance
+      st[13] = self.formatPlasma(values.decimal("OTC_ST_ARC_STANDARD_VOLTAGE") - self.ST_REFERENCE_VOLTAGE)  # [14] Arc standard voltage
+      st[14] = values.whole("OTC_ST_BASE_VOLTAGE")                                          # [15] Base voltage
       st[15] = number("OTC_ST_TRACKING_INTEGRATION_TIME_HORIZONTAL")                        # [16] Tracking integ. time Hori.
       st[16] = number("OTC_ST_TRACKING_INTEG_TIME")                                         # [17] Tracking integ. time Vert.
       st[17] = number("OTC_ST_EFFECT_VOLTAGE_LOW")                                          # [18] Effect voltage low
       st[18] = number("OTC_ST_EFFECT_VOLTAGE_HEIGHT")                                       # [19] Effect voltage height
-      st[19] = whole("OTC_ST_CURRENT_RESPONSE")                                             # [20] Current response
-      st[20] = "0" if flag("OTC_ST_TRACKING_ON_OFF") else "1"                               # [21] Tracking ON = 0, OFF = 1
-      st[21] = whole("OTC_ST_ST_COMMAND_VERSION")                                           # [22] ST command version
+      st[19] = values.whole("OTC_ST_CURRENT_RESPONSE")                                      # [20] Current response
+      st[20] = "0" if values.flag("OTC_ST_TRACKING_ON_OFF") else "1"                        # [21] Tracking ON = 0, OFF = 1
+      st[21] = values.whole("OTC_ST_ST_COMMAND_VERSION")                                    # [22] ST command version
       st[22:25] = voltageRange("OTC_ST_EFFECTIVE_VOLTAGE_RANGE_TRK_SECT_MODE", "OTC_ST_TRK_SECT_LOWER_LIMIT", "OTC_ST_TRK_SECT_UPPER_LIMIT")   # [23]-[25]
       st[25:28] = voltageRange("OTC_ST_EFFECTIVE_VOLTAGE_RANGE_ADJ_SECT_MODE", "OTC_ST_ADJ_SECT_LOWER_LIMIT", "OTC_ST_ADJ_SECT_UPPER_LIMIT")   # [26]-[28]
-      st[31] = str(index("OTC_ST_TRACKING_DIRECTION_PLANE"))                               # [32] Tracking direction plane
-      st[32] = whole("OTC_ST_USER_COORDINATE_NUMBER")                                       # [33] User coordinate number
+      st[31] = str(values.index("OTC_ST_TRACKING_DIRECTION_PLANE"))                         # [32] Tracking direction plane
+      st[32] = values.whole("OTC_ST_USER_COORDINATE_NUMBER")                                # [33] User coordinate number
+      return st
+
+   def BuildETArgs(self, values):
+      """ET arguments (10); values reads the attributes from an operation (_DEF) or from an ETEvent."""
+      def number(name, factor=1.0):
+         return self.formatPlasma(values.decimal(name) * factor)
 
       et = ["0"] * self.ET_ARG_COUNT
       et[0] = str(self.sf1P01MechanismNumber)                                               # [1] Mechanism number
       et[1] = str(self.sf1P00SensorNumber)                                                  # [2] Sensor
-      et[2] = whole("OTC_ET_CONDITION_FILE_NO")                                             # [3] Cond. file No.
-      et[3] = whole("OTC_ET_STORE_NO")                                                      # [4] Store No.
-      et[4] = "1" if flag("OTC_ET_ENDPOINT_DETECTION") else "0"                             # [5] Endpoint detection
+      et[2] = values.whole("OTC_ET_CONDITION_FILE_NO")                                      # [3] Cond. file No.
+      et[3] = values.whole("OTC_ET_STORE_NO")                                               # [4] Store No.
+      et[4] = "1" if values.flag("OTC_ET_ENDPOINT_DETECTION") else "0"                      # [5] Endpoint detection
       et[5] = number("OTC_ET_ENDPOINT_OFFSET", 1000)                                        # [6] Endpoint offset
       et[6] = number("OTC_ET_ENDPOINT_DETECTION_RANGE", 1000)                               # [7] Endpoint detection range
-      et[7] = str(index("OTC_ET_STORE_COORDINATES") + 1)                                    # [8] Machine = 1, Tool = 2
-      et[8] = str(index("OTC_ET_BASEMENT_OF_STORE"))                                        # [9] Tracking only = 0, Teaching point = 1
-      et[9] = "1" if flag("OTC_ET_KEEP_COMPENSATION") else "0"                              # [10] Keep compensation
-
-      self.stArgs = st
-      self.etArgs = et
+      et[7] = str(values.index("OTC_ET_STORE_COORDINATES") + 1)                             # [8] Machine = 1, Tool = 2
+      et[8] = str(values.index("OTC_ET_BASEMENT_OF_STORE"))                                 # [9] Tracking only = 0, Teaching point = 1
+      et[9] = "1" if values.flag("OTC_ET_KEEP_COMPENSATION") else "0"                       # [10] Keep compensation
+      return et
 
    def OutputST(self, operator: DULPythonDownloadOperator):
-      """Start tracking command, only when OTC_ST_ST_ON is true."""
+      """Automatic start tracking command after ASPLX, only when OTC_ST_ST_ON is true."""
       if self.stArgs:
          self.AddLineToSource("ST " + ",".join(self.stArgs))
 
    def OutputET(self, operator: DULPythonDownloadOperator):
-      """End tracking command, only when OTC_ST_ST_ON is true."""
+      """Automatic end tracking command before AEPLX, only when OTC_ET_ET_OFF is true."""
       if self.etArgs:
          self.AddLineToSource("ET " + ",".join(self.etArgs))
+
+   def IsAutoTrackingEvent(self, event: DULPythonEvent):
+      """True for ST/ET events inserted by the approach/retract events; their commands come from OutputST/OutputET."""
+      try:
+         return bool(event.GetBoolAttribute(self.OTC_TRACKING_EVENT_AUTO, True).GetValue())
+      except Exception:
+         return False
+
+   def OutputManualSTEvent(self, operator: DULPythonDownloadOperator, motion: DULPythonMotion, event: DULPythonEvent):
+      """ST command of a manually inserted STEvent, from the event attributes."""
+      if not self.IsAutoTrackingEvent(event):
+         self.AddLineToSource("ST " + ",".join(self.BuildSTArgs(EventTrackingValues(event))))
+
+   def OutputManualETEvent(self, operator: DULPythonDownloadOperator, motion: DULPythonMotion, event: DULPythonEvent):
+      """ET command of a manually inserted ETEvent, from the event attributes."""
+      if not self.IsAutoTrackingEvent(event):
+         self.AddLineToSource("ET " + ",".join(self.BuildETArgs(EventTrackingValues(event))))
 
    def OutputArcOnEvent(self, operator: DULPythonDownloadOperator, motion: DULPythonMotion, event: DULPythonEvent):
       """Daihen arc on command

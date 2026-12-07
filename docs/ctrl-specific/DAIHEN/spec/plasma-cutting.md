@@ -8,10 +8,10 @@ Status: implemented, not yet validated in E2 (static checks only).
 |---|---|
 | Downloader | `OLPTranslators/DAIHEN/Daihen_FD19_PlasmaCutting.py` (class `Daihen_FD19_PlasmaCutting(Daihen_FD19)`) |
 | Uploader (Arc Welding ArcOn attributes) | `OLPTranslators/DAIHEN/Daihen_FD19_ul.py` |
-| Technology | `Technologies/ArcWeldingTechnology/DAIHEN/FD/PLASMACUTTING/` (`Standard/` is the untouched original) |
-| Attribute table | `.../PLASMACUTTING/Scripts/PlasmaCuttingAttribs.py` |
-| Attribute list (documentation only) | `.../PLASMACUTTING/Scripts/PlasmaAttributes.csv`, generated from the table, read by no script |
-| Lead-in/lead-out events | `.../PLASMACUTTING/Scripts/*-approach.py`, `*-retract.py`, `PlasmaLeadInStrategies.py`, `PlasmaP2Accuracy.py`, `StraightPerpendicularSpeedUI.py`; registered in `StitchWeldingWorkMethod.py` by event name (`AddPyEvent`) |
+| Technology | `Technologies/ArcWeldingTechnology/DAIHEN/FD/FD19PLASMACUTTING/` (`Standard/` is the untouched original) |
+| Attribute table | `.../FD19PLASMACUTTING/Scripts/PlasmaCuttingAttribs.py` |
+| Attribute list (documentation only) | `.../FD19PLASMACUTTING/Scripts/PlasmaAttributes.csv`, generated from the table, read by no script |
+| Lead-in/lead-out events | `.../FD19PLASMACUTTING/Scripts/*-approach.py`, `*-retract.py`, `PlasmaLeadInStrategies.py`, `PlasmaP2Accuracy.py`, `StraightPerpendicularSpeedUI.py`; registered in `StitchWeldingWorkMethod.py` by event name (`AddPyEvent`) |
 | Parameter evidence (outside the repo, read-only) | `C:\Store\FASTSuiteE2\Tech-Packages\Daihen_OTC_PlasmaCutting\Manual\` |
 
 Manual files used: `Sources/Original_jobs/ASCII_Plasma_Parameter_Map.md` (raw ASCII layout, jobs 7000-7040), `Code/map-data.json`, `Code/process.js`, `Documentation/reference/ST_ASCII_Reference.png`, `ET_ASCII_Reference.png`, exported jobs `Sources/**/NV8L-02-A.70xx`. The manual describes observed serialization only; it is not a validated machine specification.
@@ -23,9 +23,11 @@ Workmethods in use: `StitchWeldingWorkMethod`, `ContourPointWorkMethod`, `TouchS
 1. Technology creates `OTC_AS_*` plus `OTC_WELD_PRGNR_DEF` / `OTC_WELD_OFF_PRGNR_DEF` and the `OTC_ST_*_DEF` / `OTC_ET_*_DEF` attributes (`ArcWeldingTechnology.py`, `_DEF` suffix, NLS key = name without suffix).
 2. `ArcOnEvent.PostProcessAttributes` copies the `_DEF` values into the event (`CopyPlasmaDefaults`, automatically created events only) and writes all event values as JSON into `OTC_ARCON_JSON` (lengths in mm, times in s, enums as literal text, bools as JSON bool, ints as strings).
 3. Downloader `OutputArcOnEvent` loads the JSON into `self.ArcOnInfo` via `setattr` and calls `OutputASPLX`, then `OutputST`. `OutputArcOffEvent` calls `OutputET`, then `OutputAEPLX`.
-4. ST/ET parameters are not event attributes: `OperationStart` calls `ReadTrackingParameters`, which reads the operation's `_DEF` attributes (bubble-up) when `OTC_ST_ST_ON` is true and stores the finished argument lists in `self.stArgs` / `self.etArgs`.
+4. ST/ET parameters are not event attributes: `OperationStart` calls `ReadTrackingParameters`, which reads the operation's `_DEF` attributes (bubble-up) and builds `self.stArgs` when `OTC_ST_ST_ON` is true and `self.etArgs` when `OTC_ET_ET_OFF` is true (independent switches).
 
-Visibility: mapped `OTC_AS_*` attributes are visible only when `OTC_WELD_PRGNR` = 0; ST/ET `_DEF` attributes only when `OTC_ST_ST_ON` is true.
+Visibility: mapped `OTC_AS_*` attributes are visible only when `OTC_WELD_PRGNR` = 0; the `OTC_ST_*_DEF` attributes only when `OTC_ST_ST_ON` is true, the `OTC_ET_*_DEF` attributes only when `OTC_ET_ET_OFF` is true. Both switches sit in the group `Tracking` of the container `Process` (NLS texts "ST" / "ET").
+
+The events `STEvent` (after Arc On, all approach events) and `ETEvent` (before Arc Off, all retract events) show the `OTC_ST_*` / `OTC_ET_*` attributes on the event, initialised from the `_DEF` values. The approach/retract events mark the events they insert with the hidden flag `OTC_EVENT_AUTO`; the downloader ignores those (ST/ET come from `OutputST` / `OutputET`). A manually inserted `STEvent` / `ETEvent` (flag false) is output at its position by `HandleEvent`, with the values of the event attributes (`OutputManualSTEvent` / `OutputManualETEvent`).
 
 ## Output order
 
@@ -34,7 +36,7 @@ SETPROCESSID n  (after the header, once per program; n = program attribute OTC_P
 ASPLX ...      (always)
 ST ...         (only if OTC_ST_ST_ON)  directly after ASPLX
    ... motions ...
-ET ...         (only if OTC_ST_ST_ON)  directly before AEPLX
+ET ...         (only if OTC_ET_ET_OFF) directly before AEPLX
 AEPLX ...      (always)
 ```
 

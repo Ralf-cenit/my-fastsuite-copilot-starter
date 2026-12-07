@@ -16,5 +16,5 @@ Shared data classes used by the base, arc welding and plasma cutting downloaders
 DAIHEN FD19 **uploader** — imports DAIHEN robot programs back into E2.
 
 ## Dependencies
-- ArcWeldingTechnology — project copy in `Technologies/ArcWeldingTechnology/DAIHEN/` (`FD/PLASMACUTTING/` for plasma cutting, `Standard/` original), community reference in `community/Technologies/ArcWeldingTechnology/DAIHEN/`
+- ArcWeldingTechnology — project copy in `Technologies/ArcWeldingTechnology/DAIHEN/` (`FD/FD19PLASMACUTTING/` for plasma cutting, `Standard/` original), community reference in `community/Technologies/ArcWeldingTechnology/DAIHEN/`
 - Rules and evidence: `skills/downloader/references/daihen.md`, `.github/instructions/Daihen_PlasmaCutting.instructions.md`
