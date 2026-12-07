@@ -6,6 +6,7 @@ polygonal approximation. All distances/speeds use metres and metres/second.
 """
 from centypes import *
 from PlasmaP2Accuracy import AddP2Accuracy
+from PlasmaCuttingAttribs import ST_EVENT_UUID, MarkAutoTrackingEvent
 import math
 from StraightPerpendicularSpeedUI import UpdateSpeedVisibility
 
@@ -136,6 +137,7 @@ def compute(operator, prefix, kind):
     _speed(events,tpe,TPINSERTPOS_INSERTBEFORE,values["P2Speed"])
     _speed(events,tpe,TPINSERTPOS_INSERTAFTER,cutting)
     AddP2Accuracy(events,tpe,after_distance=getter.GetDouble("FlybyWelding"))
+    MarkAutoTrackingEvent(events.AddEvent(ST_EVENT_UUID,tpe,TPINSERTPOS_INSERTAFTER))  # before Arc On: later INSERTAFTER events sit closer to the tpe
     events.AddEvent(ARC_ON_UUID,tpe,TPINSERTPOS_INSERTAFTER)
     del tpe
     if kind == "line_arc":

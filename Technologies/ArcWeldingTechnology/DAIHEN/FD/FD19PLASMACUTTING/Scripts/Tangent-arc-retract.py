@@ -1,37 +1,53 @@
 """P1 contour end -> P2 (Arc Off) -> P3 clearance. Distances in metres."""
 from centypes import *
 from PlasmaP2Accuracy import AddP2Accuracy
+from PlasmaCuttingAttribs import ET_EVENT_UUID, MarkAutoTrackingEvent
 import math
+from PlasmaLeadInStrategies import geometry
 ARC_OFF_UUID = "68454C98-EA2F-47A7-BF62-EAB53818C6E9"
 POINT_DEFAULTS = (
- ("SO_P2OffsetX",0.,"Offset P2 tangential"),
- ("SO_P2OffsetY",.010,"Offset P2 bitangential"),
- ("SO_P2OffsetZ",0.,"Offset P2 normal"),
- ("SO_P3OffsetX",0.,"Offset P3 tangential"),
- ("SO_P3OffsetY",0.,"Offset P3 bitangential"),
- ("SO_P3OffsetZ",.050,"Offset P3 normal"),
+ ("TR_P2OffsetX",0.,"Offset P2 tangential"),
+ ("TR_P2OffsetY",.010,"Offset P2 bitangential"),
+ ("TR_P2OffsetZ",0.,"Offset P2 normal"),
+ ("TR_P3OffsetX",0.,"Offset P3 tangential"),
+ ("TR_P3OffsetY",0.,"Offset P3 bitangential"),
+ ("TR_P3OffsetZ",.050,"Offset P3 normal"),
 )
 def PostInitAttributes(Operator):
     c=Operator.GetAttribCreator();props=USER_ATTRIBUTE | PROCESS_ATTRIBUTE
     for name,value,caption in POINT_DEFAULTS:
         a=c.AddDouble(name,value,-1.,1.,.001,props,ATTRIB_LENGTH,caption)
         a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
-    a=c.AddDouble("SO_ClearanceSpeed",.3,.001,1.,.001,props,ATTRIB_SPEED,"SpeedViaApproach")
+    a=c.AddDouble("TR_Radius",.010,.0001,1.,.001,props,ATTRIB_LENGTH,"Lead-out radius")
+    a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+    a=c.AddEnum("TR_Side",["Left","Right"],"Left",props,"Lead-out side")
+    a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+    a=c.AddDouble("TR_ClearanceSpeed",.3,.001,1.,.001,props,ATTRIB_SPEED,"SpeedViaApproach")
     a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
 def PostCompute(Operator):
     g=Operator.GetAttribGetter()
-    p2=[g.GetDouble("SO_P2Offset"+axis) for axis in "XYZ"]
-    p3=[g.GetDouble("SO_P3Offset"+axis) for axis in "XYZ"]
-    clearance_speed=g.GetDouble("SO_ClearanceSpeed")
+    p2=[g.GetDouble("TR_P2Offset"+axis) for axis in "XYZ"]
+    p3=[g.GetDouble("TR_P3Offset"+axis) for axis in "XYZ"]
+    clearance_speed=g.GetDouble("TR_ClearanceSpeed")
     if not all(math.isfinite(v) for v in p3+p2+[clearance_speed]) or clearance_speed<=0:
         raise ValueError("Invalid Straight overrun offsets or speeds")
+    radius=g.GetDouble("TR_Radius")
+    if not math.isfinite(radius) or radius<=0:raise ValueError("Invalid lead-out radius")
+    side=1. if g.GetEnumIndex("TR_Side")==0 else -1.
+    side *= (1. if g.GetBool("Sys_Att_ApproachDirection") else -1.) * (1. if g.GetBool("Sys_Att_ProcessFlowDirection") else -1.)
+    # Reflect both the endpoint and via across the contour tangent.
+    # Clearance remains relative to the corrected exit point.
+    mirrored=geometry("arc",{"Radius":radius,"P1OffsetX":0.,"P1OffsetY":0.,"P1OffsetZ":0.},side)
+    p2=[mirrored["pierce"][0],mirrored["pierce"][1],0.]
+    via=Operator.GetRefTpElement().GetInitialPathMatrix()
+    v=mirrored["via"];via.Translate(v[0],v[1],v[2],True)
     # P2 is relative to contour end; P3 is relative to P2.
     end=Operator.GetRefTpElement().GetInitialPathMatrix()
     if not end.IsValid():raise ValueError("Invalid contour end frame")
     end.Translate(*p2,True)
     events=Operator.GetEventOperator()
     Operator.SetTechnologyRequestId(Operator.GetRefTpElement(),TPETECHREQUESTID_RETRACTMID)
-    tpe=Operator.MoveLin(end)
+    tpe=Operator.MoveCir(end,via)
     Operator.SetTechnologyRequestId(tpe,TPETECHREQUESTID_RETRACTSTART)
     AddP2Accuracy(events,tpe,after_distance=0.005)
     # Apply P3 clearance speed after the Arc Off target, not on arrival at P2.
@@ -39,6 +55,7 @@ def PostCompute(Operator):
     speed.SetPathType(EVENTPATHTYPE_CONTOUR);speed.SetUnit(ATTRIB_SPEED);speed.SetSpeed(clearance_speed)
     del speed
     events.AddEvent(ARC_OFF_UUID,tpe,TPINSERTPOS_INSERTAFTER)
+    MarkAutoTrackingEvent(events.AddEvent(ET_EVENT_UUID,tpe,TPINSERTPOS_INSERTAFTER))  # after Arc Off: sits closer to the tpe, i.e. before Arc Off
     del tpe
     # Reacquire the reference after native P2/event creation.
     clearance=Operator.GetRefTpElement().GetInitialPathMatrix()
@@ -50,10 +67,10 @@ def PostProcessAttributes(Operator):pass
 def PostOnAttribChanged(Operator):pass
 
 def GetEventName():
-   return "Straight-tangential-retract"
+   return "Tangent-arc-retract"
    
 def GetEventUuId():
-   return "4db5eca9-e548-5d61-bf03-56d0fc565c7c"
+   return "e264d417-4083-5198-bf4a-9847c9ec4d77"
    
 def GetIconName():
    return "ToolpathRetract"

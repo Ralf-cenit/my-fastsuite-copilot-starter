@@ -219,9 +219,11 @@ def PostTechInitAttributes(Operator: CENPyOlpTech_AttribInitOperator):
    # ASPLX/AEPLX parameters, visible only for OTC_WELD_PRGNR_DEF = 0
    CreatePlasmaAttributes(attribCreator, DEF_SUFFIX, recompute=True, visible=False)
 
-   # ST/ET tracking cycle parameters, visible only for OTC_ST_ST_ON = true
+   # ST/ET tracking cycle parameters, visible only for OTC_ST_ST_ON / OTC_ET_ET_OFF = true
    stOn = attribCreator.AddBool(OTC_ST_ST_ON, False, PLASMA_OLP_FLAGS, OTC_ST_ST_ON)
    stOn.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+   etOff = attribCreator.AddBool(OTC_ET_ET_OFF, False, PLASMA_OLP_FLAGS, OTC_ET_ET_OFF)
+   etOff.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
    CreatePlasmaAttributes(attribCreator, DEF_SUFFIX, recompute=True, visible=False, attribs=TRACKING_ATTRIBS)
 
    attWM1 = attribCreator.AddEnum(OTC_CELL_UNIT, OTC_CELL_UNIT_LIST, OTC_CELL_UNIT_LIST[0], GLOBAL_ATTRIBUTE | PROCESS_ATTRIBUTE | USER_ATTRIBUTE, OTC_CELL_UNIT)
@@ -670,7 +672,10 @@ def PostTechOnAttribChanged(Operator: CENPyOlpTech_AttribChangedOperator):
       SetPlasmaVisibility(attribGetter, DEF_SUFFIX, OtcWeldPrgnrDef == 0)
 
    if (attribName == OTC_ST_ST_ON):
-      SetPlasmaVisibility(attribGetter, DEF_SUFFIX, attribGetter.GetBool(OTC_ST_ST_ON), TRACKING_ATTRIBS)
+      SetPlasmaVisibility(attribGetter, DEF_SUFFIX, attribGetter.GetBool(OTC_ST_ST_ON), ST_ATTRIBS)
+
+   if (attribName == OTC_ET_ET_OFF):
+      SetPlasmaVisibility(attribGetter, DEF_SUFFIX, attribGetter.GetBool(OTC_ET_ET_OFF), ET_ATTRIBS)
 
    if (attribName == OTC_CELL_UNIT):
       # Read the DAIHEN Weld Power Source data

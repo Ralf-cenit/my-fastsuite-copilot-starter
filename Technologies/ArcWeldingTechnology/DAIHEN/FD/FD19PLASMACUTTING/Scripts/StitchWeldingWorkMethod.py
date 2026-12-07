@@ -71,7 +71,7 @@ def PostWmInitAttributes(Operator):
 
 def PostWmInitEvents(Operator):
    Operator.RegisterPyTechnologyEvent("Single-point-approach.py")
-   Operator.RegisterPyTechnologyEvent("Line-plus-arc-approach-retract.py")
+   Operator.RegisterPyTechnologyEvent("Line-plus-arc-retract.py")
    Operator.RegisterPyTechnologyEvent("Single-point-retract.py")
    Operator.RegisterPyTechnologyEvent("Straight-tangential-retract.py")
    Operator.RegisterPyTechnologyEvent("Tangent-arc-retract.py")
@@ -86,9 +86,11 @@ def PostWmInitEvents(Operator):
 
    # Add circle regshape event (Your python file)
    Operator.RegisterPyTechnologyEvent('SkipPrcPtEvent.py')
-   Operator.RegisterPyTechnologyEvent('SeamTrackingLeadInEvent.py')
-   Operator.RegisterPyTechnologyEvent('SeamTrackingZJEvent.py')
-   Operator.RegisterPyTechnologyEvent('SeamTrackerOffEvent.py')
+   # Operator.RegisterPyTechnologyEvent('SeamTrackingLeadInEvent.py')
+   # Operator.RegisterPyTechnologyEvent('SeamTrackingZJEvent.py')
+   # Operator.RegisterPyTechnologyEvent('SeamTrackerOffEvent.py')
+   Operator.RegisterPyTechnologyEvent('STEvent.py')
+   Operator.RegisterPyTechnologyEvent('ETEvent.py')
    
    # debug logging
    logging.LogDebug(FILE_NAME + DEBUG_INIT_EVENTS_END)
@@ -109,8 +111,8 @@ def PostWmInitRules(Operator):
    Operator.AddPyEvent("RetractRule", "Tangent-arc-retract")
    Operator.AddPyEvent("RetractRule", "Line-plus-arc-approach-retract")
    Operator.SetActivePyEvent("RetractRule", "Single-point-retract")
-   Operator.AddPyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')
-   Operator.SetActivePyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')
+   # Operator.AddPyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')
+   # Operator.SetActivePyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')
    # pass
 
 def PostWmOnAttribChanged(Operator):

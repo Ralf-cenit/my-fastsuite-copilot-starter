@@ -14,6 +14,7 @@
 # Import libraries
 from centypes import *
 from PlasmaP2Accuracy import AddP2Accuracy
+from PlasmaCuttingAttribs import ST_EVENT_UUID, MarkAutoTrackingEvent
 import math
 
 # -------------------------------------------------------------------------------------------
@@ -138,6 +139,7 @@ def PostCompute(Operator):
    Operator.SetTechnologyRequestId(Operator.GetRefTpElement(),TPETECHREQUESTID_APPROACHEND)
    logger.LogInfo("Single-point-approach: adding Arc On after P2")
    AddP2Accuracy(events,tpe,after_distance=getter.GetDouble("FlybyWelding"))
+   MarkAutoTrackingEvent(events.AddEvent(ST_EVENT_UUID,tpe,TPINSERTPOS_INSERTAFTER))  # before Arc On: later INSERTAFTER events sit closer to the tpe
    events.AddEvent(AW_ARC_ON_EVENT_UUID,tpe,TPINSERTPOS_INSERTAFTER)
    logger.LogInfo("Single-point-approach: approach completed")
 

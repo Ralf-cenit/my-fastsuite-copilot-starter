@@ -37,6 +37,9 @@ PLASMA_ATTRIBS = [
 ]
 
 OTC_ST_ST_ON = "OTC_ST_ST_ON"
+OTC_ET_ET_OFF = "OTC_ET_ET_OFF"
+# hidden event flag: True for ST/ET events inserted by the approach/retract events (downloader outputs those from the operation values)
+TRACKING_EVENT_AUTO = "OTC_EVENT_AUTO"
 
 # ST/ET tracking cycle; same layout as above, "number" = unitless double, optional 8th item = read-only
 TRACKING_ATTRIBS = [
@@ -80,6 +83,12 @@ TRACKING_ATTRIBS = [
    ("OTC_ET_KEEP_COMPENSATION", "bool", True, 0, 0, 0, None),
 ]
 
+# display-only events STEvent / ETEvent show these tables without suffix
+ST_ATTRIBS = [a for a in TRACKING_ATTRIBS if a[0].startswith("OTC_ST_")]
+ET_ATTRIBS = [a for a in TRACKING_ATTRIBS if a[0].startswith("OTC_ET_")]
+ST_EVENT_UUID = "a65b90bd-b349-4bb1-8c2b-46ccd8e8cf45"
+ET_EVENT_UUID = "7245f19e-5dce-4682-a1f1-fc8d3e8794f5"
+
 def CreatePlasmaAttributes(attribCreator, suffix="", recompute=False, visible=True, attribs=PLASMA_ATTRIBS):
    """Creates all attributes of a table; the NLS key is always the name without suffix."""
    for name, kind, default, vmin, vmax, step, literals, *extra in attribs:
@@ -103,9 +112,19 @@ def SetPlasmaVisibility(attribGetter, suffix, visible, attribs=PLASMA_ATTRIBS):
    for name, *_ in attribs:
       attribGetter.GetAttributeByName(name + suffix).SetVisibility(visible)
 
-def CopyPlasmaDefaults(attribGetter, attribSetter):
+def CreateTrackingEventAttributes(attribCreator, attribs):
+   """Attributes of an ST/ET event plus the hidden auto-insert flag."""
+   CreatePlasmaAttributes(attribCreator, attribs=attribs)
+   auto = attribCreator.AddBool(TRACKING_EVENT_AUTO, False, USER_ATTRIBUTE | PROCESS_ATTRIBUTE, TRACKING_EVENT_AUTO)
+   auto.SetVisibility(False)
+
+def MarkAutoTrackingEvent(event):
+   if event.IsAttributeValid(TRACKING_EVENT_AUTO):
+      event.SetBool(TRACKING_EVENT_AUTO, True)
+
+def CopyPlasmaDefaults(attribGetter, attribSetter, attribs=PLASMA_ATTRIBS):
    """Writes the _DEF values to the event attributes."""
-   for name, kind, *_ in PLASMA_ATTRIBS:
+   for name, kind, *_ in attribs:
       source = name + DEF_SUFFIX
       if kind == "int":
          attribSetter.SetInteger(name, attribGetter.GetInteger(source))
