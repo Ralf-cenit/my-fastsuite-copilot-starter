@@ -63,7 +63,8 @@ def PostProcessAttributes(Operator):
       CopyPlasmaDefaults(Operator.GetAttribGetter(), Operator.GetAttribSetter(), ET_ATTRIBS)
 
 def PostCompute(Operator):
-   pass
+   SetTrackingVisibility(Operator.GetAttribGetter(), "", ET_ATTRIBS)
 
 def PostOnAttribChanged(Operator):
-   pass
+   if Operator.GetChangedAttributeName() == ET_ATTRIBS[0][0]:
+      SetTrackingVisibility(Operator.GetAttribGetter(), "", ET_ATTRIBS)

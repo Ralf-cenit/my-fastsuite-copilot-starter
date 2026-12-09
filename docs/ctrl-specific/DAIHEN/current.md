@@ -12,7 +12,7 @@
 - New events `STEvent.py` / `ETEvent.py` (UUIDs `ST_EVENT_UUID` / `ET_EVENT_UUID` in `PlasmaCuttingAttribs.py`). They create the `OTC_ST_*` / `OTC_ET_*` attributes without `_DEF` suffix (`ST_ATTRIBS`, `ET_ATTRIBS`, without `OTC_ST_ST_ON`) and copy the `_DEF` values into them in `PostProcessAttributes` for automatically created events (`CopyPlasmaDefaults(..., attribs)`). Registered in `StitchWeldingWorkMethod.PostWmInitEvents`.
 - All approach events insert `STEvent` directly after Arc On; all retract events insert `ETEvent` directly before Arc Off (shared code in `PlasmaLeadInStrategies.py` for the three strategy approaches). The order relies on the assumption that later `INSERTAFTER` events sit closer to the tpe; verify with a tree dump in E2.
 - The downloader does not handle `STEvent` / `ETEvent`; ST/ET output still comes from the `_DEF` operation attributes.
-- `StitchWeldingWorkMethod.py` now registers `Line-plus-arc-retract.py`; the event name inside the file (`GetEventName`) is still `Line-plus-arc-approach-retract`.
+- `StitchWeldingWorkMethod.py` registers `Line-plus-arc-retract.py`; the event name (`GetEventName`) is `Line-plus-arc-retract` as well.
 
 ## 2026-12-04
 

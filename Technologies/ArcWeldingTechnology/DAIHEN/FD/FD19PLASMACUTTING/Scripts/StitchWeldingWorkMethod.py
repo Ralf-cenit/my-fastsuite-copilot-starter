@@ -109,7 +109,7 @@ def PostWmInitRules(Operator):
    Operator.AddPyEvent("RetractRule", "Single-point-retract")
    Operator.AddPyEvent("RetractRule", "Straight-tangential-retract")
    Operator.AddPyEvent("RetractRule", "Tangent-arc-retract")
-   Operator.AddPyEvent("RetractRule", "Line-plus-arc-approach-retract")
+   Operator.AddPyEvent("RetractRule", "Line-plus-arc-retract")
    Operator.SetActivePyEvent("RetractRule", "Single-point-retract")
    # Operator.AddPyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')
    # Operator.SetActivePyEvent('RuleAfterRetract', 'SeamTrackerOffEvent')

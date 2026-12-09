@@ -671,11 +671,11 @@ def PostTechOnAttribChanged(Operator: CENPyOlpTech_AttribChangedOperator):
          attribSetter.SetDouble("Speed", 0.03)
       SetPlasmaVisibility(attribGetter, DEF_SUFFIX, OtcWeldPrgnrDef == 0)
 
-   if (attribName == OTC_ST_ST_ON):
-      SetPlasmaVisibility(attribGetter, DEF_SUFFIX, attribGetter.GetBool(OTC_ST_ST_ON), ST_ATTRIBS)
+   if (attribName == OTC_ST_ST_ON) or (attribName == ST_ATTRIBS[0][0] + DEF_SUFFIX):
+      SetTrackingVisibility(attribGetter, DEF_SUFFIX, ST_ATTRIBS, attribGetter.GetBool(OTC_ST_ST_ON))
 
-   if (attribName == OTC_ET_ET_OFF):
-      SetPlasmaVisibility(attribGetter, DEF_SUFFIX, attribGetter.GetBool(OTC_ET_ET_OFF), ET_ATTRIBS)
+   if (attribName == OTC_ET_ET_OFF) or (attribName == ET_ATTRIBS[0][0] + DEF_SUFFIX):
+      SetTrackingVisibility(attribGetter, DEF_SUFFIX, ET_ATTRIBS, attribGetter.GetBool(OTC_ET_ET_OFF))
 
    if (attribName == OTC_CELL_UNIT):
       # Read the DAIHEN Weld Power Source data

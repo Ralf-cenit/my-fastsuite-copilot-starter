@@ -53,18 +53,32 @@ def initialize(operator, prefix, kind):
         attribute.SetVisibility(suffix != "SpeedViaApproach")
         attribute.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
     if kind != "angled":
-        side = creator.AddEnum(prefix+"_Side",["Left","Right"],"Right",props,"Lead-in side")
+        side = creator.AddEnum(prefix+"_Side",["In","Out"],"Out",props,"Lead-in side")
         side.SetVisibility(True)
         side.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+    if kind != "angled":
+        direction = creator.AddEnum(prefix+"_ArcDirection",["Clockwise","Counterclockwise"],"Counterclockwise",props,"Arc direction")
+        direction.SetVisibility(True)
+        direction.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+    if kind != "angled":
+        align = creator.AddEnum(prefix+"_LeadInAlign",["Left","Right"],"Left",props,"Lead-in align")
+        align.SetVisibility(True)
+        align.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
     UpdateSpeedVisibility(operator)
 
-def geometry(kind, values, side=1.):
+def geometry(kind, values, side=1., direction=None, outgoing=False, alignment=0):
     """Pure local geometry; clearance is relative to the piercing point.
 
     The arc endpoint is the original contour start (0,0,0). Use the opposite circle center at fixed entry/end points to reverse
     the quarter-circle traversal. Endpoint tangent is -side Y in this frame;
     actual alignment with the E2 contour must be checked in E2.
     """
+    if alignment not in (0,1):raise ValueError("Invalid lead-in alignment")
+    if alignment == 1:
+        # Reflection across local Y changes X and reverses the signed sweep.
+        flipped_direction = 1-direction if direction is not None else None
+        result = geometry(kind,values,side,flipped_direction,outgoing,0)
+        return {key:((-point[0],point[1],point[2]) if point is not None else None) for key,point in result.items()}
     if side not in (-1.,1.):
         raise ValueError("Invalid lead-in side")
     if kind == "angled":
@@ -80,11 +94,24 @@ def geometry(kind, values, side=1.):
         arc_start = (-radius,side*radius,0.)
         # Reverse the quarter-circle traversal at the same endpoints.
         via = (-radius*(1.-1./math.sqrt(2.)),side*radius/math.sqrt(2.),0.)
+        alternate_center = False
+        if direction is not None:
+            if direction not in (0,1):raise ValueError("Invalid arc direction")
+            # Signed XY sweep seen from +Z: negative=CW, positive=CCW.
+            current_cw = side > 0 if not outgoing else side < 0
+            if current_cw != (direction == 0):
+                alternate_center = True
+                via = (-radius/math.sqrt(2.),side*radius*(1.-1./math.sqrt(2.)),0.)
         if kind == "line_arc":
             length = values["StraightLength"]
             if length <= 0:
                 raise ValueError("Straight lead-in length must be positive")
-            pierce = (-radius-length,side*radius,0.)
+            # Extend backward along the incoming tangent at arc_start.
+            # Center (-R,0): incoming +X. Center (0,side*R): incoming -side Y.
+            if alternate_center:
+                pierce = (-radius,side*(radius+length),0.)
+            else:
+                pierce = (-radius-length,side*radius,0.)
         else:
             pierce = arc_start
     clearance_offset = tuple(values["P1Offset"+axis] for axis in "XYZ")
@@ -118,8 +145,15 @@ def compute(operator, prefix, kind):
         index = getter.GetEnumIndex(prefix+"_Side")
         if index not in (0,1):
             raise ValueError("Invalid arc side")
-        side *= 1. if index==0 else -1.
-    points = geometry(kind,values,side)
+        # Lead-in align now controls the local Y sign (mirror across X).
+        align_index = getter.GetEnumIndex(prefix+"_LeadInAlign")
+        if align_index not in (0,1):
+            raise ValueError("Invalid lead-in alignment")
+        side *= 1. if align_index==0 else -1.
+    direction = getter.GetEnumIndex(prefix+"_ArcDirection") if kind != "angled" else None
+    # Lead-in side now controls local X reflection (mirror across Y).
+    alignment = index if kind != "angled" else 0
+    points = geometry(kind,values,side,direction,alignment=alignment)
     # Construct frames before creating motions. Finish all native accesses on
     # each generated TPE before appending another (avoid stale native handles).
     clearance = _matrix(operator,points["clearance"])

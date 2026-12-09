@@ -655,7 +655,9 @@
               <Group Name="Tangent-arc-approach_Geometry" Order="18">
                 <Attributes>
                   <Attribute Name="TA_Radius" Order="1" Icon="OLP_Param_MotionTypeCircular" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" Value="0.01" />
-                  <Attribute Name="TA_Side" Order="2" Icon="MGDirection" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" Value="Right" />
+                  <Attribute Name="TA_Side" Order="2" Icon="MGDirection" Rule="ApproachRule" Event="Tangent-arc-approach" Visibility="true" />
+                  <Attribute Name="TA_ArcDirection" Order="3" Value="Counterclockwise" Visibility="true" Icon="OLP_Param_MotionTypeCircular" Rule="ApproachRule" Event="Tangent-arc-approach" />
+                  <Attribute Name="TA_LeadInAlign" Order="4" Value="Left" Visibility="true" Icon="AlignDirection" Rule="ApproachRule" Event="Tangent-arc-approach" />
                 </Attributes>
               </Group>
               <Group Name="Line-plus-arc-approach_GeneralAttributes" Order="19">
@@ -682,7 +684,9 @@
                 <Attributes>
                   <Attribute Name="LA_Radius" Order="1" Icon="OLP_Param_MotionTypeCircular" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="0.01" />
                   <Attribute Name="LA_StraightLength" Order="2" Icon="OffsetX" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="0.01" />
-                  <Attribute Name="LA_Side" Order="3" Icon="MGDirection" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" Value="Right" />
+                  <Attribute Name="LA_Side" Order="3" Icon="MGDirection" Rule="ApproachRule" Event="Line-plus-arc-approach" Visibility="true" />
+                  <Attribute Name="LA_ArcDirection" Order="4" Value="Counterclockwise" Visibility="true" Icon="OLP_Param_MotionTypeCircular" Rule="ApproachRule" Event="Line-plus-arc-approach" />
+                  <Attribute Name="LA_LeadInAlign" Order="5" Value="Left" Visibility="true" Icon="AlignDirection" Rule="ApproachRule" Event="Line-plus-arc-approach" />
                 </Attributes>
               </Group>
             </Groups>
@@ -735,6 +739,7 @@
                 <Attributes>
                   <Attribute Name="TR_Radius" Order="1" Value="0.01" Visibility="true" Icon="OLP_Param_MotionTypeCircular" Rule="RetractRule" Event="Tangent-arc-retract" />
                   <Attribute Name="TR_Side" Order="2" Value="Left" Visibility="true" Icon="MGDirection" Rule="RetractRule" Event="Tangent-arc-retract" />
+                  <Attribute Name="TR_ArcDirection" Order="3" Value="Counterclockwise" Visibility="true" Icon="OLP_Param_MotionTypeCircular" Rule="RetractRule" Event="Tangent-arc-retract" />
                 </Attributes>
               </Group>
               <Group Name="Tangent-arc-retract_P2Offsets" Order="8">

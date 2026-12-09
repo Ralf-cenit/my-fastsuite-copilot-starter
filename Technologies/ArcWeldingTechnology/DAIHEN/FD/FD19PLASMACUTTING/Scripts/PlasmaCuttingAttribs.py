@@ -112,6 +112,13 @@ def SetPlasmaVisibility(attribGetter, suffix, visible, attribs=PLASMA_ATTRIBS):
    for name, *_ in attribs:
       attribGetter.GetAttributeByName(name + suffix).SetVisibility(visible)
 
+def SetTrackingVisibility(attribGetter, suffix, attribs, enabled=True):
+   """Condition file number (first table item) stays visible while enabled; the other items only while it is 0."""
+   fileNoName = attribs[0][0] + suffix
+   showAll = enabled and attribGetter.GetInteger(fileNoName) == 0
+   attribGetter.GetAttributeByName(fileNoName).SetVisibility(enabled)
+   SetPlasmaVisibility(attribGetter, suffix, showAll, attribs[1:])
+
 def CreateTrackingEventAttributes(attribCreator, attribs):
    """Attributes of an ST/ET event plus the hidden auto-insert flag."""
    CreatePlasmaAttributes(attribCreator, attribs=attribs)

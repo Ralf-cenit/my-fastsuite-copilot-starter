@@ -24,6 +24,8 @@ def PostInitAttributes(Operator):
     a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
     a=c.AddEnum("LR_Side",["Left","Right"],"Left",props,"Lead-out side")
     a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
+    a=c.AddEnum("LR_ArcDirection",["Clockwise","Counterclockwise"],"Counterclockwise",props,"Arc direction")
+    a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
     a=c.AddDouble("LR_ClearanceSpeed",.3,.001,1.,.001,props,ATTRIB_SPEED,"SpeedViaApproach")
     a.SetVisibility(True);a.SetReComputeEnterState(ENTERSTATE_STARTWITHRULEEVENTS)
 def PostCompute(Operator):
@@ -41,7 +43,7 @@ def PostCompute(Operator):
     side *= (1. if g.GetBool("Sys_Att_ApproachDirection") else -1.) * (1. if g.GetBool("Sys_Att_ProcessFlowDirection") else -1.)
     # Reflect both the endpoint and via across the contour tangent.
     # Clearance remains relative to the corrected exit point.
-    mirrored=geometry("arc",{"Radius":radius,"P1OffsetX":0.,"P1OffsetY":0.,"P1OffsetZ":0.},side)
+    mirrored=geometry("arc",{"Radius":radius,"P1OffsetX":0.,"P1OffsetY":0.,"P1OffsetZ":0.},side,g.GetEnumIndex("LR_ArcDirection"),outgoing=True)
     p2=[mirrored["pierce"][0],line_offset+mirrored["pierce"][1],0.]
     via=Operator.GetRefTpElement().GetInitialPathMatrix()
     v=mirrored["via"];via.Translate(v[0],line_offset+v[1],v[2],True)
@@ -76,7 +78,7 @@ def PostProcessAttributes(Operator):pass
 def PostOnAttribChanged(Operator):pass
 
 def GetEventName():
-   return "Line-plus-arc-approach-retract"
+   return "Line-plus-arc-retract"
    
 def GetEventUuId():
    return "8ee63435-028a-5e5e-9c2d-530caa78c4e6"
