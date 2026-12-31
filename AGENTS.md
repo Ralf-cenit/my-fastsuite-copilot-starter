@@ -26,7 +26,7 @@ Agent for creating and modifying OLP downloaders (robot program generators).
 ### Downloader Skills
 
 - `skills/downloader/SKILL.md` — Downloader customization skill
-- `skills/downloader/references/<vendor>.md` — read the matching reference when one exists; Kawasaki work requires `skills/downloader/references/kawasaki.md`, Arnold work requires `skills/downloader/references/arnold.md` plus the matching `.github/instructions/Arnold*.instructions.md`, DAIHEN work requires `skills/downloader/references/daihen.md` (plasma cutting additionally `.github/instructions/Daihen_PlasmaCutting.instructions.md`)
+- `skills/downloader/references/<vendor>.md` — read the matching reference when one exists; Kawasaki work requires `skills/downloader/references/kawasaki.md`, Arnold work requires `skills/downloader/references/arnold.md` plus the matching `.github/instructions/Arnold*.instructions.md`, DAIHEN work requires `skills/downloader/references/daihen.md` (plasma cutting additionally `.github/instructions/Daihen_PlasmaCutting.instructions.md`), DUCO work requires `skills/downloader/references/duco.md` plus `.github/instructions/DUCO.instructions.md`
 
 ### Downloader Workflow
 

@@ -157,6 +157,8 @@ M17
   the same double attributes as `SLOT` (`Length`, `Width`, `Radius`,
   `LC_LD_REGSHAPE_ROTATION`, and `RegshapeCuttingFeedrate`) and writes the same
   register and `ZYCL_RQ` sequence, with mapped current-angle and reset ROT lines.
+- Each regshape block is framed by a `; REGSHAPE :<event-name>` comment line
+  before the first ROT line and after the final `G90`.
 - All three regshape methods read the boolean `ExplodeRegshape`. If it is false,
   set `_suppressMotion` and skip subsequent motion output. Reset that flag on a
   `RegshapeRetract` event or at operation end. Events attached to suppressed

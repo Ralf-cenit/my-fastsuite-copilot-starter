@@ -376,7 +376,7 @@ class Arnold5X(Downloader):
             rotation = float(attribute.GetValue())
       rotation = self._e2Rotation(rotation, currentMotion)
       lines = [
-         f"; START OF :{event.GetName()}",
+         f"; REGSHAPE :{event.GetName()}",
       ]
       if rotation_line:
          lines.append(rotation_line)
@@ -389,7 +389,7 @@ class Arnold5X(Downloader):
       ))
       if reset_line:
          lines.append(reset_line)
-      lines.extend(("G90", f"; END OF :{event.GetName()}"))
+      lines.extend(("G90", f"; REGSHAPE :{event.GetName()}"))
       for line in lines:
          self._writeLine(line)
       if not explode_regshape:
@@ -415,7 +415,7 @@ class Arnold5X(Downloader):
             rotation = float(attribute.GetValue())
       rotation = self._e2Rotation(rotation, currentMotion)
       lines = [
-         f"; START OF :{event.GetName()}",
+         f"; REGSHAPE :{event.GetName()}",
       ]
       if rotation_line:
          lines.append(rotation_line)
@@ -430,7 +430,7 @@ class Arnold5X(Downloader):
       ))
       if reset_line:
          lines.append(reset_line)
-      lines.extend(("G90", f"; END OF :{event.GetName()}"))
+      lines.extend(("G90", f"; REGSHAPE :{event.GetName()}"))
       for line in lines:
          self._writeLine(line)
       if not explode_regshape:
@@ -459,7 +459,7 @@ class Arnold5X(Downloader):
             rotation = float(attribute.GetValue())
       rotation = self._e2Rotation(rotation, currentMotion)
       lines = [
-         f"; START OF :{event.GetName()}",
+         f"; REGSHAPE :{event.GetName()}",
       ]
       if rotation_line:
          lines.append(rotation_line)
@@ -474,7 +474,7 @@ class Arnold5X(Downloader):
       ))
       if reset_line:
          lines.append(reset_line)
-      lines.extend(("G90", f"; END OF :{event.GetName()}"))
+      lines.extend(("G90", f"; REGSHAPE :{event.GetName()}"))
       for line in lines:
          self._writeLine(line)
       if not explode_regshape:
