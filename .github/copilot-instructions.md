@@ -37,7 +37,8 @@ Short rule: **signatures from `typings/`; behavior from Obsidian; real runtime/t
 - **Primary context:** vault folder `10_API_Reference/Download/` (Download Callback Lifecycle, DULPython* classes)
 - **Core objects:** vault folder `10_API_Reference/OlpCore/` (OlpCorePython* classes, Attributes, Enumerations)
 - Use when working on: vendor-specific download scripts
-- Read `skills/downloader/references/<vendor>.md` when present; Kawasaki work requires `skills/downloader/references/kawasaki.md`, Arnold work requires `skills/downloader/references/arnold.md` and the matching `.github/instructions/Arnold*.instructions.md`, DAIHEN work requires `skills/downloader/references/daihen.md` (plasma cutting additionally `.github/instructions/Daihen_PlasmaCutting.instructions.md`).
+- Read `skills/downloader/references/<vendor>.md` when present; Kawasaki work requires `skills/downloader/references/kawasaki.md`, Arnold work requires `skills/downloader/references/arnold.md` and the matching `.github/instructions/Arnold*.instructions.md`, DAIHEN work requires `skills/downloader/references/daihen.md` (plasma cutting additionally `.github/instructions/Daihen_PlasmaCutting.instructions.md`), DUCO work requires `skills/downloader/references/duco.md` and `.github/instructions/DUCO.instructions.md`.
+- Technology extensions (`<Vendor>_<Ctrl>_<Technology>.py`) must force-reload their base module with `ensure_module_is_updated(...)`; see "Pattern: Base + Derived Class with Hot Reload" in `skills/downloader/SKILL.md`.
 - **DO NOT MODIFY:** downloadStarter.py, downloader.py (E2 installation files)
 
 ### Uploader Work (`OLPTranslators\*\*.py`)
@@ -77,6 +78,7 @@ Short rule: **signatures from `typings/`; behavior from Obsidian; real runtime/t
 - Generated output should be deterministic for tests:
   - Avoid embedding timestamps/usernames unless guarded by a test flag.
 - Prefer golden-file comparisons for translators.
+- Host-less unit tests live in `OLPTranslators/<VENDOR>/tests/` and stub `cenpy*` modules (examples: `OLPTranslators/DUCO/tests/`, `OLPTranslators/Arnold/tests/`). Run with the E2 interpreter configured in `.vscode/settings.json`.
 
 ## Safety
 - **Do not modify files outside this repository** (e.g., E2 installation files).

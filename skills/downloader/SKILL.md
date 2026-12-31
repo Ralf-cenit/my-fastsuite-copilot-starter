@@ -49,6 +49,7 @@ Short rule: signatures from `typings/`, behavior from Obsidian.
 | `community/OLPTranslators/KAWASAKI/KAWASAKI_AS.py` | **Kawasaki AS reference** — read [`references/kawasaki.md`](references/kawasaki.md) before changing it |
 | `OLPTranslators/Arnold/` | **Arnold ISO downloaders/uploader** — read [`references/arnold.md`](references/arnold.md) before changing them |
 | `OLPTranslators/DAIHEN/` | **DAIHEN downloaders/uploader (Arc Welding, OTC plasma cutting)** — read [`references/daihen.md`](references/daihen.md) before changing them |
+| `OLPTranslators/DUCO/` | **DUCO Core 3.7 Lua downloaders** (base + Arc Welding, host-less tests) — read [`references/duco.md`](references/duco.md) before changing them |
 | Obsidian vault `10_API_Reference/Download/` | Full Download API documentation (via `obsidian-e2` MCP) |
 | Obsidian vault `10_API_Reference/OlpCore/` | Core object model — attributes, resources, technologies (via `obsidian-e2` MCP) |
 | `skills/downloader/templates/base_downloader.py` | Minimal starter template |
@@ -796,6 +797,66 @@ def _scanTreeForFeature(self, program):
                return True
    return False
 ```
+
+### Pattern: Base + Derived Class with Hot Reload
+
+E2 only reloads the selected translator module. Helper modules imported normally (`import Foo_Lua as lua`) stay cached until E2 restarts. Keep shared logic in the base module and force-reload it from the derived (technology) module. References: `OLPTranslators/DAIHEN/Daihen_FD19.py` + `Daihen_FD19_Arc_Welding.py`, `OLPTranslators/DUCO/Duco_DC00.py` + `Duco_DC00_ArcWelding.py`.
+
+- Base `<Vendor>_<Ctrl>.py`: `class <Vendor>_<Ctrl>(Downloader)`, all generic motion/output logic.
+- Derived `<Vendor>_<Ctrl>_<Technology>.py`: technology events only, every override calls `super()`.
+
+```python
+from cenpydownload import *
+from cenpyolpcore import *
+
+import importlib
+import sys, inspect, os
+sys.dont_write_bytecode = True
+sys.path.append(str(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))))
+
+
+def ensure_module_is_updated(module_name):
+   if module_name in sys.modules:
+      importlib.reload(sys.modules[module_name])
+   else:
+      importlib.import_module(module_name)
+
+ensure_module_is_updated('<Vendor>_<Ctrl>')  # force reload to apply hot changes
+
+from <Vendor>_<Ctrl> import <Vendor>_<Ctrl>
+DOWNLOAD_CLASS_NAME = "<Vendor>_<Ctrl>_<Technology>"
+```
+
+Pitfalls:
+- Never `from <Base> import *` in the derived module; it overwrites `DOWNLOAD_CLASS_NAME`.
+- `importlib.reload` re-executes the module in the same namespace; frozen dataclasses must be changed with `dataclasses.replace`.
+
+### Pattern: Unit/Golden Tests Without the E2 Host
+
+`cenpylib`, `cenpydownload`, `cenpyolpcore` exist only inside E2. Stub them only while loading the translator, then run with the E2 interpreter from `.vscode/settings.json` (`python -B -m unittest discover -s OLPTranslators/<Vendor>/tests -p test_<Name>.py -v`). Complete examples: `OLPTranslators/DUCO/tests/test_Duco_DC00.py`, `OLPTranslators/Arnold/tests/test_Arnold5X_ul.py`.
+
+```python
+def _host_modules():
+   stub_host = {name: type(name, (), {}) for name in (
+      "DULPythonDownloadOperator", "DULPythonProgram", "DULPythonOperationGroup", "DULPythonOperation",
+      "DULPythonMotion", "DULPythonEvent", "DULPythonSubprogram")}
+   stub_host["Downloader"] = type("Downloader", (), {"__init__": lambda self: None})
+   return {
+      "cenpylib": types.SimpleNamespace(FileUtility=FakeFileUtility),
+      "cenpydownload": types.SimpleNamespace(**stub_host),
+      "cenpyolpcore": types.SimpleNamespace(),
+   }
+
+with patch.dict("sys.modules", _host_modules()):
+   base = importlib.import_module("<Vendor>_<Ctrl>")
+   spec = importlib.util.spec_from_file_location("<Derived>", TRANSLATOR_DIR / "<Derived>.py")
+   derived = importlib.util.module_from_spec(spec)
+   spec.loader.exec_module(derived)
+```
+
+- Fake objects need only the methods the downloader calls (`GetName`, `GetXYZ`, `GetOrientation`, `GetMainJointValues`, `GetEventsBefore`, ...).
+- Cover each motion type, unit conversion, invalid input, unsupported events, frame mapping, derived class + base reload, and golden-file comparison of the full output.
+- Delete `__pycache__` folders that tests create.
 
 ---
 
